@@ -661,3 +661,132 @@ and `.lake/mallein-transition-tooling.log`. Source proofs stayed frozen
 during final checks; this verification record was added afterward. These
 are local checks, not a claim of remote CI completion or a full-article
 proof. Frozen thesis/PDF, main, old preflight and Pages were not modified.
+
+
+## Horizontal general-window full-horizon checkpoint
+
+Core `Marked.StableEndpointLower.exists_endpointLowerRate_of_stableDomain`
+now proves, for l<a≤b<u, t∈(l,u), ρ>0 and every
+D<dC/((u−l)/2)^α, an eventual lower bound exp(Dn/κ_n), uniformly over
+initial physical positions in [aa_n,ba_n], for the original marked path to
+stay in [la_n,ua_n] and finish in [(t−ρ)a_n,(t+ρ)a_n] at generation n.
+The assumptions are a_n→∞, κ_n/n→0 and κ_nν(mark>threshold_n)→0,
+with the existing scalar-attraction, two-sided stable mass, α<2 and
+explicit index-one sine restrictions. The target window is permitted to
+extend beyond the corridor as long as its center is interior.
+
+The first and last blocks each have the fixed reference length floor(Aκ_n).
+The remaining n−2floor(Aκ_n) generations are covered exactly by the native
+balanced partition, whose two possible integer lengths are asymptotic to
+the reference. Each of those two sequences therefore uses the already
+proved local stable transition at the same limiting amplitude. The native
+finite-return sequence inequality connects these blocks without deleting
+or extending the actual endpoint. The quotient count and its two entrance/
+terminal factors have the same normalized limit 1/A. This is the original
+finite-block product route with the remainder distributed among middle
+blocks, avoiding an additional assumed uniform theorem for all last-block
+lengths in [b_n,2b_n]. It keeps the same global threshold and joint law.
+A finite open cover of [a,b] promotes local initial-core bounds to one
+common eventual threshold for the entire compact interval.
+
+`Marked.StableRate.exists_endpointLogRate_of_stableDomain` matches this
+lower bound with the existing upper bound, dropping the marks and terminal
+constraint and evaluating the infimum at a. Its conclusion is
+
+κ_n/n log inf_{x∈[a,b]} Pν(marked corridor and terminal window, start xa_n)
+→ dC/((u−l)/2)^α.
+
+The infimum is taken in ENNReal; finiteness and positivity are proved
+before using its real logarithm. A reusable analytic exponential-squeeze
+lemma has replaced the old survival theorem's duplicated log-conversion
+argument. Three-block kernel concatenation has one general proof, reused
+by the old equal-length return theorem and the variable-length sequence
+version. No new Markov normalization is needed by the three-block
+inequality itself; sub-Markov hypotheses are retained precisely where a
+constrained return sequence is compared with the ambient kernel.
+
+Research `EndpointWindows.lean` independently reassembles the lower/product/
+compact-cover argument and its matching infimum rate from local Core
+transitions, the shared unmarked upper bound, and generic kernel/analysis
+tools. It does not import or call Core's full endpoint lower/rate entries.
+This is independent assembly, not an independent proof of the shared scalar
+functional-limit or stable-process escape-rate prerequisites.
+
+The horizontal general-window case is closed in this covered index range;
+continuous moving boundaries, the unrestricted α=1 functional theorem and
+the Gaussian functional endpoint remain open. In particular no sine
+centering has been added to the source's assumptions. The next α=1
+obligation is an actual truncation-mean bound from scalar-law tightness,
+not an assumption of that bound: at a sufficiently large fixed cutoff,
+combine tightness of the normalized sum, a controlled discarded
+increment probability and the existing centered-truncation second-moment
+bound; then compare fixed cutoffs. Only a finite bound on normalized bias
+is needed for short blocks, not convergence of the sine integral to zero.
+This paragraph records the remaining proof plan, not a completed theorem.
+
+
+The `EndpointWindows.endpointLogRate_of_sourceScale` corollary uses
+`IsSmallDeviationScale` (a_n→∞ and a_n/B_n→0), source (2.5)'s non-strict
+tail, and the global cutoff n. The smaller-scale clock limit is a conclusion
+of existing Core normalization/slow-variation theorems, not an extra source
+hypothesis. Its shared source-parameter adaptation now lives in Research's
+`Mallein2018Stable/Lemmas/Clock.lean`; the two earlier horizontal source-scale
+corollaries were migrated to that same support, removing their repeated
+clock/tail proofs. No second production probability law was introduced.
+The original printed (2.7) does not separately display a remainder-factor
+argument for the terminal window; exact middle balancing supplies that
+step within the same finite-block product strategy. This is not a claim
+that terminal-window probability is monotone in block duration.
+
+
+### Index-one bias: precise next finite-cutoff reduction (not yet Lean)
+
+At the canonical α=1 norming B, existing Core limits give
+nν(|X|>KB_n)→1/K and nM₂(KB_n)/B_n²→K. Fix K>8. Scalar weak
+convergence gives an eventual bound P(|S_n|>RB_n)<1/8 for some finite R;
+choose D with K/D²<1/8. The existing centered-truncation second-moment
+inequality and the finite IID union bound then make the union of the three
+bad events have probability below one. On their complement, the original
+and truncated sums agree, |S_n|≤RB_n, and the centered truncated sum is
+bounded by DB_n, hence n|m_(KB_n)|/B_n≤R+D.
+For any fixed r>0, the deterministic bound
+
+|m_(rB_n)−m_(KB_n)| ≤ max(r,K)B_n ν(|X|>min(r,K)B_n)
+
+and the same tail limit give a finite bound for n|m_(rB_n)|/B_n.
+This is enough to supply the existing short-block bias margins after making
+the block fraction small. It does not require a zero sine limit, a first
+absolute moment or a global second moment. The outstanding formal work is
+the reverse-concentration event inclusion/mean bound and its actual scalar-
+law tightness specialization, followed by migration of the tightness callers.
+These are identified dependencies, not assumed hypotheses or completed
+formal declarations. The source Prokhorov Theorem 2.4 itself has no extra
+index-one centering condition.
+
+
+### General-window checkpoint: executed verification
+
+Core `82edcec979c007e329f23200b4caffbe62212d4c` passed full checks
+in 269.62 s: 12,485 production build jobs (60.06 s), all 197 required
+regressions and reviewed axiom inventories (180.89 s), tooling (19.76 s),
+import boundaries (4.35 s), and Mathlib style (4.39 s). The five new
+kernel/analysis/endpoint declarations have explicit expected axiom entries.
+Evidence is in the isolated Core worktree under
+`.lake/mallein-endpoint-required`; the report records the frozen patch on
+base `bc4b7e47`. The public Core commit was pushed and the worktree is clean.
+
+Research pins that exact public Core SHA, with all other inherited dependency
+records unchanged. The complete build passed (11,096 jobs). All 24 literature
+entries passed fresh source/axiom checks, including the three independently
+assembled general-window statements and both migrated horizontal source-
+scale entries. The native Solution/ModelBridge check passed (10,467 jobs,
+2 and 15 reviewed declarations), and all four runner tooling tests passed.
+The shared Clock support also passed a final direct Lean check after its
+source-citation comment was completed. Mathematical statements and proofs
+were frozen for final checks. Logs are retained under
+`.lake/mallein-endpoint-build.log`, `.lake/mallein-endpoint-literature`,
+`.lake/mallein-endpoint-native.log`, `.lake/mallein-endpoint-tooling.log`,
+and `.lake/mallein-endpoint-clock-final.log`. These are local checks,
+not a remote CI or full-article completion claim. Frozen thesis/PDF,
+main, old preflight and Pages were not modified; no external registration
+was made. The unrestricted index-one step remains explicitly open above.

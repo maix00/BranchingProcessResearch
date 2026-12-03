@@ -6,6 +6,8 @@ Authors: WANG Yiyang
 
 module
 
+import all LiteratureProofTest.Mallein2018Stable.Lemmas.Clock
+
 public import BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableBlocks
 public import BranchProc.Analysis.Asymptotics.Scale.Basic
 import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Rescaling.Compatibility
@@ -225,27 +227,8 @@ theorem horizontalLower_of_sourceScale
             stableScaleTime α (ν.map Prod.fst) (scale n))) ≤
           iidSequenceLaw ν
             (corridorEvent (lower * scale n) (upper * scale n) 0 n n 0) := by
-  obtain ⟨_, _, _, _, _, _, _, _, B', hsmall', _⟩ :=
-    RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.exists_source_reindexed_mogulskii_data
-      hsmall hStable hDOA hα₂
-  have hslow := hDOA.isSlowlyVarying_stableSlowVariation hStable hStable.alpha_pos hα₂
-  have hrate := tendsto_stableSmallDeviationRate_zero_of_slowVariation
-    hsmall'.stableNorming.2.1 hsmall'.stableNorming.2.2 hsmall'.scale_tendsto_atTop
-    hsmall'.scale_div_normalization_tendsto_zero hStable.alpha_pos hStable.alpha_le_two hslow
-  have hclock : Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) / (n : ℝ))
-      atTop (𝓝 0) := by
-    unfold stableSmallDeviationRate at hrate
-    simpa only [stableScaleTime, div_div, mul_comm] using hrate
-  have hκ := (stableScaleTime_tendsto_atTop_of_stableSlowVariation
-    hStable.alpha_pos hStable.alpha_le_two hslow).comp hsmall.tendsto_atTop
-  have hstrictTail : Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) *
-      ν.real {z | (n : ℝ) < z.2}) atTop (𝓝 0) := by
-    apply squeeze_zero' ?_ ?_ htail
-    · filter_upwards [hκ.eventually_ge_atTop 0] with n hn
-      exact mul_nonneg hn measureReal_nonneg
-    · filter_upwards [hκ.eventually_ge_atTop 0] with n hn
-      exact mul_le_mul_of_nonneg_left
-        (measureReal_mono (fun z (hz : (n : ℝ) < z.2) => hz.le)) hn
+  obtain ⟨hclock, hstrictTail⟩ :=
+    clock_and_strictTail_of_sourceScale ν hDOA hStable hα₂ hsmall htail
   obtain ⟨d, hd, _, P, _, C, hEscape, hbound⟩ :=
     exists_corridorLowerRate_of_stableDomain ν hDOA hStable hα₂ hcenter hcdf
   refine ⟨d, hd, C, hEscape.negative, ?_⟩
