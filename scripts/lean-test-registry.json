@@ -158,7 +158,7 @@
     "LiteratureProofTest/Mallein2018Stable/FunctionalAttraction.lean": {
       "category": "literature",
       "declarations": [
-        "LiteratureProofTest.Mallein2018Stable.FunctionalAttraction.exists_stablePathLimit_of_index_ne_one"
+        "LiteratureProofTest.Mallein2018Stable.FunctionalAttraction.exists_stablePathLimit_of_stableDomain"
       ]
     },
     "LiteratureProofTest/Mallein2018Stable/HorizontalLower.lean": {

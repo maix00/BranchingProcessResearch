@@ -29,8 +29,7 @@ import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotic
   horizontal logarithmic limit at horizon n; clock smallness is derived.
 
 - `LiteratureProofTest.Mallein2018Stable.HorizontalRate.exists_corridorLogRate_of_stableDomain`:
-  for α<2, uncentered scalar stable attraction with explicit index-one
-  centering and two-sided mass yields d>0 and the original stable escape
+  for α<2, uncentered scalar stable attraction and two-sided mass yield d>0 and the original stable escape
   constant C<0. For lower<0<upper, aₙ→∞, Hₙ>0, κν(aₙ)/Hₙ→0 and
   κν(aₙ)ν(mark>thresholdₙ)→0, the marked corridor has eventually positive
   probability pₙ and `κν(aₙ) log(pₙ)/Hₙ→dC/((upper−lower)/2)^α`.
@@ -45,7 +44,7 @@ independent displacement/mark pair, or supplied path-law limit is required.
 This closes the horizontal zero-start survival rate in Mallein,
 *N-branching random walk with α-stable spine*, arXiv:1503.03762v2,
 Lemma 2.6, pp. 6–7. General initial/terminal windows, moving boundaries,
-unrestricted index-one drift, the discrete Gaussian functional limit and
+the discrete Gaussian functional limit and
 the printed source norming convention remain separate obligations.
 -/
 
@@ -69,7 +68,6 @@ theorem exists_corridorLogRate_of_stableDomain
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
     (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered (ν.map Prod.fst) B)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
     ∃ d : ℝ, 0 < d ∧
       Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (B n) / (n : ℝ))
@@ -93,7 +91,7 @@ theorem exists_corridorLogRate_of_stableDomain
                     (threshold n) (horizon n) 0)).toReal))
               atTop (𝓝 (d * (C / (((upper - lower) / 2) ^ α)))) := by
   obtain ⟨d, hd, hclock, P, hP, C, hEscape, hlowerBound⟩ :=
-    HorizontalLower.exists_corridorLowerRate_of_stableDomain ν hDOA hStable hα₂ hcenter hcdf
+    HorizontalLower.exists_corridorLowerRate_of_stableDomain ν hDOA hStable hα₂ hcdf
   refine ⟨d, hd, hclock, P, hP, C, hEscape, ?_⟩
   intro lower upper hlower hupper scale threshold horizon hscale hH hsmall htail
   let κ := fun n => stableScaleTime α (ν.map Prod.fst) (scale n)
@@ -114,7 +112,7 @@ theorem exists_corridorLogRate_of_stableDomain
   have hUpper (D : ℝ) (hD : K < D) : ∀ᶠ n in atTop,
       probability n ≤ ENNReal.ofReal (Real.exp (D * (horizon n : ℝ) / κ n)) := by
     have hbound := HorizontalTube.eventually_closedIntervalProbability_le_exp_of_stableDomain
-      (ν.map Prod.fst) hDOA hα₂ hcenter hEscape hd hclock
+      (ν.map Prod.fst) hDOA hα₂ hEscape hd hclock
       (by linarith : lower < upper) hD scale horizon hscale hH hsmall
     filter_upwards [hbound, hscale.eventually_gt_atTop 0] with n hn hsn
     let E : Set (ℕ → ℝ) := {increment |
@@ -174,7 +172,6 @@ theorem horizontalLogRate_of_sourceScale
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B scale : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
     (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered (ν.map Prod.fst) B)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     (hsmall : Asymptotics.IsSmallDeviationScale scale B)
     (htail : Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) *
@@ -190,7 +187,7 @@ theorem horizontalLogRate_of_sourceScale
   obtain ⟨hclock, hstrictTail⟩ :=
     clock_and_strictTail_of_sourceScale ν hDOA hStable hα₂ hsmall htail
   obtain ⟨d, hd, _, P, _, C, hEscape, hrate⟩ :=
-    exists_corridorLogRate_of_stableDomain ν hDOA hStable hα₂ hcenter hcdf
+    exists_corridorLogRate_of_stableDomain ν hDOA hStable hα₂ hcdf
   refine ⟨d, hd, C, hEscape.negative, ?_⟩
   intro lower upper hl hu
   exact hrate lower upper hl hu scale (fun n => n) id hsmall.tendsto_atTop

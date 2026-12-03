@@ -44,9 +44,9 @@ mathematical bridge is completed.
 | --- | --- | --- |
 | Proposition 2.1 | Biased tree and spine | General `BranchingProcess/Spine/LocalBias` and homogeneous specializations exist. Exact source notation/assumption regression pending. |
 | Lemma 2.2 | Many-to-one | General observed-generation/path formulas exist; reflect positions and identify source tilt in the article regression. |
-| Theorems 2.3–2.4 | Stable small deviations and functional limit | Actual scalar attraction now constructs the full discrete path limit at its original norming for α<2, with the explicit index-one sine condition. The general stable α≠1 subrange has a source-assumption regression; strictness is now derived. Gaussian and unrestricted index-one coverage, and the sharp small-deviation statement, remain open. |
+| Theorems 2.3–2.4 | Stable small deviations and functional limit | Actual scalar attraction constructs the full discrete path limit at its original norming for all 0<α<2, including general index-one drift, with no sine or untruncated-moment premise. Finite truncation-bias bounds and strictness are derived; FunctionalAttraction checks the actual source assumptions. The Gaussian functional endpoint and the printed normalization/escape-constant comparison remain open. |
 | Corollary 2.5 | Upper bound uniform over initial positions | Existing stable corridor estimates are dependencies. Exact source supremum statement and normalization need a source regression. |
-| Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction now supplies the functional limit, stable escape constant and strict limiting window masses for marked returns (α<2, explicit index-one condition). The actual floor-clock ratio is derived and the global cutoff is preserved. The sharp horizontal zero-start logarithmic limit now has matching bounds and eventual positivity; the closed-interval upper bound is uniform over initial positions, and the source-scale corollary derives clock smallness. General entry/terminal windows and moving boundaries remain open. |
+| Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction supplies the path limit, stable escape constant and strict window masses for every 0<α<2, without sine centering. The actual floor-clock ratio and source-clock smallness are derived, and the joint marks/global cutoff are preserved. Horizontal general initial/terminal windows have matching rates and positivity at the true terminal generation; independent Research assembly is checked. Moving marked boundaries and the printed C* normalization comparison remain open. |
 | Theorem 3.1, Remark 3.2 | Near-critical branching survival bounds and regular-variation scaling | Stable branching-barrier assembly open; finite-variance specializations are not the full result. |
 | Lemma 3.3 | Upper branching-barrier estimate | Many-to-one and uniform small-deviation dependencies exist; source formula not yet assembled. |
 | Lemma 3.4 | Lower branching-barrier estimate | Marked first moment, MRCA second moment and their probability ratio must be assembled with the stable scale. |
@@ -790,3 +790,87 @@ and `.lake/mallein-endpoint-clock-final.log`. These are local checks,
 not a remote CI or full-article completion claim. Frozen thesis/PDF,
 main, old preflight and Pages were not modified; no external registration
 was made. The unrestricted index-one step remains explicitly open above.
+
+
+## Scalar-attraction truncation bias and unrestricted index one
+
+The remaining scalar-to-path index-one gap is now closed in Core for the
+full 0<α<2 range. `Centering/Attraction.lean` proves
+`exists_eventually_truncationBias_bound_of_stable_attraction`: under a
+canonical stable norming, the regularly varying two-sided tail and the
+original uncentered scalar convergence, every fixed r>0 has a finite
+constant C_r with n|m_(rB_n)|/B_n≤C_r eventually. The limiting scalar law
+only needs to be a probability measure in this auxiliary theorem; no sine
+limit, first absolute moment or global variance is assumed.
+
+The proof is uniform in the stable index. Choose a fixed K>0 with
+((2−α)/α)K^(−α)<1/8. Native norming limits bound the discarded-increment
+cost by 1/4 and nM₂(KB_n)/B_n² by M=K^(2−α)+1 eventually. Set
+D=4(M+1), so M/D²≤1/4. Scalar convergence and open-set Portmanteau put
+at least 3/4 of the original sums in [−RB_n,RB_n], for a finite R>0.
+If the truncated bias exceeded (R+D)B_n, that event would be contained in
+the union of a discarded increment and a centered-truncation fluctuation.
+The existing IID union bound and second-moment maximal inequality bound
+this union by 1/4+1/4=1/2, a contradiction. The deterministic cutoff
+comparison then gives the bound for every r:
+
+|m_(rB_n)−m_(KB_n)| ≤ max(r,K)B_n ν(|X|>min(r,K)B_n).
+
+The normalized tail factor has a finite limit. The finite-sample estimate
+is owned by `Path/Truncation/Concentration.lean`; the general finite-measure
+cutoff comparison is in `Path/Truncation/Moment.lean`. Helpers used by only
+this argument are private in the attraction module. No new process or law
+was defined.
+
+`Tightness.Result.isTightMeasureSet_range_normalizedStepPathLaw_of_boundedTruncationBias`
+feeds these finite bounds to the existing compact-range and oscillation-
+partition criteria. A block of length at most δn pays at most δC_r bias,
+so sufficiently short blocks meet the existing thresholds. The old
+below-one, sine-centered one, and integrable centered above-one tightness
+entries now derive from that same criterion; their separate quantitative
+bias estimates remain useful under their original alternative hypotheses.
+The actual scalar-domain entry has no case split or additional centering
+input: it derives both the tail and the bias from the original scalar law.
+The canonical reindexing and final inverse spatial scaling are unchanged,
+so the final path law still has the original limit μ and raw normalization.
+
+Accordingly, the existing public functional-limit, marked block/lower/rate,
+and raw discrete continuous-boundary/path-class entries have had the extra
+index-one argument removed, and their calls were migrated in place.
+There is no compatibility alias or parallel path-law implementation.
+The source assumption remains S_n/B_n⇒μ, without subtracting an additional
+deterministic center; this allows nonzero index-one location/drift. The
+previous shifted-Cauchy example still disproves the implication to zero
+sine centering, but is no longer an obstruction: the proof never invokes
+that implication. Original sine-based results for other source interfaces,
+including the continuous-process version of Mogul'skii's own convention,
+were not mechanically erased.
+
+Research `FunctionalAttraction` now states the full non-Gaussian range and
+explicitly exercises α=1 without zero sine or zero location. The former
+`exists_stablePathLimit_of_index_ne_one` name was removed, not aliased.
+Mallein's local/global-cutoff and horizontal-window assemblies have the
+same weaker assumptions. This updates the shared prerequisite behind the
+source Prokhorov Theorem 2.4, p.5; it does not replace Mallein's block,
+branching or selection arguments with a different strategy. The entry is
+still a source-assumption regression using Core, not an independent
+transcription of Prokhorov's original paper.
+
+Current remaining scope is α=2 without a global finite-variance premise,
+moving marked corridors, the stable branching-barrier and selection-speed
+assemblies, the exact printed v2 normalization/escape-constant comparison,
+and any justified stable-spine extension of the restart argument. No
+complete-article or novel-result claim is made. Earlier checkpoint sections
+record the historical gaps at their revisions; this section supersedes
+their index-one-open status.
+
+Validation for this checkpoint pins public Core
+`e37dca977cc561a61b7001ffa42f8288367a2c7f`. Core full verification
+(`.lake/mallein-index-one-required`) exited 0: 12,489 build jobs,
+197 required regressions and the tooling, axiom, import-boundary and style
+checks passed. Research `lake build` exited 0 with 11,100 jobs;
+`.lake/mallein-index-one-literature.log` records all 24 literature entries
+passing. The native result interface build exited 0 (10,471 jobs), with
+2 solution and 15 model-bridge declarations using only the reviewed axiom
+allowlist. All four literature-runner tooling tests passed. The thesis,
+PDFs, main and website repositories were not changed.

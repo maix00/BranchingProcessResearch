@@ -30,9 +30,9 @@ Lemma 2.6, pp. 6–7, (2.5), (2.7)–(2.8), using the general library theorems.
 It no longer takes a functional limit or limiting window masses as inputs.
 It is not an independent Prokhorov proof or the complete sharp rate of
 Lemma 2.6. The actual raw time constant is retained, α<2 is explicit and
-the index-one sine condition is not claimed to follow from the source.
-General starting-interval/terminal-window full-time assembly, unrestricted
-α=1 drift and the Gaussian case remain separate obligations. Source normalization caveats are in the audit.
+the index-one bias is derived from scalar attraction without sine centering.
+General horizontal-window assembly is in `EndpointWindows.lean`; moving
+boundaries and the Gaussian functional endpoint remain separate obligations. Source normalization caveats are in the audit.
 -/
 
 @[expose] public section
@@ -50,7 +50,6 @@ theorem globalCutoff_clockBlocks_of_stableDomain
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
     (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered (ν.map Prod.fst) B)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     {lower upper ε : ℝ} (hε : 0 < ε)
     (hlower : lower + 4 * ε < 0) (hupper : 0 < upper - 4 * ε)
@@ -76,7 +75,7 @@ theorem globalCutoff_clockBlocks_of_stableDomain
                   (corridorEvent (lower * scale n) (upper * scale n) 0 n total x) := by
   obtain ⟨d, hd, htime, P, hP, C, hEscape, hblocks⟩ :=
     exists_corridorClockBlockLowerBound_of_stableDomain
-      ν hDOA hStable hα₂ hcenter hcdf hε hlower hupper hwindows
+      ν hDOA hStable hα₂ hcdf hε hlower hupper hwindows
   refine ⟨d, hd, htime, P, hP, C, hEscape, ?_⟩
   intro δ hδ
   obtain ⟨A₀, hA₀, hreturn⟩ := hblocks δ hδ
@@ -103,7 +102,6 @@ theorem globalCutoff_transitionBlocks_of_stableDomain
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
     (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered (ν.map Prod.fst) B)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
     ∃ P : ProbabilityMeasure (CadlagPath unitInterval ℝ),
       IsStableClockProcessLaw α μ unitInterval.clock (P : Measure _) ∧
@@ -132,7 +130,7 @@ theorem globalCutoff_transitionBlocks_of_stableDomain
                     (Set.Icc ((targetCenter - 3 * ε) * scale n)
                       ((targetCenter + 3 * ε) * scale n))) := by
   obtain ⟨P, hP, C, hEscape, htransition⟩ :=
-    exists_transitionBlockLowerBound_of_stableDomain ν hDOA hStable hα₂ hcenter hcdf
+    exists_transitionBlockLowerBound_of_stableDomain ν hDOA hStable hα₂ hcdf
   refine ⟨P, hP, C, hEscape, ?_⟩
   intro lower upper sourceCenter targetCenter ε hε hlower hupper hwindows δ hδ
   obtain ⟨r₀, hr₀, hblocks⟩ := htransition lower upper sourceCenter targetCenter

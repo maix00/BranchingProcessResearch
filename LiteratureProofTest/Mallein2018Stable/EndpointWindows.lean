@@ -45,8 +45,8 @@ squeeze are imported. The two adjacent middle lengths cover the remainder
 exactly, rather than assuming a uniform bound over every last-block length.
 The joint mark law and global cutoff remain unchanged. It is not a second
 proof of the shared scalar functional limit or stable-process escape rate.
-The raw source clock d is retained; α<2 and the extra index-one sine
-condition remain explicit proof restrictions. Moving boundaries and the
+The raw source clock d is retained. The α<2 proof restriction remains;
+index one is covered without additional sine centering. Moving boundaries and the
 complete article are not certified by this entry.
 -/
 
@@ -66,7 +66,6 @@ theorem exists_endpointLowerRate_of_stableDomain
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
     (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered (ν.map Prod.fst) B)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
     ∃ d : ℝ, 0 < d ∧
       Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (B n) / (n : ℝ))
@@ -97,7 +96,7 @@ theorem exists_endpointLowerRate_of_stableDomain
     (Analysis.Fourier.CosineTauberian.cosineTauberianCosineMoment_pos
       hStable.alpha_pos hα₂)) hc
   obtain ⟨P, hP, C, hEscape, htransition⟩ :=
-    exists_transitionBlockLowerBound_of_stableDomain ν hDOA hStable hα₂ hcenter hcdf
+    exists_transitionBlockLowerBound_of_stableDomain ν hDOA hStable hα₂ hcdf
   refine ⟨d, hd, htime, P, hP, C, hEscape, ?_⟩
   intro lower upper left right target radius D hl hlr hu htl htu hradius hD
     scale threshold hscale hsmall htail
@@ -351,7 +350,6 @@ theorem exists_endpointLogRate_of_stableDomain
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
     (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered (ν.map Prod.fst) B)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
     ∃ d : ℝ, 0 < d ∧
       Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (B n) / (n : ℝ))
@@ -377,7 +375,7 @@ theorem exists_endpointLogRate_of_stableDomain
                 (n : ℝ) * Real.log (probability n).toReal)
                 atTop (𝓝 (d * (C / (((upper - lower) / 2) ^ α)))) := by
   obtain ⟨d, hd, hclock, P, hP, C, hEscape, hlowerBound⟩ :=
-    exists_endpointLowerRate_of_stableDomain ν hDOA hStable hα₂ hcenter hcdf
+    exists_endpointLowerRate_of_stableDomain ν hDOA hStable hα₂ hcdf
   refine ⟨d, hd, hclock, P, hP, C, hEscape, ?_⟩
   intro lower upper left right target radius hl hlr hu htl htu hradius
     scale threshold hscale hsmall htail
@@ -405,7 +403,7 @@ theorem exists_endpointLogRate_of_stableDomain
   have hUpper (D : ℝ) (hD : L < D) : ∀ᶠ n in atTop,
       probability n ≤ ENNReal.ofReal (Real.exp (D * (n : ℝ) / κ n)) := by
     have h := HorizontalTube.eventually_closedIntervalProbability_le_exp_of_stableDomain
-      (ν.map Prod.fst) hDOA hα₂ hcenter hEscape hd hclock
+      (ν.map Prod.fst) hDOA hα₂ hEscape hd hclock
       (by linarith : lower < upper) hD scale (fun n => n) hscale
       (eventually_gt_atTop 0) hsmall
     filter_upwards [h, hscale.eventually_gt_atTop 0] with n hn hs
@@ -446,7 +444,6 @@ theorem endpointLogRate_of_sourceScale
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B scale : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
     (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
-    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered (ν.map Prod.fst) B)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     (hsmall : Asymptotics.IsSmallDeviationScale scale B)
     (htail : Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) *
@@ -467,7 +464,7 @@ theorem endpointLogRate_of_sourceScale
   obtain ⟨hclock, hstrictTail⟩ :=
     clock_and_strictTail_of_sourceScale ν hDOA hStable hα₂ hsmall htail
   obtain ⟨d, hd, _, P, _, C, hEscape, hrate⟩ :=
-    exists_endpointLogRate_of_stableDomain ν hDOA hStable hα₂ hcenter hcdf
+    exists_endpointLogRate_of_stableDomain ν hDOA hStable hα₂ hcdf
   refine ⟨d, hd, C, hEscape.negative, ?_⟩
   intro lower upper left right target radius hl hlr hu htl htu hradius
   exact hrate lower upper left right target radius hl hlr hu htl htu hradius
