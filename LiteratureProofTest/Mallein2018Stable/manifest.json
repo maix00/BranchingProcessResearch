@@ -152,6 +152,12 @@
       "recovery_revision": "02fa75d2fb63b063b268db1b520afc38085e14a5",
       "source_correspondence": "Mallein arXiv:1503.03762v2 Lemma 3.4 pp.10–11, complete original-increment-clock quantitative lower. Uses the preceding independently reconstructed first and second moments and native Cauchy–Schwarz, proves finite positive exponential denominator, transfers count positivity by map_stateTree_law and drops marked/lower/terminal constraints to the physical original-law surviving-path event. Original weighted (1.9) provides all cutoffs; positive entrance support is derived. Optimizing width gives exp(-(((K/theta)^(1/alpha))+epsilon)*a_n), K=-d*C*2^alpha, for every theta,epsilon>0. Printed limiting-law clock/inverse calibration, Theorem 3.1/Remark 3.2 and section 4 are still separate obligations; this is not the full article.",
       "source_review_status": "source_raw_clock_survival_lower_assembly"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.BarrierBounds",
+      "recovery_revision": "5ad32abc82e71408cd2942ee00e36b43aaeed2e8",
+      "source_correspondence": "Mallein arXiv:1503.03762v2 Theorem 3.1 p.8, quantitative two-sided form at the original increment clock. Reuses the source Lemma 3.3 and Lemma 3.4 entries with one identical clock and escape tuple; derives the positive root theta=K*w^(-alpha)-w/(alpha+1) by the native intermediate-value theorem for (theta+w/(alpha+1))*w^alpha. Both exponential bounds hold ultimately at a common n threshold, for every positive error. No target root, moment or probability estimate is assumed. This is the actual physical raw BRW event, not a spinal event. Printed limiting-law clock calibration and Remark 3.2/section 4 remain unclosed; no identification with the printed source constant is asserted.",
+      "source_review_status": "source_theorem_3_1_quantitative_bounds_raw_clock"
     }
   ]
 }

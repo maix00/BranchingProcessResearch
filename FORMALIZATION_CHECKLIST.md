@@ -47,8 +47,9 @@ Owner paths in this table are relative to `BranchProc/Probability/BranchingRando
 
 | Source result | Hypotheses and conclusion | Status and production entry | Reference route / boundary |
 | --- | --- | --- | --- |
-| Mallein, arXiv:1503.03762v2, complete stable-spine article | **Open.** Full article assumptions (1.9)/(1.10), stable norming and all source constants remain distinguished from the finite-variance extensions | **Proved:** scalar-to-functional attraction for all 0<α≤2 without extra index-one centering or original variance; horizontal/uniform-start/continuous marked full-grid small deviations at the actual clock; the complete raw-clock quantitative Lemma 3.3 upper below; actual relative-mark count law, full-spine conditioning, complete tree/generation integral transfer, numerical actual-count second moment, derived finite-positive Cauchy–Schwarz denominator and complete raw-clock Lemma 3.4 lower below | **Remaining:** printed limiting-law clock/inverse calibration, Theorem 3.1/Remark 3.2 and §4 selected-speed assembly; exact version and source distinctions in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`. |
+| Mallein, arXiv:1503.03762v2, complete stable-spine article | **Open.** Full article assumptions (1.9)/(1.10), stable norming and all source constants remain distinguished from the finite-variance extensions | **Proved:** scalar-to-functional attraction for all 0<α≤2 without extra index-one centering or original variance; horizontal/uniform-start/continuous marked full-grid small deviations at the actual clock; the complete raw-clock quantitative Lemma 3.3 upper below; actual relative-mark count law, full-spine conditioning, complete tree/generation integral transfer, numerical actual-count second moment, derived finite-positive Cauchy–Schwarz denominator and complete raw-clock Lemma 3.4 lower below | **Remaining:** printed limiting-law clock/inverse calibration, Remark 3.2 and §4 selected-speed assembly; exact version and source distinctions in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`. |
 | Mallein v2 Lemma 3.3, original-clock quantitative form | Original normalized offspring law, scalar spinal attraction, actual reference escape/clock, critical balance; positive w with θ=K w^(−α)−w/(α+1), K=−d C 2^α | **Proved:** `Spine/Barrier/StableUpper.lean` gives P(survival below θa_n j/n)≤exp(a_n(−w+ε)) eventually, every ε>0. No finite cross moment, finite original variance, finite family or nonextinction premise | Independent source route: `LiteratureProofTest/Mallein2018Stable/BarrierSurvival.lean`. Common finite mesh, thresholds and n prefactor are derived. Root equation avoids adding an inverse-function model; printed source-clock equivalence remains a separately stated audit obligation. |
+| Mallein v2 Theorem 3.1, original-clock quantitative bounds | Original normalized raw offspring, zero-centered two-sided stable attraction, original weighted tail with explicit kappa_X prefactor, a_n→∞ and a_n*kappa_X(a_n)/n→1; K=-d*C*2^alpha>0 | **Proved:** `LiteratureProofTest/Mallein2018Stable/BarrierBounds.lean` derives w>0 with theta=K*w^(-alpha)-w/(alpha+1), and the actual survival probability lies between exp(-((K/theta)^(1/alpha)+epsilon)*a_n) and exp((-w+epsilon)*a_n) ultimately | One identical clock/escape tuple for the two original-proof bounds; no supplied root, suffix rate or moment envelope. Printed limiting-law clock calibration and Remark 3.2 remain separate. |
 
 ## Dissertation Chapter 3 estimates (PDF numbering)
 
@@ -169,9 +170,10 @@ original increment moment is added. The exponential API handles zero
 survival probability correctly. The raw-clock constant and implicit positive
 root remain explicit; source printed-clock/inverse identification is separate.
 
-**Next:** combine the now-proved raw-clock Lemmas 3.3 and 3.4 with
-one common escape/clock tuple for Theorem 3.1 and Remark 3.2. Printed-clock
-calibration and §4 selected speed remain open.
+**Combined bounds:** `BarrierBounds.lean` now combines the raw-clock Lemmas 3.3 and 3.4
+with one common escape/clock tuple, in quantitative two-sided Theorem 3.1
+form. The positive width root is derived by the intermediate-value theorem.
+Printed-clock calibration, Remark 3.2 and §4 selected speed remain open.
 
 ### Mallein v2 Lemma 3.4: proved original-clock lower bound
 
@@ -248,6 +250,8 @@ cutoff without extra moment assumptions. Native Cauchy–Schwarz and the
 existing state-tree law connect the actual count to physical BRW survival.
 No assumed box, suffix rate, second moment or survival probability is an input.
 
-**Still open:** printed-clock/inverse calibration, Theorem 3.1/Remark 3.2
-assembly and §4. The complete article is not claimed. Historical checkpoint
+**Still open:** printed-clock/inverse calibration, Remark 3.2 and §4.
+The raw-clock Theorem 3.1 quantitative bounds are assembled in
+`BarrierBounds.lean` with the derived positive root and a common threshold.
+The complete article is not claimed. Historical checkpoint
 evidence is retained in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`.

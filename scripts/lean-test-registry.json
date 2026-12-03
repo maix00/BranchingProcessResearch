@@ -316,6 +316,12 @@
       "declarations": [
         "LiteratureProofTest.Mallein2018Stable.BarrierLower.eventually_measure_survival_ge_exp_of_critical_scale"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/BarrierBounds.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.BarrierBounds.exists_eventually_survival_bounds"
+      ]
     }
   }
 }

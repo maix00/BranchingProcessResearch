@@ -12,6 +12,14 @@ python3 scripts/check.py --output-dir .lake/research-checks
 python3 scripts/check-result-interface.py
 ```
 
+The Mallein stable-spine reproduction includes marked moving-corridor rates
+for all 0<α≤2 and the actual-BRW two-sided barrier bounds corresponding to
+Theorem 3.1 at the explicit original increment clock. The positive entrance
+box, exact floor prefix, global mark cutoff and actual moment estimates are
+proved. Printed-clock/tail-prefactor calibration, Remark 3.2 and the selected-speed chain
+remain open; see [the status index](FORMALIZATION_CHECKLIST.md) and
+[source audit](docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md).
+
 The N-BRW leftmost-position L¹ limit and speed asymptotic share one independent
 Challenge/Solution/Comparator interface in `Results/NBranchingRandomWalk/`.
 Its ordinary nested project contains two intentional Challenge placeholders;

@@ -2435,3 +2435,43 @@ full verification is recorded below after completion. Frozen thesis/PDF,
 main, old preflight and other split repositories are not modified.
 
 Research final verification `.lake/mallein-barrier-lower-final/report.json`: full build (11,310 jobs), all 39 fresh source-proof modules with 95 registered declaration axiom audits, native result-interface checks, changed-module Mathlib style and four literature-tooling tests each exit 0. Only standard propext/Classical.choice/Quot.sound are permitted. No sorry or new axiom is introduced.
+
+## 2026-12-04: common-clock quantitative Theorem 3.1 assembly
+
+`BarrierBounds.exists_eventually_survival_bounds` now derives both sides
+under one tuple (d,P,C) supplied by the actual lower theorem. For K=-d*C*2^alpha,
+positive theta and any a_n→infinity with a_n*kappa_X(a_n)/n→1, there is
+w>0 satisfying theta=K*w^(-alpha)-w/(alpha+1), and for every epsilon>0,
+ultimately at one common threshold,
+
+    exp(-((K/theta)^(1/alpha)+epsilon)*a_n)
+      <= P(original physical survival below theta*a_n*j/n)
+      <= exp((-w+epsilon)*a_n).
+
+The positive root is not a hypothesis: the native intermediate-value theorem
+is applied to f(w)=(theta+w/(alpha+1))*w^alpha on [0,R], where
+R=((K+1)/theta)^(1/alpha), f(0)=0<K<f(R). This has exactly the source
+shrinking-width equation. The source upper/lower proofs are called directly;
+no probability, moment, kernel or root implementation is copied.
+
+This is a quantitative form of the two raw-clock bounds in v2 Theorem 3.1,
+not an assertion that the printed norming convention has been identified.
+The lower exponential bound also supplies eventual strictly positive survival
+mass if a subsequent logarithmic formulation needs it. The source Remark 3.2
+still requires the regular-varying time/scale substitution and the large-theta
+root asymptotic. That and the independent printed-clock calibration remain
+explicit obligations before reproducing the source's exact notation. Section 4
+selection/diameter/speed and a stable restart strengthening are not proved by
+this checkpoint. No frozen thesis/PDF or other repository is edited.
+
+**Hypothesis calibration boundary:** the displayed weighted reproductive-tail
+hypothesis in BarrierLower/BarrierBounds has the original weighted-integral
+structure with prefactor kappa_X(R). The literal printed (1.9) instead uses
+R^alpha/L*(R) under its printed convention. Implication/equivalence between
+those prefactors is part of the unresolved normalization bridge; it is not an
+extra proved consequence of this checkpoint. Consequently these statements
+are not claimed as the literal source theorem under its uncalibrated printed
+hypotheses. Both the scale and the tail-prefactor transfer must be checked
+before claiming that reproduction complete.
+
+Final two-sided-bound verification: `.lake/mallein-barrier-bounds-final/report.json` records build (11,312 jobs), 40 fresh source modules with 96 registered declaration axiom audits, native result-interface checks, changed-module Mathlib style and four tooling tests, all exit 0. Proof files were fixed during verification; only this factual documentation was appended afterward. Core remains the same verified public `1b178a0be080f62e2cd7ee2cf4ed568ccb2b9d6f`.
