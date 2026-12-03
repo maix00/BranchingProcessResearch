@@ -29,10 +29,10 @@ This is a source-assumption/parameter regression for Mallein,
 Lemma 2.6, pp. 6–7, (2.5), (2.7)–(2.8), using the general library theorems.
 It no longer takes a functional limit or limiting window masses as inputs.
 It is not an independent Prokhorov proof or the complete sharp rate of
-Lemma 2.6. The actual raw time constant is retained, α<2 is explicit and
+Lemma 2.6. The actual raw time constant is retained, 0<α≤2 is explicit and
 the index-one bias is derived from scalar attraction without sine centering.
 General horizontal-window assembly is in `EndpointWindows.lean`; moving
-boundaries and the Gaussian functional endpoint remain separate obligations. Source normalization caveats are in the audit.
+boundaries and the printed normalization convention remain separate obligations. Source normalization caveats are in the audit.
 -/
 
 @[expose] public section
@@ -49,7 +49,7 @@ theorem globalCutoff_clockBlocks_of_stableDomain
     (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
-    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
+    (hStable : IsAlphaStable α μ)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     {lower upper ε : ℝ} (hε : 0 < ε)
     (hlower : lower + 4 * ε < 0) (hupper : 0 < upper - 4 * ε)
@@ -75,7 +75,7 @@ theorem globalCutoff_clockBlocks_of_stableDomain
                   (corridorEvent (lower * scale n) (upper * scale n) 0 n total x) := by
   obtain ⟨d, hd, htime, P, hP, C, hEscape, hblocks⟩ :=
     exists_corridorClockBlockLowerBound_of_stableDomain
-      ν hDOA hStable hα₂ hcdf hε hlower hupper hwindows
+      ν hDOA hStable hcdf hε hlower hupper hwindows
   refine ⟨d, hd, htime, P, hP, C, hEscape, ?_⟩
   intro δ hδ
   obtain ⟨A₀, hA₀, hreturn⟩ := hblocks δ hδ
@@ -83,7 +83,8 @@ theorem globalCutoff_clockBlocks_of_stableDomain
   intro A hA scale hscale htail
   have hκ := (stableScaleTime_tendsto_atTop_of_stableSlowVariation
     hStable.alpha_pos hStable.alpha_le_two
-    (hDOA.isSlowlyVarying_stableSlowVariation hStable hStable.alpha_pos hα₂)).comp hscale
+    (hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable
+      (hDOA.isStrictlyAlphaStable_of_zeroCenter hStable))).comp hscale
   have he : Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) *
       ν.real {z | (n : ℝ) < z.2}) atTop (𝓝 0) := by
     apply squeeze_zero' ?_ ?_ htail
@@ -101,7 +102,7 @@ theorem globalCutoff_transitionBlocks_of_stableDomain
     (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
-    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
+    (hStable : IsAlphaStable α μ)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
     ∃ P : ProbabilityMeasure (CadlagPath unitInterval ℝ),
       IsStableClockProcessLaw α μ unitInterval.clock (P : Measure _) ∧

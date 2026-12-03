@@ -29,7 +29,7 @@ import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotic
   and source (2.5), and specializes the lower argument to horizon n.
 
 - `LiteratureProofTest.Mallein2018Stable.HorizontalLower.exists_corridorLowerRate_of_stableDomain`:
-  uncentered scalar attraction to a stable law with α<2 and
+  uncentered scalar attraction to a stable law with 0<α≤2 and
   two-sided mass give a source clock d>0 and the
   original stable law's negative escape constant C. For lower<0<upper,
   every D<dC/((upper−lower)/2)^α eventually satisfies
@@ -44,7 +44,7 @@ the true terminal generation. This is the horizontal survival lower-bound
 part of B. Mallein, *N-branching random walk with α-stable spine*,
 arXiv:1503.03762v2, Lemma 2.6, pp. 6–7, (2.7)–(2.8).
 General horizontal initial/terminal windows are in `EndpointWindows.lean`;
-moving boundaries and the discrete Gaussian functional limit remain separate obligations.
+moving marked boundaries remain a separate obligation.
 C is the native negative half-width-one range constant; its clock factor d
 is retained, not silently identified with source (1.8).
 -/
@@ -66,7 +66,7 @@ theorem exists_corridorLowerRate_of_stableDomain
     (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
-    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
+    (hStable : IsAlphaStable α μ)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
     ∃ d : ℝ, 0 < d ∧
       Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (B n) / (n : ℝ))
@@ -96,7 +96,7 @@ theorem exists_corridorLowerRate_of_stableDomain
       exact_mod_cast Finset.mem_Icc.mp hi
     constructor <;> linarith
   obtain ⟨d, hd, htime, P, hP, C, hEscape, _⟩ :=
-    exists_corridorClockBlockLowerBound_of_stableDomain ν hDOA hStable hα₂ hcdf
+    exists_corridorClockBlockLowerBound_of_stableDomain ν hDOA hStable hcdf
       (by norm_num : (0 : ℝ) < 1 / 100)
       (by norm_num : (-1 : ℝ) + 4 * (1 / 100) < 0)
       (by norm_num : (0 : ℝ) < 1 - 4 * (1 / 100)) hwindows
@@ -131,7 +131,7 @@ theorem exists_corridorLowerRate_of_stableDomain
     have h₂ := mul_nonneg (show 0 ≤ 3 - (i : ℝ) by linarith) he.le
     constructor <;> nlinarith
   obtain ⟨d', hd', htime', P', hP', C', hEscape', hblocks⟩ :=
-    exists_corridorClockBlockLowerBound_of_stableDomain ν hDOA hStable hα₂ hcdf he
+    exists_corridorClockBlockLowerBound_of_stableDomain ν hDOA hStable hcdf he
       (by linarith : lower + 4 * e < 0) (by linarith : 0 < upper - 4 * e) hwindows'
   have hdeq : d' = d := tendsto_nhds_unique htime' htime
   have hPeq : (P' : Measure (CadlagPath unitInterval ℝ)) = (P : Measure _) := hP'.unitInterval_measure_eq hP
@@ -160,7 +160,8 @@ theorem exists_corridorLowerRate_of_stableDomain
     dsimp [q]; nlinarith
   let κ := fun n => stableScaleTime α (ν.map Prod.fst) (scale n)
   let block := fun n => ⌊A * κ n⌋₊
-  have hslow := hDOA.isSlowlyVarying_stableSlowVariation hStable hStable.alpha_pos hα₂
+  have hslow := hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable
+      (hDOA.isStrictlyAlphaStable_of_zeroCenter hStable)
   have hκ : Tendsto κ atTop atTop :=
     (stableScaleTime_tendsto_atTop_of_stableSlowVariation
       hStable.alpha_pos hStable.alpha_le_two hslow).comp hscale
@@ -212,7 +213,7 @@ theorem horizontalLower_of_sourceScale
     (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B scale : ℕ → ℝ}
     (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
-    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
+    (hStable : IsAlphaStable α μ)
     (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1)
     (hsmall : Asymptotics.IsSmallDeviationScale scale B)
     (htail : Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) *
@@ -226,9 +227,9 @@ theorem horizontalLower_of_sourceScale
           iidSequenceLaw ν
             (corridorEvent (lower * scale n) (upper * scale n) 0 n n 0) := by
   obtain ⟨hclock, hstrictTail⟩ :=
-    clock_and_strictTail_of_sourceScale ν hDOA hStable hα₂ hsmall htail
+    clock_and_strictTail_of_sourceScale ν hDOA hStable hsmall htail
   obtain ⟨d, hd, _, P, _, C, hEscape, hbound⟩ :=
-    exists_corridorLowerRate_of_stableDomain ν hDOA hStable hα₂ hcdf
+    exists_corridorLowerRate_of_stableDomain ν hDOA hStable hcdf
   refine ⟨d, hd, C, hEscape.negative, ?_⟩
   intro lower upper D hl hu hD
   exact hbound lower upper D hl hu hD scale (fun n => n) id hsmall.tendsto_atTop

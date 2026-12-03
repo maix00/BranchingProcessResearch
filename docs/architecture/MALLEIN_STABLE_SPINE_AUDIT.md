@@ -44,9 +44,9 @@ mathematical bridge is completed.
 | --- | --- | --- |
 | Proposition 2.1 | Biased tree and spine | General `BranchingProcess/Spine/LocalBias` and homogeneous specializations exist. Exact source notation/assumption regression pending. |
 | Lemma 2.2 | Many-to-one | General observed-generation/path formulas exist; reflect positions and identify source tilt in the article regression. |
-| Theorems 2.3–2.4 | Stable small deviations and functional limit | Actual scalar attraction constructs the full discrete path limit at its original norming for all 0<α≤2, including general index-one drift and Gaussian domains of infinite increment variance, with no sine or untruncated-moment premise. Finite truncation-bias bounds, Gaussian path tightness and strictness are derived; FunctionalAttraction checks the actual source assumptions. The Gaussian full-horizon clock/rate assembly and the printed normalization/escape-constant comparison remain open. |
+| Theorems 2.3–2.4 | Stable small deviations and functional limit | Actual scalar attraction constructs the full discrete path limit at its original norming for all 0<α≤2, including general index-one drift and Gaussian domains of infinite increment variance, with no sine or untruncated-moment premise. Finite truncation-bias bounds, Gaussian path tightness and strictness are derived; FunctionalAttraction checks the actual source assumptions. The raw Gaussian clock and horizontal marked rate include infinite-variance attraction domains. The printed normalization/escape-constant comparison remains open. |
 | Corollary 2.5 | Upper bound uniform over initial positions | Existing stable corridor estimates are dependencies. Exact source supremum statement and normalization need a source regression. |
-| Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction supplies the path limit, stable escape constant and strict local window masses for every 0<α≤2, without sine centering. Full raw-clock rates currently cover α<2. The actual floor-clock ratio and source-clock smallness are derived, and the joint marks/global cutoff are preserved. Horizontal general initial/terminal windows have matching rates and positivity at the true terminal generation; independent Research assembly is checked. Moving marked boundaries and the printed C* normalization comparison remain open. |
+| Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction supplies the path limit, stable escape constant and strict local window masses for every 0<α≤2, without sine centering. Full horizontal raw-clock rates cover 0<α≤2. The actual floor-clock ratio and source-clock smallness are derived, and the joint marks/global cutoff are preserved. Horizontal general initial/terminal windows have matching rates and positivity at the true terminal generation; independent Research assembly is checked. Moving marked boundaries and the printed C* normalization comparison remain open. |
 | Theorem 3.1, Remark 3.2 | Near-critical branching survival bounds and regular-variation scaling | Stable branching-barrier assembly open; finite-variance specializations are not the full result. |
 | Lemma 3.3 | Upper branching-barrier estimate | Many-to-one and uniform small-deviation dependencies exist; source formula not yet assembled. |
 | Lemma 3.4 | Lower branching-barrier estimate | Marked first moment, MRCA second moment and their probability ratio must be assembled with the stable scale. |
@@ -923,3 +923,93 @@ all 24 literature regressions exited 0, and the native result build exited 0
 (10,473 jobs), with 2 solution and 15 bridge axioms audited. Four runner
 unit tests also passed. Log prefixes are `.lake/mallein-gaussian-*`. No
 thesis, PDF, main, old preflight or website source was changed.
+
+
+### Raw Gaussian clock and all-index horizontal rates (2026-12-03)
+
+The existing norming-compatibility owner now proves the exact identification
+κ_ν(B_n)/n→1/v from S_n/B_n⇒N(0,v), v>0. Increments need not have a finite
+second moment. The proof standardizes the limiting Gaussian by sqrt(v),
+patches only the finitely many nonpositive normalization values, uses the
+existing normal-domain canonical-norming theorem, and compares the two
+scales by regular variation. The finite prefix patch is discharged by
+eventual equality rather than an extra all-n premise.
+
+One common `exists_pos_tendsto_stableScaleTime_div_of_zeroCenter` now derives
+a positive finite d for every stable index. The existing explicit cosine
+constant below index two is retained as its proof dependency; it is not
+mis-evaluated at α=2. Existing slow variation for strictly stable attraction
+is reused, with strictness itself derived from zero-center scalar attraction.
+The marked source-clock blocks, sharp lower bound, uniform upper bound,
+compact-initial/terminal-window lower bound and their logarithmic rates
+are weakened in place to all 0<α≤2. Their block products, remainder handling,
+joint increment/mark law and original global cutoff are unchanged.
+Research keeps its independent whole-horizon reassembly and now calls the
+same general clock and slow-variation prerequisites, rather than adding a
+Gaussian copy of the proof.
+
+The existing reindexing theorem is generalized to a positive finite clock
+input at any stable index and arbitrary centering. This is its actual
+mathematical input; zero-center public callers derive it from the original
+scalar domain. Thus nonzero-centering applications are not removed and no
+parallel reindexing interface is introduced. Its generated normalization,
+rescaled limit and original centering are preserved. The raw-source finite
+corridor-union, general relative path-class, continuous-boundary and IID
+realization entries now inherit Gaussian coverage from this same chain.
+Their inner/outer probability, terminal-left convention and continuous
+reciprocal-width energy are unchanged. They do not introduce finite increment
+variance, atomlessness, or a diagonal block-limit assumption.
+
+Source numbering matters: v2 Theorem 2.4 (p.5) is the functional limit;
+Theorem 2.3 is the unmarked continuous-boundary rate, and Lemma 2.6 (pp.6–7)
+is the correlated-mark analogue. The present horizontal marked result is not
+the complete moving-boundary Lemma 2.6. That remaining lower bound must still
+concatenate different corridor kernels along a finite partition, retaining
+the global mark threshold; its upper bound can discard marks and reuse the
+unmarked result. Furthermore the native terminal-left relative corridor
+and ordinary closed discrete [f,g] conventions must be identified by the
+appropriate inner/outer squeeze before claiming a verbatim Theorem 2.3
+source statement. The printed limiting-Y versus raw-ν norming caveat and
+width-one versus half-width-one escape constants remain explicitly open;
+d is not silently set to one. The new Gaussian facts alone do not establish
+branching barriers, selection speed or any stable restart extension.
+
+For that last representation bridge, the terminal-left path omits the actual
+nth increment, so equality with the source event must not be asserted. A
+precise intended squeeze is available without a new moment assumption:
+for fixed ε>0, the native event in (f+ε,g−ε), intersected with
+|X_n|≤εa_n, implies the source closed-grid event through n. The prefix event
+and the final increment are independent, and the latter has probability at
+least 1/2 eventually since a_n→infinity. Thus its factor costs at most log(2),
+which vanishes after multiplication by κ(a_n)/n. Conversely, uniform
+continuity of f and g makes the closed-grid event a subset of the native
+corridor enlarged by 2ε eventually, with ε clearance. First let n→infinity,
+then ε→0 in the reciprocal-width energy. This plan still needs a Lean
+identification of the prefix sigma-algebra and the deterministic grid/path
+inclusions; it is not counted as a proved source statement. For marked
+paths the nth joint observation must obey both constraints, retaining its
+joint law rather than asserting within-pair independence.
+
+A further ignored Core scratch check (`.lake/TerminalLeftPrefix.lean`) proves
+that for n>0 the terminal-left normalized path depends only on increment
+indices j<n−1: equal prefixes give equal CadlagPath values. It is not yet a
+public theorem. This confirms the exact off-by-one sigma-algebra required
+for the final-increment factorization; the next implementation should promote
+that equality under the existing terminal-left path owner and use
+`sequencePrefixFiltration_eq_comap_blockCoordinates` with
+`iidSequenceLaw_measure_prefix_inter_block_eq_mul`, rather than creating a
+second independence or path framework.
+
+Validation for this checkpoint: public Core
+`d03017674ee4e127740c72c927b4f6525f8a3dc0` passed the complete measured check
+in 209.24 seconds (12,489 build jobs; 197 required tests; tooling, reviewed
+axioms, import boundaries and style all exit 0). Both focused weak-assumption
+regression files also compiled, including the exact Gaussian variance
+constant and the all-index raw continuous-boundary signatures. Research pins
+that public SHA and retains every other Lake dependency record. Its full
+build passed 11,100 jobs; all 24 literature checks passed; native solution and
+model-bridge checks passed 10,475 build jobs and their 2+15 named axiom
+inventories; all four runner tooling tests passed. Logs use the
+`.lake/mallein-gaussian-clock-*` prefix. Frozen thesis/PDF, main, old preflight
+and website sources were not changed. This remains a partial whole-article
+formalization, with the exact remaining source obligations above.
