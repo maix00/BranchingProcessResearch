@@ -46,7 +46,7 @@ mathematical bridge is completed.
 | Lemma 2.2 | Many-to-one | General observed-generation/path formulas exist; reflect positions and identify source tilt in the article regression. |
 | Theorems 2.3–2.4 | Stable small deviations and functional limit | Actual scalar attraction constructs the full discrete path limit at its original norming for all 0<α≤2, including general index-one drift and Gaussian domains of infinite increment variance, with no sine or untruncated-moment premise. Finite truncation-bias bounds, Gaussian path tightness and strictness are derived; FunctionalAttraction checks the actual source assumptions. The raw Gaussian clock and horizontal marked rate include infinite-variance attraction domains. The printed normalization/escape-constant comparison remains open. |
 | Corollary 2.5 | Upper bound uniform over initial positions | Existing stable corridor estimates are dependencies. Exact source supremum statement and normalization need a source regression. |
-| Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction supplies the path limit, stable escape constant and strict local window masses for every 0<α≤2, without sine centering. Full horizontal raw-clock rates cover 0<α≤2. The actual floor-clock ratio and source-clock smallness are derived, and the joint marks/global cutoff are preserved. Horizontal general initial/terminal windows have matching rates and positivity at the true terminal generation; independent Research assembly is checked. The all-n terminal completion is now proved with its original joint final-observation law and zero logarithmic cost. The whole moving-marked product and the printed C* normalization comparison remain open. |
+| Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction supplies the path limit, stable escape constant and strict local window masses for every 0<α≤2, without sine centering. Full horizontal raw-clock rates cover 0<α≤2. The actual floor-clock ratio and source-clock smallness are derived, and the joint marks/global cutoff are preserved. Horizontal general initial/terminal windows have matching rates and positivity at the true terminal generation; independent Research assembly is checked. The all-n terminal completion is now proved with its original joint final-observation law and zero logarithmic cost. The actual moving-marked finite product is now identified, including the initial grid point and final mark. Continuous-boundary cell selection/energy assembly and the printed C* normalization comparison remain open. |
 | Theorem 3.1, Remark 3.2 | Near-critical branching survival bounds and regular-variation scaling | Stable branching-barrier assembly open; finite-variance specializations are not the full result. |
 | Lemma 3.3 | Upper branching-barrier estimate | Many-to-one and uniform small-deviation dependencies exist; source formula not yet assembled. |
 | Lemma 3.4 | Lower branching-barrier estimate | Marked first moment, MRCA second moment and their probability ratio must be assembled with the stable scale. |
@@ -1179,3 +1179,80 @@ external dependency pins remain unchanged. Production proofs stayed frozen
 during these final checks; this factual validation record was appended
 afterward. No thesis source/PDF, main branch, website or former preflight
 branch was changed.
+
+## Actual moving-event finite partition (2026-12-03)
+
+The finite-product identification left open at 914bed4e is now implemented.
+Core's RandomWalk Kernel/Killed/Moving realizes an arbitrary sequence of
+measurable safe sets A_k by the existing killed additive step on ℕ×E,
+using increment (1,z). It requires only a measurable additive commutative
+monoid E with measurable addition, not a norm, topology, independence
+assumption or moment. Measurability follows from the countable union of
+{k}×A_k. The endpoint theorem identifies the exact clock start+H and
+positions x+S_j∈A_(start+j) for all 1≤j≤H. No new iterator, probability
+law or random-time Markov property is introduced.
+
+Marked/Moving/Basic projects the displacement from the original joint
+observation and uses the existing restrictNoise for its mark. Its power
+identity is an equality with iidSequenceLaw ν of the actual positive-grid
+path/endpoint event. This includes the last joint observation and retains
+possible displacement/mark dependence. A constant cell corridor contained
+in all moving sections visited by that cell gives the local kernel bound
+by ordinary event inclusion. Marked/Moving/Partition applies the shared
+finite product through measurable clock-position cores. Cell lengths can
+vary or vanish; their sum is the actual total time. Its uniform local
+window bounds remain explicit rather than assumed source asymptotics.
+
+Research MovingPartition independently uses FunctionalBlocks' previously
+reassembled power-product argument, the Core single-cell comparison and
+canonical endpoint identity. It does not import/call Core's finished
+moving-partition theorem. The source entry fixes the common cutoff to n
+and writes the full source grid 0≤j≤n in its conclusion. Since the killed
+step checks new positions, the initial point is handled explicitly by
+core₀⊆A₀, precisely the role of f(0)<x<y<g(0) in Lemma 2.6. This is not
+a hidden shift of the generation convention. All n marks are included,
+and no block replaces the global cutoff by its local length.
+
+The physical walk is unchanged: the deterministic clock only realizes
+its time-dependent killing rule for the proof. The new generic power-sum
+product specializes the existing finite-list kernel result; it does not
+repeat the integral induction. Actual event identification is therefore
+closed, while the continuous-boundary selection of contained cells/cores,
+their exponential costs and reciprocal-width integral squeeze still need
+to be connected. The all-n closed-grid/enlarged-native upper comparison
+also remains open. Neither whole curved marked Lemma 2.6 nor the complete
+branching/speed article is claimed proved. The original v2 functional
+limit is Theorem 2.4; the marked small-deviation result here is Lemma 2.6.
+Conditions (1.9) and (1.10), the printed normalization/publication audit,
+and the unproved stable restart extension retain their earlier status.
+
+For the next continuous-boundary step, v2 p.7 chooses J₀=[x,y],
+J_j=[h(j/m)−ε,h(j/m)+ε] for j≥1, and cell intervals
+I_j=[f(j/m)+ε,g(j/m)−ε]. In addition to the displayed 6ε margin around h,
+choose ε<min(x−f(0),g(0)−y) from the already strict source initial
+inequalities. This makes the entire initial core lie inside I₀, as the
+uniform horizontal window estimate requires; the margin around h(0)
+alone does not ensure that endpoint condition. This is a further choice
+of a freely small parameter, not an extra hypothesis or a different
+proof strategy. With floors t_j=⌊jn/m⌋, the next tasks are to obtain
+H_j/n→1/m and uniform cell containment from the existing finite-partition
+geometry, apply the proved arbitrary-H window rates simultaneously for
+finitely many j, and identify their normalized log sum with the width
+energy. Keep the outer mark cutoff n in every factor. As already recorded
+for the horizontal block displays, v2's local E-index notation must not
+be read as silently replacing that threshold by H_j.
+
+Validation: public Core `aae54e3704c198b890014adf89ea80d20398f3ae`
+passed `.lake/mallein-moving-required/report.json` with every stage exit 0
+in 277.71 seconds: 12,503 production build jobs, 197 required regressions
+with all registered axiom inventories, tooling, import boundaries and
+style checks. Research pins that exact public commit and keeps every
+external dependency record unchanged. Its full build exited 0 (11,118
+jobs). All 26 literature entries passed in
+`.lake/mallein-moving-literature/report.json`, including the fresh independent
+MovingPartition compilation/axiom audit. The native-result interface check
+exited 0 (10,477 jobs and both the two- and fifteen-declaration reviewed
+axiom inventories); all four literature-tooling tests passed. Production
+proofs were frozen during final verification; this factual record was
+appended after the reports finalized. No frozen thesis/PDF, main, old
+preflight, website or other repository was changed.

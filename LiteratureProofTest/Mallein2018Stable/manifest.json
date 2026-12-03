@@ -19,7 +19,9 @@
       "BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableLower",
       "BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.StableUpper",
       "BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableRate",
-      "BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableEndpointLower"
+      "BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableEndpointLower",
+      "BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.Basic",
+      "BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.Moving.Partition"
     ]
   },
   "entries": [
@@ -69,6 +71,12 @@
       "module": "LiteratureProofTest.Mallein2018Stable.TerminalStep",
       "source_correspondence": "Endpoint completion for v2 Lemma 2.6 pp.6–7: terminal-left paths use only n-1 observations, so the actual final displacement and its mark are appended using their original joint law. The global cutoff n is preserved before and at the last step. Continuous-boundary prefix-event measurability is derived; the additional factor has zero normalized logarithmic cost for the original small-deviation scale, without extra moments or within-pair independence. Uses shared Core endpoint geometry and prefix factorization and reassembles the source clock conversion. Does not claim the missing whole moving-marked-corridor product or an equality of terminal-left and all-n events. The original non-strict tail (2.5) remains in the prefix rate statements.",
       "source_review_status": "source_endpoint_completion_shared_analytical_dependencies"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.MovingPartition",
+      "recovery_revision": "3514d08f90b6b28c229676768427d3f78c2bb423",
+      "source_correspondence": "Mallein arXiv:1503.03762v2 Lemma 2.6, pp.6–7, finite deterministic partition after (2.10). Reassembles the actual marked moving-event product using this reference's independent FunctionalBlocks power-product proof and shared Core partial-step IID identification/local set inclusion; does not import or call Core Marked.Moving.Partition. The clock is deterministic, the actual horizon is the sum of cell lengths, and every joint mark, including the nth, is restricted by the same global n. Local uniform cell bounds remain explicit, supplied by EndpointWindows; the continuous-boundary choice of cells/cores and energy squeeze are not claimed complete. Full article branching/speed hypotheses (1.9),(1.10) remain unchanged. The source grid includes time zero, supplied explicitly by the original initial-core containment. Subsequent continuous-cell selection must also choose epsilon below x-f(0) and g(0)-y; these are positive by the original source hypotheses, not added assumptions.",
+      "source_review_status": "source_route_reassembled_with_explicit_remaining_obligations"
     }
   ]
 }

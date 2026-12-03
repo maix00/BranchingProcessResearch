@@ -190,6 +190,12 @@
         "LiteratureProofTest.Mallein2018Stable.TerminalStep.globalCutoff_fullGrid_ge_terminalLeft_mul_last",
         "LiteratureProofTest.Mallein2018Stable.TerminalStep.terminalFactor_log_cost_tendsto_zero"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/MovingPartition.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.MovingPartition.globalCutoff_actualMovingCorridor_partition"
+      ]
     }
   }
 }
