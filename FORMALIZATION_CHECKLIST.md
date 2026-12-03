@@ -47,7 +47,7 @@ Owner paths in this table are relative to `BranchProc/Probability/BranchingRando
 
 | Source result | Hypotheses and conclusion | Status and production entry | Reference route / boundary |
 | --- | --- | --- | --- |
-| Mallein, arXiv:1503.03762v2, complete stable-spine article | **Open.** Full article assumptions (1.9)/(1.10), stable norming and all source constants remain distinguished from the finite-variance extensions | **Proved:** scalar-to-functional attraction for all 0<α≤2 without extra index-one centering or original variance; horizontal/uniform-start/continuous marked full-grid small deviations at the actual clock; the complete raw-clock quantitative Lemma 3.3 upper below; actual relative-mark count law, full-spine conditioning, complete tree/generation integral transfer, numerical actual-count second moment, derived finite-positive Cauchy–Schwarz denominator and finite-n marked entrance/first-moment product for Lemma 3.4 | **Remaining:** printed limiting-law clock/inverse calibration, marked actual-tree Lemma 3.4 lower, Theorem 3.1/Remark 3.2 and §4 selected-speed assembly; exact version and source distinctions in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`. |
+| Mallein, arXiv:1503.03762v2, complete stable-spine article | **Open.** Full article assumptions (1.9)/(1.10), stable norming and all source constants remain distinguished from the finite-variance extensions | **Proved:** scalar-to-functional attraction for all 0<α≤2 without extra index-one centering or original variance; horizontal/uniform-start/continuous marked full-grid small deviations at the actual clock; the complete raw-clock quantitative Lemma 3.3 upper below; actual relative-mark count law, full-spine conditioning, complete tree/generation integral transfer, numerical actual-count second moment, derived finite-positive Cauchy–Schwarz denominator and complete raw-clock Lemma 3.4 lower below | **Remaining:** printed limiting-law clock/inverse calibration, Theorem 3.1/Remark 3.2 and §4 selected-speed assembly; exact version and source distinctions in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`. |
 | Mallein v2 Lemma 3.3, original-clock quantitative form | Original normalized offspring law, scalar spinal attraction, actual reference escape/clock, critical balance; positive w with θ=K w^(−α)−w/(α+1), K=−d C 2^α | **Proved:** `Spine/Barrier/StableUpper.lean` gives P(survival below θa_n j/n)≤exp(a_n(−w+ε)) eventually, every ε>0. No finite cross moment, finite original variance, finite family or nonextinction premise | Independent source route: `LiteratureProofTest/Mallein2018Stable/BarrierSurvival.lean`. Common finite mesh, thresholds and n prefactor are derived. Root equation avoids adding an inverse-function model; printed source-clock equivalence remains a separately stated audit obligation. |
 
 ## Dissertation Chapter 3 estimates (PDF numbering)
@@ -169,14 +169,11 @@ original increment moment is added. The exponential API handles zero
 survival probability correctly. The raw-clock constant and implicit positive
 root remain explicit; source printed-clock/inverse identification is separate.
 
-**Next:** apply the original-clock uniform marked endpoint lower rate to
-Lemma 3.4's now-proved actual finite-n entrance/first-moment product, and
-assemble the finite-suffix-upper mesh with a common threshold. The
-actual conditional normal-subtree integration, numerical second moment and
-finite-positive Cauchy–Schwarz denominator are now proved below. Theorem 3.1,
-Remark 3.2, printed-clock calibration and §4 selected speed remain open.
+**Next:** combine the now-proved raw-clock Lemmas 3.3 and 3.4 with
+one common escape/clock tuple for Theorem 3.1 and Remark 3.2. Printed-clock
+calibration and §4 selected speed remain open.
 
-### Mallein v2 Lemma 3.4: current proved scope and remaining lower bound
+### Mallein v2 Lemma 3.4: proved original-clock lower bound
 
 **Actual objects and law:** `MarkedCountLaw.lean` identifies the relative-mark
 count with the existing actual state-tree count; no replacement tree or count
@@ -235,12 +232,22 @@ actual first moment with the original joint marked-walk integral and is
 proved from existing count-law transport and markedPathManyToOne, without
 a new law or count. No finite family or cross moment is required.
 
-**Still open for full Lemma 3.4:** derive a positive entrance box from the
-stable-attraction hypotheses, instantiate the marked endpoint lower rate on
-the actual remaining horizon with the original global cutoff, and obtain
-the common finite-mesh suffix upper envelopes and finite-sum logarithmic
-rate. The finite product theorem has a uniform suffix-probability input; it
-is not a proof that the required stable asymptotic input holds. The
-count-positive/barrier-survival event link also needs final source assembly. Theorem 3.1/Remark 3.2/§4 and
-printed-clock calibration remain open. Historical checkpoint evidence is
-retained in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`.
+**Asymptotic assembly now proved:** `SpinalSuffix.lean` supplies the
+remaining-horizon marked endpoint lower and a common finite-mesh upper
+for all suffix lengths. `SpinalMomentRate.lean` derives the actual first
+and second moment exponents, including entrance/inset parameter selection.
+`BarrierLower.eventually_measure_survival_ge_exp_of_critical_scale` yields
+
+    P(original survival below theta*a_n*j/n)
+      >= exp(-((K/theta)^(1/alpha)+epsilon)*a_n)
+
+for every theta,epsilon>0, with K=-d*C*2^alpha>0 and
+a_n*kappa_X(a_n)/n→1. The positive marked entrance box follows from scalar
+attraction and two-sided stable support; (1.9) supplies the original global
+cutoff without extra moment assumptions. Native Cauchy–Schwarz and the
+existing state-tree law connect the actual count to physical BRW survival.
+No assumed box, suffix rate, second moment or survival probability is an input.
+
+**Still open:** printed-clock/inverse calibration, Theorem 3.1/Remark 3.2
+assembly and §4. The complete article is not claimed. Historical checkpoint
+evidence is retained in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`.

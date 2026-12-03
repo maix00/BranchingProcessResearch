@@ -10,12 +10,19 @@ public import BranchProc.Probability.Kernel.Survival.Basic
 public import BranchProc.Probability.Kernel.Step.Endpoint
 public import BranchProc.Probability.Sequence.IID.Basic
 public import Mathlib.Analysis.SpecificLimits.Basic
+public import BranchProc.Probability.Distributions.DomainOfAttraction.Support
+public import BranchProc.MeasureTheory.Measure.Windows.Marked
+public import BranchProc.Probability.Distributions.Stable.Attraction.Strictness
+public import BranchProc.Probability.Distributions.Stable.Support.Sign
 
 /-!
 # The actual marked-count first moment and the boundary entrance
 
 ## Public declarations
 
+* `LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.exists_entrance_box_of_stable_attraction`:
+  two-sided stable attraction of the original marginal implies a positive
+  entrance box for the correlated original joint law.
 * `LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.markedCount_firstMoment_lower`:
   E[C] ≥ exp(b) P(tube, relative family cutoff, S_n≥b), for the existing
   state-tree count C and the original joint marked increment law.
@@ -59,6 +66,23 @@ open BranchProc.ProbabilityTheory.RandomWalk
 open BranchProc.ProbabilityTheory.RandomWalk.SmallDeviation.Marked
 open scoped _root_.ENNReal _root_.Classical
 set_option backward.isDefEq.respectTransparency false
+
+/-- Mallein v2 Lemma 3.4, p.10: the positive entrance box follows
+from the original marked law and its two-sided stable attraction; no box
+probability or independence between the coordinates is an extra premise. -/
+theorem exists_entrance_box_of_stable_attraction
+    (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
+    {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
+    (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
+    (hStable : IsAlphaStable α μ) (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
+    ∃ x y A : ℝ, 0 < x ∧ x < y ∧ 0 < A ∧
+      0 < ν {z | z.1 ∈ Set.Icc (-y) (-x) ∧ z.2 ≤ A} := by
+  have hstrict := hDOA.isStrictlyAlphaStable_of_zeroCenter hStable
+  have hm := hDOA.measure_Iio_pos_of_limit (hstrict.twoSidedMass_of_cdfAtZero hcdf).1
+  have hneg : 0 < ν {z | z.1 < 0} := by
+    rw [Measure.map_apply measurable_fst measurableSet_Iio] at hm
+    exact hm
+  exact BranchProc.MeasureTheory.Measure.exists_negativeWindow_with_bounded_mark ν hneg
 
 /-- Mallein v2 Lemma 3.4, p.10: the endpoint restriction is retained when
 extracting the exponential weight from the actual first moment. -/
@@ -350,6 +374,7 @@ theorem floor_entrance_log_cost {scale : ℕ → ℝ}
   have h := ((tendsto_nat_floor_mul_div_atTop hε).comp hscale).mul_const (Real.log r)
   simpa only [Real.log_pow, Function.comp_def, div_mul_eq_mul_div] using h
 
+#print axioms exists_entrance_box_of_stable_attraction
 #print axioms floor_entrance_firstMoment_lower
 #print axioms corridor_endpoint_firstMoment_lower
 #print axioms markedCount_firstMoment_lower

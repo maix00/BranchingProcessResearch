@@ -2327,3 +2327,111 @@ pin were fixed throughout final verification; only this verification prose
 was added afterward. `git diff --check` passes. No sorry/new axiom or
 assumed stable-asymptotic conclusion is introduced. This evidence certifies
 the stated finite-n estimates, not completion of Lemma 3.4 or the article.
+
+## 2026-12-04: actual original-clock Lemma 3.4 lower bound
+
+### Generic Core dependencies and single ownership
+
+Core `1b178a0be080f62e2cd7ee2cf4ed568ccb2b9d6f` supplies two small
+support results: zero-centered attraction to a limit charging the negative
+half-line forces the increment law to charge that half-line; any joint law
+with such mass has a negative displacement box and a bounded mark with
+positive mass. Neither requires moments, stable attraction, independence of
+coordinates or a probability normalization in the second assertion.
+
+The existing continuous-corridor partition and marked lower-rate proof are
+generalized in place to an arbitrary interior terminal center and actual
+horizon H_n, retaining amplitude a_n and cutoff threshold_n. The old midpoint,
+H_n=n result is derived from this theorem, not a second implementation.
+This avoids replacing the original global mark cutoff by one indexed by H_n.
+
+### Original source hypotheses and entrance
+
+The Research statement retains arbitrary measurable original marks, their
+probability law, exponential normalization, zero-centered scalar attraction
+to an alpha-stable limit with 0<cdf(0)<1, and original weighted (1.9).
+No finite family, nonempty-offspring, finite raw variance, cross weight,
+extra positive-box premise or mark/increment independence is introduced.
+Strict stability and the clock regular variation follow from attraction.
+
+`SpinalFirstMoment.exists_entrance_box_of_stable_attraction` derives an actual
+joint box of mass r>0. `ReproductiveTail.marked_cutoff_of_weighted_family_tail`
+rewrites the original weighted tail under the actual joint spinal law and
+uses the derived clock ratio kappa(a)/kappa(delta*a) to obtain, for every
+delta>0, kappa(a_n) P_hat(B>log(1+exp(delta*a_n)))→0. This is the exact
+siblings cutoff already identified by 1+S=exp(B), not an equality of B and
+log S.
+
+The entrance remains p_n=floor(epsilon*a_n) with actual reflected endpoint
+interval [-y*p_n,-x*p_n], subsequently enclosed in a fixed scaled compact
+interval by the existing floor estimates. The original-clock critical
+balance a_n*kappa(a_n)/n→1 gives a_n/n→0 and p_n/n→0. The prefix cost is
+p_n log r/a_n→epsilon log r. Its endpoint restriction is not discarded.
+
+### Actual suffix estimates and moment assembly
+
+`SpinalSuffix.exists_remaining_endpoint_lower` uses the single Core endpoint
+proof on H_n=n-p_n. An inset linear tube and the exact difference between
+(p_n+k)/n and k/(n-p_n) yield a lower bound uniform over the actual compact
+entrance interval and retaining the final window [-epsilon*a_n,0]. The
+amplitude and all-family mark cutoff remain indexed by original n.
+
+`SpinalSuffix.eventually_uniform_suffix_upper` fixes a finite time mesh before
+taking n→infinity. A finite intersection gives one threshold for every mesh
+point. Preceding cuts and a bounded mesh gap give the upper bound for all
+H<=n and all initial positions. There is no substitution of a varying mesh
+in a fixed-parameter eventual assertion.
+
+Write K=-d*C*2^alpha>0 for the clock/escape tuple supplied by the original
+attraction theorem, and c=K*width^(-alpha). For theta>=c and delta>0 the
+actual existing marked state-tree count C_n has, for any eta>0,
+
+    E[C_n^2] <= exp((2*theta+width+delta-2*c+eta)*a_n)
+
+ultimately. This uses the already proved actual MRCA integral and native
+finite summation. The n prefactor has zero logarithmic cost by the native
+truncated-moment critical-balance theorem, not a new regular-variation or
+moment input. Explicit entrance/inset parameter choice also proves
+
+    E[C_n] >= exp(q*a_n)  for every q<theta-c, ultimately.
+
+Both are actual moments under the original state-tree law. They are not
+assumed envelopes for a replacement count.
+
+### Physical event and final quantitative statement
+
+`BarrierLower.eventually_measure_survival_ge_exp_of_critical_scale` combines
+the two moments by native Cauchy–Schwarz. The exponential second-moment
+envelope is finite and strictly positive, supplying all denominator side
+conditions. `map_stateTree_law` transports count positivity to the physical
+raw BRW; dropping the lower tube, mark and terminal restrictions includes it
+in the original event of a path surviving below theta*a_n*j/n.
+
+For theta>0, let r0=(K/theta)^(1/alpha). Choosing width=r0+epsilon/4 and
+delta=eta=epsilon/8 ensures c<=theta. With q=theta-c-eta, the probability
+ratio exponent is -width-delta-3*eta >= -r0-epsilon. Thus for every
+positive epsilon,
+
+    P(original surviving path below theta*a_n*j/n)
+      >= exp(-((K/theta)^(1/alpha)+epsilon)*a_n), ultimately.
+
+This closes the quantitative **original-increment-clock** Lemma 3.4 lower,
+including the derived positive box, original weighted tail, floor entrance,
+global truncation, terminal window, actual moments and physical event.
+It does not identify K with a differently printed limiting-law convention.
+The source norming/inverse calibration remains the independent issue recorded
+above; Theorem 3.1/Remark 3.2 and section 4 remain unclosed. The next step is
+to combine the existing raw upper and this lower using one common clock and
+escape tuple, rather than repeat either moment proof.
+
+### Verification
+
+Core full verification on the committed source tree: all five stages exit
+0 (tooling, build, 198 required fresh Lean regressions with named axiom
+audits, import boundaries and Mathlib style). Core report:
+`.lake/mallein-suffix-window-final/report.json`. Research pins that exact
+public Core revision; other dependency records are unchanged. Research
+full verification is recorded below after completion. Frozen thesis/PDF,
+main, old preflight and other split repositories are not modified.
+
+Research final verification `.lake/mallein-barrier-lower-final/report.json`: full build (11,310 jobs), all 39 fresh source-proof modules with 95 registered declaration axiom audits, native result-interface checks, changed-module Mathlib style and four literature-tooling tests each exit 0. Only standard propext/Classical.choice/Quot.sound are permitted. No sorry or new axiom is introduced.

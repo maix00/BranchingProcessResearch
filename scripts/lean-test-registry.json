@@ -262,7 +262,8 @@
     "LiteratureProofTest/Mallein2018Stable/ReproductiveTail.lean": {
       "category": "literature",
       "declarations": [
-        "LiteratureProofTest.Mallein2018Stable.ReproductiveTail.sibling_tail_of_weighted_family_tail"
+        "LiteratureProofTest.Mallein2018Stable.ReproductiveTail.sibling_tail_of_weighted_family_tail",
+        "LiteratureProofTest.Mallein2018Stable.ReproductiveTail.marked_cutoff_of_weighted_family_tail"
       ]
     },
     "LiteratureProofTest/Mallein2018Stable/SpinalSecondMoment.lean": {
@@ -287,12 +288,33 @@
     "LiteratureProofTest/Mallein2018Stable/SpinalFirstMoment.lean": {
       "category": "literature",
       "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.exists_entrance_box_of_stable_attraction",
         "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.markedCount_firstMoment_lower",
         "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.corridor_endpoint_firstMoment_lower",
         "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.entrance_endpoint_lower",
         "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.floor_entrance_window",
         "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.floor_entrance_firstMoment_lower",
         "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.floor_entrance_log_cost"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SpinalSuffix.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SpinalSuffix.exists_remaining_endpoint_lower",
+        "LiteratureProofTest.Mallein2018Stable.SpinalSuffix.eventually_uniform_suffix_upper"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SpinalMomentRate.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SpinalMomentRate.eventually_secondMoment_le_exp",
+        "LiteratureProofTest.Mallein2018Stable.SpinalMomentRate.exists_eventually_firstMoment_lower"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/BarrierLower.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.BarrierLower.eventually_measure_survival_ge_exp_of_critical_scale"
       ]
     }
   }

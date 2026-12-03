@@ -201,6 +201,7 @@ private theorem source_continuous_lower
   let K := d * C * 2 ^ α
   obtain ⟨ε₀, hε₀, hwidth₀, hcores⟩ :=
     ContinuousMap.exists_uniformCorridor_partition_margin lower upper hw hl hlr hu
+      (terminal := (lower ⊤+upper ⊤)/2) (by linarith [hw ⊤]) (by linarith [hw ⊤])
   have hecont : ContinuousAt (fun ε : ℝ => K * continuousBoundaryRealEnergy α lower
       (upper + ContinuousMap.const unitInterval (-2 * ε))) 0 := by
     have h := (continuousAt_continuousBoundaryRealEnergy_shift α lower upper hw).comp_of_eq
@@ -236,7 +237,7 @@ private theorem source_continuous_lower
   obtain ⟨hm, hmCore, hmCores, hmContain⟩ := hmGeom
   let grid := fun j : ℕ => Set.projIcc 0 1 zero_le_one ((j : ℝ) / m)
   let center := fun j : ℕ => if j = 0 then (left + right) / 2
-    else (lower (grid j) + upper (grid j)) / 2
+    else if j = m then (lower ⊤+upper ⊤)/2 else (lower (grid j) + upper (grid j)) / 2
   let radius := fun j : ℕ => if j = 0 then (right - left) / 2 else ε
   let l := fun j => lower (grid j) + ε
   let u := fun j => upper (grid j) - ε
