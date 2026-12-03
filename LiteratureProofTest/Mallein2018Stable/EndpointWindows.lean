@@ -77,17 +77,18 @@ theorem exists_endpointLowerRate_of_stableDomain
             lower < left → left ≤ right → right < upper →
             lower < target → target < upper → 0 < radius →
             D < d * (C / (((upper - lower) / 2) ^ α)) →
-            ∀ (scale threshold : ℕ → ℝ), Tendsto scale atTop atTop →
+            ∀ (scale threshold : ℕ → ℝ) (horizon : ℕ → ℕ),
+            Tendsto scale atTop atTop → (∀ᶠ n in atTop, 0 < horizon n) →
             Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) /
-              (n : ℝ)) atTop (𝓝 0) →
+              (horizon n : ℝ)) atTop (𝓝 0) →
             Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) *
               ν.real {z | threshold n < z.2}) atTop (𝓝 0) →
             ∀ᶠ n in atTop, ∀ x ∈ Set.Icc (left * scale n) (right * scale n),
-              ENNReal.ofReal (Real.exp (D * (n : ℝ) /
+              ENNReal.ofReal (Real.exp (D * (horizon n : ℝ) /
                 stableScaleTime α (ν.map Prod.fst) (scale n))) ≤
                 iidSequenceLaw ν
                   (corridorEndpointEvent (lower * scale n) (upper * scale n) 0
-                    (threshold n) n x
+                    (threshold n) (horizon n) x
                     (Set.Icc ((target - radius) * scale n) ((target + radius) * scale n))) := by
   classical
   obtain ⟨d, hd, htime⟩ :=
@@ -96,7 +97,7 @@ theorem exists_endpointLowerRate_of_stableDomain
     exists_transitionBlockLowerBound_of_stableDomain ν hDOA hStable hcdf
   refine ⟨d, hd, htime, P, hP, C, hEscape, ?_⟩
   intro lower upper left right target radius D hl hlr hu htl htu hradius hD
-    scale threshold hscale hsmall htail
+    scale threshold horizon hscale hH hsmall htail
   let κ := fun n => stableScaleTime α (ν.map Prod.fst) (scale n)
   have hslow := hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable
       (hDOA.isStrictlyAlphaStable_of_zeroCenter hStable)
@@ -105,16 +106,12 @@ theorem exists_endpointLowerRate_of_stableDomain
       hStable.alpha_pos hStable.alpha_le_two hslow).comp hscale
   have hscalePos := hscale.eventually_gt_atTop 0
   have hκpos := hκ.eventually_gt_atTop 0
-  have hnratio : Tendsto (fun n : ℕ => (n : ℝ) / n) atTop (𝓝 1) := by
-    apply tendsto_const_nhds.congr'
-    filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
-    simp [hn.ne']
   have hlocal : ∀ s : Set.Icc left right, ∃ e : ℝ, 0 < e ∧
       ∀ᶠ n in atTop, ∀ x ∈ Set.Icc (((s : ℝ) - 3 * e) * scale n)
           (((s : ℝ) + 3 * e) * scale n),
-        ENNReal.ofReal (Real.exp (D * (n : ℝ) / κ n)) ≤
+        ENNReal.ofReal (Real.exp (D * (horizon n : ℝ) / κ n)) ≤
           iidSequenceLaw ν (corridorEndpointEvent (lower * scale n) (upper * scale n) 0
-            (threshold n) n x
+            (threshold n) (horizon n) x
             (Set.Icc ((target - radius) * scale n) ((target + radius) * scale n))) := by
     intro s
     have hls : lower < (s : ℝ) := hl.trans_le s.property.1
@@ -210,21 +207,48 @@ theorem exists_endpointLowerRate_of_stableDomain
       filter_upwards [hκpos] with n hn
       change ((block n : ℝ) / (A * κ n)) * A = _
       field_simp [hn.ne', hA.ne']
-    have hbdensity : Tendsto (fun n => (block n : ℝ) / n) atTop (𝓝 0) := by
+    have hbdensity : Tendsto (fun n => (block n : ℝ) / (horizon n : ℝ)) atTop (𝓝 0) := by
       have h := hbκ.mul hsmall
       simp only [mul_zero] at h
       apply h.congr'
       filter_upwards [hκpos] with n hn
-      change ((block n : ℝ) / κ n) * (κ n / n) = _
+      change ((block n : ℝ) / κ n) * (κ n / (horizon n : ℝ)) = _
       field_simp [hn.ne']
-    let middle := fun n => n - 2 * block n
-    have htwoDensity : Tendsto (fun n => ((2 * block n : ℕ) : ℝ) / n) atTop (𝓝 0) := by
+    let middle := fun n => horizon n - 2 * block n
+    have htwoDensity : Tendsto (fun n => ((2 * block n : ℕ) : ℝ) / (horizon n : ℝ)) atTop (𝓝 0) := by
       simpa only [Nat.cast_mul, Nat.cast_ofNat, mul_div_assoc, mul_zero] using hbdensity.const_mul 2
-    have hmiddle : Tendsto (fun n => (middle n : ℝ) / n) atTop (𝓝 1) :=
-      Asymptotics.tendsto_nat_sub_div_nat_of_horizon_and_vanishingBlock hnratio htwoDensity zero_lt_one
+    have htwo : ∀ᶠ n in atTop, 2 * block n ≤ horizon n := by
+      filter_upwards [hH, htwoDensity.eventually (Iio_mem_nhds zero_lt_one)] with n hh ht
+      have hhR : (0 : ℝ) < horizon n := by exact_mod_cast hh
+      have ht' := (div_lt_one hhR).mp ht
+      exact (show 2 * block n < horizon n by exact_mod_cast ht').le
+    have hmiddle : Tendsto (fun n => (middle n : ℝ) / (horizon n : ℝ))
+        atTop (𝓝 1) := by
+      have h := (tendsto_const_nhds : Tendsto (fun _ : ℕ => (1 : ℝ)) atTop (𝓝 1)).sub htwoDensity
+      simp only [sub_zero] at h
+      apply h.congr'
+      filter_upwards [htwo, hH] with n ht hh
+      have hhR : (horizon n : ℝ) ≠ 0 := by exact_mod_cast hh.ne'
+      simp only [middle, Nat.cast_sub ht, sub_div, div_self hhR]
+    have hmiddlePos : ∀ᶠ n in atTop, 0 < middle n := by
+      filter_upwards [hmiddle.eventually (Ioi_mem_nhds zero_lt_one)] with n hh
+      by_contra hnot
+      have hz := Nat.eq_zero_of_not_pos hnot
+      simp only [hz, Nat.cast_zero, zero_div] at hh
+      exact (lt_irrefl 0) hh
+    have hrelative : Tendsto (fun n => (block n : ℝ) / (middle n : ℝ))
+        atTop (𝓝 0) := by
+      have h := hbdensity.div hmiddle one_ne_zero
+      simp only [zero_div] at h
+      apply h.congr'
+      filter_upwards [hH] with n hh
+      have hhR : (horizon n : ℝ) ≠ 0 := by exact_mod_cast hh.ne'
+      change ((block n : ℝ) / (horizon n : ℝ)) /
+        ((middle n : ℝ) / (horizon n : ℝ)) = (block n : ℝ) / (middle n : ℝ)
+      field_simp [hhR]
     obtain ⟨hcount, hshort, hlong, hshortκ, hlongκ⟩ :=
       Asymptotics.tendsto_balancedBlockPartition_of_vanishingReference
-        hmiddle zero_lt_one hblock hbdensity hκpos hbκ
+        hmiddlePos hblock hrelative hκpos hbκ
     let short := fun n => balancedBlockShortLength (middle n) (block n)
     let long := fun n => short n + 1
     have hratio (length : ℕ → ℕ) (htop : Tendsto length atTop atTop)
@@ -252,21 +276,29 @@ theorem exists_endpointLowerRate_of_stableDomain
     have hf := hend r hr₁' scale block hscalePos hblock (hratio block hblock hbκ)
       threshold (herror block hbκ)
     rw [← hbase] at hi hs hl hf
-    have hκb : Tendsto (fun n => κ n / (block n : ℝ)) atTop (𝓝 A⁻¹) := by
-      simpa only [inv_div] using hbκ.inv₀ hA.ne'
-    have hcountRate := Asymptotics.tendsto_div_nat_mul_quotientBlockCount
-      hmiddle hbpos hbdensity hκb
+    have hκmiddle : Tendsto (fun n => κ n / (middle n : ℝ)) atTop (𝓝 0) := by
+      have h := hsmall.div hmiddle one_ne_zero
+      simp only [zero_div] at h
+      apply h.congr'
+      filter_upwards [hH] with n hh
+      have hhR : (horizon n : ℝ) ≠ 0 := by exact_mod_cast hh.ne'
+      change (κ n / (horizon n : ℝ)) /
+        ((middle n : ℝ) / (horizon n : ℝ)) = κ n / (middle n : ℝ)
+      field_simp [hhR]
+    have hcountRate := Asymptotics.tendsto_succ_quotientBlockCount_mul_scale_div
+      (hκpos.mono fun _ hh => hh.le) hbpos hmiddlePos hbκ hA hκmiddle
     have hnormalized : Tendsto (fun n =>
-        q * ((balancedBlockCount (middle n) (block n) + 2 : ℕ) : ℝ) * κ n / n)
-        atTop (𝓝 (q / A)) := by
-      have h := (hcountRate.const_mul q).add (hsmall.const_mul (2 * q))
-      simp only [mul_one, mul_zero, add_zero] at h
-      convert h using 1
-      · funext n
-        simp only [balancedBlockCount, Nat.cast_add, Nat.cast_ofNat]
-        dsimp [κ]
-        ring
-      · ring
+        q * ((balancedBlockCount (middle n) (block n) + 2 : ℕ) : ℝ) * κ n /
+          (horizon n : ℝ)) atTop (𝓝 (q / A)) := by
+      have h := ((hcountRate.mul hmiddle).const_mul q).add (hsmall.const_mul q)
+      simp only [mul_one, mul_zero, add_zero, mul_one_div] at h
+      apply h.congr'
+      filter_upwards [hH, hmiddlePos] with n hh hm
+      have hhR : (horizon n : ℝ) ≠ 0 := by exact_mod_cast hh.ne'
+      have hmR : (middle n : ℝ) ≠ 0 := by exact_mod_cast hm.ne'
+      simp only [balancedBlockCount, Nat.cast_add, Nat.cast_ofNat]
+      field_simp [hhR, hmR]
+      ring
     let core n := Set.Icc (((s : ℝ) - 3 * e) * scale n) (((s : ℝ) + 3 * e) * scale n)
     let final n := Set.Icc ((target - 3 * e) * scale n) ((target + 3 * e) * scale n)
     let step n := Kernel.restrictNoise (killedMarkedStep (lower * scale n) (upper * scale n) 0)
@@ -283,13 +315,13 @@ theorem exists_endpointLowerRate_of_stableDomain
       ext ω
       exact endsInPrefix_restrictNoise_killedMarkedStep_iff _ _ _ _ _ _ _ _
     filter_upwards [hi, hs, hl, hf, hcount.eventually_gt_atTop 0,
-      Asymptotics.eventually_block_le_horizon_of_positive_density hnratio htwoDensity zero_lt_one,
+      htwo,
       hnormalized.eventually (Ioi_mem_nhds hcost), hκpos, hscalePos,
-      eventually_gt_atTop (0 : ℕ)] with n hi hs hl hf hcountN htwo hcostN hκN hscaleN hn
+      hH] with n hi hs hl hf hcountN htwo hcostN hκN hscaleN hn
     intro x hx
     let lengths := balancedBlockLengths (middle n) (block n)
     have hcountPos : 0 < balancedBlockCount (middle n) (block n) := by exact_mod_cast hcountN
-    have hsum : block n + lengths.sum + block n = n := by
+    have hsum : block n + lengths.sum + block n = horizon n := by
       rw [balancedBlockLengths_sum hcountPos]
       dsimp [middle]
       omega
@@ -314,10 +346,10 @@ theorem exists_endpointLowerRate_of_stableDomain
             ENNReal.ofReal (Real.exp q) := by
       rw [mul_comm q, Real.exp_nat_mul, ENNReal.ofReal_pow (Real.exp_nonneg q)]
       ring
-    have hDcost : D * (n : ℝ) / κ n ≤
+    have hDcost : D * (horizon n : ℝ) / κ n ≤
         q * ((balancedBlockCount (middle n) (block n) + 2 : ℕ) : ℝ) := by
       apply (div_le_iff₀ hκN).2
-      have h := (lt_div_iff₀ (show (0 : ℝ) < n by exact_mod_cast hn)).1 hcostN
+      have h := (lt_div_iff₀ (show (0 : ℝ) < horizon n by exact_mod_cast hn)).1 hcostN
       exact h.le
     refine ((ENNReal.ofReal_le_ofReal (Real.exp_le_exp.mpr hDcost)).trans
       (hpow.le.trans hprod)).trans ?_
@@ -343,6 +375,8 @@ theorem exists_endpointLowerRate_of_stableDomain
   apply hn s hsmem x
   exact ⟨le_of_lt ((lt_div_iff₀ hs).1 hsx.1), le_of_lt ((div_lt_iff₀ hs).1 hsx.2)⟩
 
+/-- The matching general-window rate at a varying actual horizon H_n;
+the cutoff remains attached to the outer sequence index n. -/
 theorem exists_endpointLogRate_of_stableDomain
     (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
     {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
@@ -358,31 +392,32 @@ theorem exists_endpointLogRate_of_stableDomain
           ∀ lower upper left right target radius : ℝ,
             lower < left → left ≤ right → right < upper →
             lower < target → target < upper → 0 < radius →
-            ∀ (scale threshold : ℕ → ℝ), Tendsto scale atTop atTop →
+            ∀ (scale threshold : ℕ → ℝ) (horizon : ℕ → ℕ),
+            Tendsto scale atTop atTop → (∀ᶠ n in atTop, 0 < horizon n) →
             Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) /
-              (n : ℝ)) atTop (𝓝 0) →
+              (horizon n : ℝ)) atTop (𝓝 0) →
             Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) *
               ν.real {z | threshold n < z.2}) atTop (𝓝 0) →
             let probability := fun n => ⨅ x : Set.Icc left right,
               iidSequenceLaw ν
                 (corridorEndpointEvent (lower * scale n) (upper * scale n) 0
-                  (threshold n) n ((x : ℝ) * scale n)
+                  (threshold n) (horizon n) ((x : ℝ) * scale n)
                   (Set.Icc ((target - radius) * scale n) ((target + radius) * scale n)))
             (∀ᶠ n in atTop, 0 < (probability n).toReal) ∧
               Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) /
-                (n : ℝ) * Real.log (probability n).toReal)
+                (horizon n : ℝ) * Real.log (probability n).toReal)
                 atTop (𝓝 (d * (C / (((upper - lower) / 2) ^ α)))) := by
   obtain ⟨d, hd, hclock, P, hP, C, hEscape, hlowerBound⟩ :=
     exists_endpointLowerRate_of_stableDomain ν hDOA hStable hcdf
   refine ⟨d, hd, hclock, P, hP, C, hEscape, ?_⟩
   intro lower upper left right target radius hl hlr hu htl htu hradius
-    scale threshold hscale hsmall htail
+    scale threshold horizon hscale hH hsmall htail
   dsimp only
   let κ := fun n => stableScaleTime α (ν.map Prod.fst) (scale n)
   let L := d * (C / (((upper - lower) / 2) ^ α))
   let probability := fun n => ⨅ x : Set.Icc left right,
     iidSequenceLaw ν
-      (corridorEndpointEvent (lower * scale n) (upper * scale n) 0 (threshold n) n
+      (corridorEndpointEvent (lower * scale n) (upper * scale n) 0 (threshold n) (horizon n)
         ((x : ℝ) * scale n)
         (Set.Icc ((target - radius) * scale n) ((target + radius) * scale n)))
   have hκ : Tendsto κ atTop atTop :=
@@ -391,29 +426,28 @@ theorem exists_endpointLogRate_of_stableDomain
       (hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable
       (hDOA.isStrictlyAlphaStable_of_zeroCenter hStable))).comp hscale
   have hLower (D : ℝ) (hD : D < L) : ∀ᶠ n : ℕ in atTop,
-      ENNReal.ofReal (Real.exp (D * (n : ℝ) / κ n)) ≤ probability n := by
+      ENNReal.ofReal (Real.exp (D * (horizon n : ℝ) / κ n)) ≤ probability n := by
     have h := hlowerBound lower upper left right target radius D hl hlr hu htl htu hradius
-      hD scale threshold hscale hsmall htail
+      hD scale threshold horizon hscale hH hsmall htail
     filter_upwards [h, hscale.eventually_gt_atTop 0] with n hn hs
     apply le_iInf
     intro x
     exact hn _ ⟨mul_le_mul_of_nonneg_right x.property.1 hs.le,
       mul_le_mul_of_nonneg_right x.property.2 hs.le⟩
   have hUpper (D : ℝ) (hD : L < D) : ∀ᶠ n in atTop,
-      probability n ≤ ENNReal.ofReal (Real.exp (D * (n : ℝ) / κ n)) := by
+      probability n ≤ ENNReal.ofReal (Real.exp (D * (horizon n : ℝ) / κ n)) := by
     have h := HorizontalTube.eventually_closedIntervalProbability_le_exp_of_stableDomain
       (ν.map Prod.fst) hDOA hEscape hd hclock
-      (by linarith : lower < upper) hD scale (fun n => n) hscale
-      (eventually_gt_atTop 0) hsmall
+      (by linarith : lower < upper) hD scale horizon hscale hH hsmall
     filter_upwards [h, hscale.eventually_gt_atTop 0] with n hn hs
     let x : Set.Icc left right := ⟨left, le_rfl, hlr⟩
     refine (iInf_le _ x).trans ?_
     let E : Set (ℕ → ℝ) := {increment |
-      InClosedInterval (lower * scale n) (upper * scale n) n (left * scale n) increment}
+      InClosedInterval (lower * scale n) (upper * scale n) (horizon n) (left * scale n) increment}
     have hinitial : left * scale n ∈ Set.Icc (lower * scale n) (upper * scale n) := by
       constructor <;> nlinarith
     have hsubset : corridorEndpointEvent (lower * scale n) (upper * scale n) 0
-        (threshold n) n (left * scale n)
+        (threshold n) (horizon n) (left * scale n)
         (Set.Icc ((target - radius) * scale n) ((target + radius) * scale n)) ⊆
         {ω | (fun j => (ω j).1) ∈ E} := by
       intro ω hω
@@ -428,7 +462,7 @@ theorem exists_endpointLogRate_of_stableDomain
       rfl
     exact (measure_mono hsubset).trans (hmap.le.trans (hn (left * scale n)))
   apply Asymptotics.tendsto_mul_log_of_eventually_exp_bounds
-  · filter_upwards [hκ.eventually_gt_atTop 0, eventually_gt_atTop (0 : ℕ)] with n hk hn
+  · filter_upwards [hκ.eventually_gt_atTop 0, hH] with n hk hn
     exact div_pos hk (by exact_mod_cast hn)
   · intro D hD
     simpa only [div_div_eq_mul_div] using hLower D hD
@@ -467,7 +501,8 @@ theorem endpointLogRate_of_sourceScale
   refine ⟨d, hd, C, hEscape.negative, ?_⟩
   intro lower upper left right target radius hl hlr hu htl htu hradius
   exact hrate lower upper left right target radius hl hlr hu htl htu hradius
-    scale (fun n => n) hsmall.tendsto_atTop hclock hstrictTail
+    scale (fun n => n) (fun n => n) hsmall.tendsto_atTop
+      (eventually_gt_atTop 0) hclock hstrictTail
 
 
 end LiteratureProofTest.Mallein2018Stable.EndpointWindows

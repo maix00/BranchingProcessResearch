@@ -1097,3 +1097,85 @@ tooling tests passed. Log prefixes are `.lake/mallein-terminal-step-*`.
 Both repositories' source worktrees are kept isolated from main, old
 preflight, website, frozen thesis and PDF; no such source was modified.
 No complete moving-marked rate or complete-article claim is made.
+
+
+### Arbitrary actual horizons and the finite transition product (2026-12-03)
+
+The existing uniform endpoint-window lower rate and its matching logarithmic
+rate now accept a separate horizon H_n: eventual positivity and
+κ_ν(a_n)/H_n→0 suffice. No H_n/n limit, regular variation of H, monotonicity,
+or comparability to the source index is assumed. All probability events end
+at the actual H_n, while the mark threshold remains threshold_n on every
+step. The raw scalar-attraction clock κ_ν(B_n)/n→d is unchanged and must not
+have n replaced by H_n. It identifies the same original stable law and d.
+
+The two steering blocks have length b_n=floor(Aκ_ν(a_n)); the residual
+horizon is H_n−2b_n. Since b_n/H_n→0, it is eventually positive and its
+ratio to H_n tends to one. The existing balanced-partition theorem is
+weakened in place to reference_length/total_length→0 and eventual positive
+total length, rather than densities relative to the unrelated sequence
+index. Its existing short/long-reference ratio lemmas are reused.
+The old positive-horizon-density quotient-count lemma is replaced by
+`tendsto_nat_div_atTop_of_zero_blockRatio`; its two native callers are
+migrated and no old-name alias remains. The remaining count-cost estimate
+uses the already general covering-quotient theorem, with the residual
+horizon as denominator. The two extra steering-block costs vanish after
+normalization. Thus no inverse-index selection or second endpoint proof
+framework is introduced.
+
+Research EndpointWindows reassembles the widened whole-horizon lower bound
+and rate through the same scalar/window, kernel and deterministic-partition
+tools. It still does not import or call Core StableEndpointLower or
+StableRate. Its source-scale corollary specializes H_n=n, derives clock
+smallness and retains the non-strict original (2.5), κ_ν(a_n)P(ξ≥n)→0.
+Neither (1.9) nor (1.10) has been removed from the article's branching/speed
+milestone or replaced by the separate finite-variance weak-moment theorem;
+these random-walk prerequisites do not themselves use those branching
+hypotheses.
+
+Composition.Bounds proves the common measurable-entrance composition
+inequality for three arbitrary state spaces, and the finite changing-core
+product for native List.prod kernel composition. It needs neither Markov
+normalization nor s-finiteness. Native kernel composition and integration
+are reused. The older same-kernel power and variable-return-block lower
+bounds now derive their integral step from this common inequality, removing
+the repeated analytic proof. Research FunctionalBlocks independently
+reassembles the source deterministic-partition product for powers of one
+kernel and changing cores, sharing only that one-composition inequality;
+it does not call Core's finite-list result.
+
+This product theorem is a conditional Markov calculation whose local
+uniform bounds are supplied by the window theorems. It is not a proof of
+an actual moving-marked path probability and is not being substituted for
+one. The next exact obligations are to identify the actual moving killed
+walk transitions, transfer the constant-cell window bounds, and use the
+existing continuous-corridor finite-partition geometry and energy squeeze.
+A minimal original-route realization can adjoin the deterministic time
+counter to the existing partial-step state for the proof, keeping one
+kernel at each outer n and the same joint law/cutoff n throughout. The
+physical walk definition is unchanged. Interval containment in a partition
+cell then gives a forward simulation from the constant-cell partial step
+to the moving one. An ignored scratch proof `.lake/StepSimulation.lean`
+checks the generic finite successful-execution implication for time-indexed
+state maps f_k, using the existing runPartialSteps iterator; it is not yet a
+public theorem. This avoids defining a parallel inhomogeneous iterator or
+assuming a random-time Markov property. The fixed deterministic cut times
+and the native product bound then give the all-n lower event. The enlarged-
+native upper comparison and continuous reciprocal-width energy squeeze
+still require implementation, so whole moving-marked Lemma 2.6 and the
+article's branch-survival/speed theorems remain open.
+
+Validation: this checkpoint pins public Core
+`914bed4e22eb0e01e2f32ee4172d15602da1d3d8`. Core's frozen production
+proofs passed `.lake/mallein-varying-product-required/report.json`: every
+stage exited 0 in 227.15 seconds, with 12,497 build jobs, all 197 required
+regressions, tooling, reviewed axiom inventories, import boundaries and
+style checks. Research's full build exited 0 (11,112 jobs); all 25
+literature entries passed in
+`.lake/mallein-varying-product-literature/report.json`. The native-result
+interface check exited 0 (10,477 jobs, the two and fifteen named declaration
+axiom inventories), and all four literature-tooling tests passed. The
+external dependency pins remain unchanged. Production proofs stayed frozen
+during these final checks; this factual validation record was appended
+afterward. No thesis source/PDF, main branch, website or former preflight
+branch was changed.
