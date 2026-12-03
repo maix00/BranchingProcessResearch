@@ -35,19 +35,8 @@ lemma clock_of_sourceScale
     (hsmall : Asymptotics.IsSmallDeviationScale scale B) :
     Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) / (n : ℝ))
       atTop (𝓝 0) := by
-  obtain ⟨_, _, _, _, _, _, _, _, B', hsmall', _⟩ :=
-    RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.exists_source_reindexed_mogulskii_data
-      hsmall hStable hDOA
-  have hslow := hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable
-      (hDOA.isStrictlyAlphaStable_of_zeroCenter hStable)
-  have hrate := tendsto_stableSmallDeviationRate_zero_of_slowVariation
-    hsmall'.stableNorming.2.1 hsmall'.stableNorming.2.2 hsmall'.scale_tendsto_atTop
-    hsmall'.scale_div_normalization_tendsto_zero hStable.alpha_pos hStable.alpha_le_two hslow
-  have hclock : Tendsto (fun n => stableScaleTime α (ν.map Prod.fst) (scale n) / (n : ℝ))
-      atTop (𝓝 0) := by
-    unfold stableSmallDeviationRate at hrate
-    simpa only [stableScaleTime, div_div, mul_comm] using hrate
-  exact hclock
+  exact RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.tendsto_stableScaleTime_div_of_smallDeviationScale
+    hsmall hStable hDOA
 
 lemma clock_and_strictTail_of_sourceScale
     (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]

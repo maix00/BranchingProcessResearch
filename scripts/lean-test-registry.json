@@ -196,6 +196,12 @@
       "declarations": [
         "LiteratureProofTest.Mallein2018Stable.MovingPartition.globalCutoff_actualMovingCorridor_partition"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/MovingRate.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.MovingRate.continuousLogRate_of_sourceScale"
+      ]
     }
   }
 }

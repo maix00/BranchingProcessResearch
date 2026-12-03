@@ -9,8 +9,14 @@ Pinned PDF SHA256:
 The paper was published in *Teoriya Veroyatnostei i ee Primeneniya* 62(2)
 (2017), 365–392, DOI 10.4213/tvp5117; the English translation is in
 *Theory of Probability and Its Applications* 62(2) (2018), 295–318,
-DOI 10.1137/S0040585X97T988611. The complete journal PDF has not been
-collated. Numbers below are **v2 numbers**, not claimed journal numbers.
+DOI 10.1137/S0040585X97T988611. The official Mathnet journal text was checked for (1.6), Theorem 2.1 and
+Lemma 2.2 (pp.367,372–374): the marked result is **Lemma 2.2**, its (2.5)
+uses the strict tail P(ξ>n), and its positivity condition uses P(Y>0).
+The byte-pinned reference remains v2, whose corresponding tail is P(ξ≥n).
+The complete journal PDF has not been byte-pinned or visually collated;
+the separate SIAM translation has not been collated. Numbers below remain
+**v2 numbers**. Primary publication record/text:
+https://www.mathnet.ru/eng/tvp5117 .
 The independent interoperability audit at revision `5b0946ea5` is additional
 source evidence, not a theorem dependency or an imported proof.
 
@@ -19,19 +25,27 @@ For comparison with the library's left-selection specialization, reflect
 positions: `x=−ℓ`, weight `exp(−x)`. Thus source negative speeds correspond
 to positive library speeds. Scale constants must be transported as well.
 
-### Normalization requires an explicit source correction
+### Normalization and the proved coefficient
 
-V2 (1.6) prints `L*(x)=x^(α−2) E[Y² 1{|Y|≤x}]` with **limiting Y**;
-(1.7) then builds `bₙ` from this function and asserts equivalence with
-attraction of the original increment X. This is not a valid universal
-normalizer for X. For Gaussian X with variance 4 and limiting Y with
-variance 1, this printed function tends to 1, yielding `bₙ∼√n`; the actual
-normalizer for convergence to that Y is `2√n`. This diagnoses the norming
-assertion, **not a counterexample to the article's main speed formula**.
-The existing Mogul'skii source-law scaling is tied to the increment law,
-with the limiting stable law and escape constant specified consistently.
-Do not identify these two conventions without a proved scaling relation.
-Publication comparison remains open; do not silently substitute X for Y.
+V2 and the official journal text of (1.6) print
+`L*(x)=x^(α−2) E[Y² 1{|Y|≤x}]` with limiting Y; (1.7) builds bₙ
+from that function. The library's truncated-moment clock instead uses the
+original increment law. The two must not be identified without a scaling
+proof. In particular, the previous Gaussian variance-4/variance-1 example
+in this audit was **not** a counterexample satisfying all source premises:
+the asserted convergence at the printed norming fails for that pair. That
+example has been withdrawn; no false-theorem claim follows from it.
+
+The actual proved rate uses scalar attraction Sₙ/Bₙ ⇒ μ, derives
+κ_X(Bₙ)/n→d>0, and gives d C 2^α ∫(g−f)^(-α), where C is the
+unit-halfwidth escape rate for that same μ. The native reindexing theorem
+produces a unit-clock norming and rescales μ by d^(1/α); its escape rate
+is d C. Thus the canonical positive constant is −2^α d C. These scaling
+facts are proved, rather than assuming d=1. An exact identification with
+the literal printed limiting-Y norming convention remains a separate
+source-interpretation obligation; the continuous raw-clock result does
+not assert it. No silent change of original law or limiting constant is
+made, and no claim about the article's main speed theorem follows yet.
 
 ## Numbered inventory
 
@@ -46,7 +60,7 @@ mathematical bridge is completed.
 | Lemma 2.2 | Many-to-one | General observed-generation/path formulas exist; reflect positions and identify source tilt in the article regression. |
 | Theorems 2.3–2.4 | Stable small deviations and functional limit | Actual scalar attraction constructs the full discrete path limit at its original norming for all 0<α≤2, including general index-one drift and Gaussian domains of infinite increment variance, with no sine or untruncated-moment premise. Finite truncation-bias bounds, Gaussian path tightness and strictness are derived; FunctionalAttraction checks the actual source assumptions. The raw Gaussian clock and horizontal marked rate include infinite-variance attraction domains. The printed normalization/escape-constant comparison remains open. |
 | Corollary 2.5 | Upper bound uniform over initial positions | Existing stable corridor estimates are dependencies. Exact source supremum statement and normalization need a source regression. |
-| Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction supplies the path limit, stable escape constant and strict local window masses for every 0<α≤2, without sine centering. Full horizontal raw-clock rates cover 0<α≤2. The actual floor-clock ratio and source-clock smallness are derived, and the joint marks/global cutoff are preserved. Horizontal general initial/terminal windows have matching rates and positivity at the true terminal generation; independent Research assembly is checked. The all-n terminal completion is now proved with its original joint final-observation law and zero logarithmic cost. The actual moving-marked finite product is now identified, including the initial grid point and final mark. Continuous-boundary cell selection/energy assembly and the printed C* normalization comparison remain open. |
+| Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction supplies the path limit, stable escape constant and strict local window masses for every 0<α≤2, without sine centering. Full horizontal raw-clock rates cover 0<α≤2. The actual floor-clock ratio and source-clock smallness are derived, and the joint marks/global cutoff are preserved. Horizontal general initial/terminal windows have matching rates and positivity at the true terminal generation; independent Research assembly is checked. The all-n terminal completion is now proved with its original joint final-observation law and zero logarithmic cost. The actual moving-marked finite product is now identified, including the initial grid point and final mark. Continuous-boundary cell/core selection, exact floor partition, energy assembly and the enlarged unmarked upper comparison are now proved with the identified raw-clock coefficient; MovingRate independently reassembles them. The literal printed C* norming comparison remains separately audited. |
 | Theorem 3.1, Remark 3.2 | Near-critical branching survival bounds and regular-variation scaling | Stable branching-barrier assembly open; finite-variance specializations are not the full result. |
 | Lemma 3.3 | Upper branching-barrier estimate | Many-to-one and uniform small-deviation dependencies exist; source formula not yet assembled. |
 | Lemma 3.4 | Lower branching-barrier estimate | Marked first moment, MRCA second moment and their probability ratio must be assembled with the stable scale. |
@@ -1256,3 +1270,47 @@ axiom inventories); all four literature-tooling tests passed. Production
 proofs were frozen during final verification; this factual record was
 appended after the reports finalized. No frozen thesis/PDF, main, old
 preflight, website or other repository was changed.
+
+## Continuous marked corridors: completed raw-clock assembly
+
+Production `Marked/Moving/StableRate` proves eventual positive probability
+and the sharp continuous-corridor logarithmic limit, uniformly over a
+nonempty compact initial interval. Only continuous separated boundaries,
+the original scalar stable attraction and source small spatial scale are
+used, with a vanishing joint mark tail. All 0<α≤2 are included; no
+finite increment variance, sine centering, boundary atomlessness or
+independence inside an increment/mark pair is supplied.
+
+The finite cell proof keeps the common outer threshold in every factor.
+The same-clock unmarked upper theorem now retains the constructed clock
+and stable-path witnesses and identifies them by uniqueness of limits
+and spatial scaling; the former weaker duplicate wrapper is removed.
+`MovingRate` independently assembles the local Research endpoint lower
+bounds and finite kernel product, then uses shared deterministic cell
+geometry, native floor cuts and the integral/Riemann limit. Its upper
+argument uses full-grid inclusion in an arbitrarily enlarged marginal
+terminal-left corridor. It does not call the complete production marked
+partition or continuous-rate theorems. The source global cutoff is n and
+v2's non-strict tail is retained.
+
+Remaining article work begins with the exact branching-barrier first and
+second moments in §3 and the selection/diameter/speed chain in §4.
+The literal printed norming convention above and the stable restart
+extension remain distinct obligations. No frozen thesis or PDF is edited.
+
+Validation for this checkpoint: public Core
+`2d5051b210e847681ba0178c38f1292e6ddb44c7` passed
+`.lake/mallein-continuous-verified-required/report.json`: every stage exit 0,
+205.43 seconds, 12,517 build jobs, all 197 required Lean regressions with
+named axiom audits, 68 tooling tests, import boundaries and Mathlib style.
+Two earlier check runs stopped on root-import placement and a missing
+explicit test import; both were corrected before the final successful run.
+Research pins exactly that public Core SHA and preserves every external
+package record. `.lake/mallein-continuous-source-verified/report.json`
+records all four final steps exiting 0: full build (11,132 jobs), all 27
+literature entries with fresh compilation and named axiom audits, the native
+result interface (10,477 jobs and the two-/fifteen-declaration inventories),
+and all four literature-tooling tests. Production and Research proof files
+were unchanged during their respective final validations. This factual
+record was appended after all reports finalized. No frozen thesis/PDF,
+main, old preflight, Pages or other repository was modified.
