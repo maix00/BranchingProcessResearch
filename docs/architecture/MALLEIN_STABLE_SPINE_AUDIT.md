@@ -1972,7 +1972,7 @@ audits, 68 tooling tests, import boundaries and Mathlib style. Core's
 
 Research pins that exact public Core SHA; every other manifest package record
 is unchanged. Research `.lake/mallein-actual-mrca-verified/report.json` records
-four actual exit-0 stages: 11,262-job build, 36 fresh literature/axiom checks,
+four actual exit-0 stages: 11,262-job build, 34 fresh literature/axiom checks,
 native 2/15-declaration interface checks, and 4 tooling tests. The three new
 source declarations and all registered declarations use only propext,
 Classical.choice and Quot.sound. Mathematical sources were fixed during this
@@ -2065,7 +2065,7 @@ The report at Core `.lake/mallein-normal-root-verified/report.json` records
 Research pins that exact public SHA; every external package record is
 unchanged and its Core dependency checkout is clean. Its final report at
 `.lake/mallein-normal-root-verified/report.json` records all four exits 0
-(130.15 seconds): 11,264-job build, 36 independent fresh literature checks
+(130.15 seconds): 11,264-job build, 34 independent fresh literature checks
 with registered axiom audits, native 2/15-declaration result-interface checks,
 and 4 tooling tests. Both new source entries and the new Core support
 theorems use only propext, Classical.choice and Quot.sound. Mathematical
@@ -2129,3 +2129,38 @@ calculation and its actual integral are proved here; this transfer is not.
 These additions are AI-assisted formalization of the cited argument and its
 reusable form; no new mathematical novelty, completed human review or external
 registry acceptance is claimed.
+
+### Numerical-root checkpoint verification
+
+Core `705e5ad2c5d53ae0533b3ac85da4eda7444a19c0` passed the final full
+check with the generalized slot/initial-position statement fixed throughout:
+12,559-job build, 197 fresh required Lean regressions with registered axiom
+checks, 68 tooling tests, import boundaries and Mathlib style, all five
+actual exits 0 (204.04 seconds). The report is
+Core `.lake/mallein-spinal-numeric-final/report.json`. An earlier interim
+run during API generalization is not the final evidence.
+
+Research pins that exact public Core SHA; every external package record is
+unchanged and the Core checkout is clean. Research's final report at
+`.lake/mallein-spinal-numeric-final/report.json` records all four actual
+exits 0 (132.44 seconds): 11,280-job build, 35 fresh independent literature
+modules with registered axiom audits, two native result-interface modules
+(2 principal and 15 bridge declarations), and 4 tooling tests. The literature
+report explicitly includes SpinalNumerical and both new declarations. New
+Core and Research entries use only propext, Classical.choice and Quot.sound.
+Proof sources were fixed throughout final verification. Only documentation
+was subsequently changed. No new axiom/sorry, moment or independence premise
+is introduced.
+
+Count correction: the preceding actual-MRCA and normal-root reports each
+contain 34 fresh literature modules, separately from the two native modules.
+Their audit counts above are corrected from 36 to 34. The present total of
+37 modules likewise means 35 literature plus two native modules, not 37
+fresh literature modules. All three literature reports were checked directly.
+
+This certifies the numerical first-normal-root sum, its whole-event integral
+probability factor and finite-coefficient integrability corollary. It does
+not certify the full actual-count second-moment bound, probability-ratio
+denominator, floor entrance, Lemma 3.4 lower asymptotic or the full article.
+Frozen thesis/PDF, main, old preflight and the other split repositories were
+not modified.
