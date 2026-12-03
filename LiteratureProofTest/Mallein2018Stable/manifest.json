@@ -6,14 +6,19 @@
     "title": "N-branching random walk with α-stable spine",
     "year": 2018,
     "results": [
-      "arXiv:1503.03762v2 Lemma 2.6, local blocks and sharp horizontal zero-start survival lower exponent only",
+      "arXiv:1503.03762v2 Lemma 2.6, local blocks and full horizontal zero-start logarithmic rate in the covered index range",
       "arXiv:1503.03762v2 Theorem 2.4, 0<alpha<2 and alpha!=1 subrange only"
     ],
     "identifier": "arXiv:1503.03762v2; DOI:10.1137/S0040585X97T988611",
     "recovery_revision": "158f67cade0a5f92723c7d5ad772e964f5f5b811",
     "replacement_production_entries": [
       "BranchProc.Probability.Kernel.Step.Noise.Retention",
-      "BranchProc.Probability.Kernel.Survival.Return.NoiseRestriction"
+      "BranchProc.Probability.Kernel.Survival.Return.NoiseRestriction",
+      "BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Stable.PathLaw.FromIncrementLaw",
+      "BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableBlocks",
+      "BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableLower",
+      "BranchProc.Probability.Process.RandomWalk.SmallDeviation.HorizontalTube.StableUpper",
+      "BranchProc.Probability.Process.RandomWalk.SmallDeviation.Marked.StableRate"
     ]
   },
   "entries": [
@@ -46,6 +51,12 @@
       "recovery_revision": "b27c44203ce6630250e58e3b06389ff5df57f0c1",
       "source_correspondence": "Source-specific reassembly of v2 Lemma 2.6 pp.6–7: fixed return blocks, global cutoff, per-block loss removal and interior-margin limit. Uses Core local block bounds but does not import or call Core StableLower. Derives the horizontal survival sharp lower exponent with the actual increment-based clock d and original-law C. Shared scalar/path/window results are not independently reproved. General starts, terminal windows, moving boundaries, unrestricted index-one drift and Gaussian functional coverage remain open; printed v2 norming caveat is retained. The source-scale corollary derives clock smallness from a_n→infinity and a_n/B_n→0 rather than assuming it; explicit divergence repairs the already documented missing hypothesis in v2 Lemma 2.6.",
       "source_review_status": "source_reassembly_shared_local_blocks"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.HorizontalRate",
+      "recovery_revision": "9b96e6732d42f9c9b06727458e7a97fdb7151eef",
+      "source_correspondence": "Mallein v2 Lemma 2.6 pp.6–7 horizontal zero-start logarithmic rate. Reassembles the separately retained Research lower argument with the shared Core Mogulskii uniform upper bound; does not import or call Core Marked.StableRate. Identifies the canonical displacement projection law, proves positivity before real logarithms and squeezes the raw-clock rate. General initial/terminal windows and moving boundaries, unrestricted index-one drift, Gaussian functional coverage and the printed limiting-law clock remain open.",
+      "source_review_status": "source_reassembly_shared_mogulskii_upper"
     }
   ]
 }

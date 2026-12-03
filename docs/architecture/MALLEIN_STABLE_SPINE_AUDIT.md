@@ -46,7 +46,7 @@ mathematical bridge is completed.
 | Lemma 2.2 | Many-to-one | General observed-generation/path formulas exist; reflect positions and identify source tilt in the article regression. |
 | Theorems 2.3–2.4 | Stable small deviations and functional limit | Actual scalar attraction now constructs the full discrete path limit at its original norming for α<2, with the explicit index-one sine condition. The general stable α≠1 subrange has a source-assumption regression; strictness is now derived. Gaussian and unrestricted index-one coverage, and the sharp small-deviation statement, remain open. |
 | Corollary 2.5 | Upper bound uniform over initial positions | Existing stable corridor estimates are dependencies. Exact source supremum statement and normalization need a source regression. |
-| Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction now supplies the functional limit, stable escape constant and strict limiting window masses for marked returns (α<2, explicit index-one condition). The actual floor-clock ratio is derived and the global cutoff is preserved. Sharp horizontal zero-start lower exponents now remove the block and interior-margin losses; the source-scale corollary derives clock smallness. Matching full rates and general entry/terminal windows/moving boundaries remain open. |
+| Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction now supplies the functional limit, stable escape constant and strict limiting window masses for marked returns (α<2, explicit index-one condition). The actual floor-clock ratio is derived and the global cutoff is preserved. The sharp horizontal zero-start logarithmic limit now has matching bounds and eventual positivity; the closed-interval upper bound is uniform over initial positions, and the source-scale corollary derives clock smallness. General entry/terminal windows and moving boundaries remain open. |
 | Theorem 3.1, Remark 3.2 | Near-critical branching survival bounds and regular-variation scaling | Stable branching-barrier assembly open; finite-variance specializations are not the full result. |
 | Lemma 3.3 | Upper branching-barrier estimate | Many-to-one and uniform small-deviation dependencies exist; source formula not yet assembled. |
 | Lemma 3.4 | Lower branching-barrier estimate | Marked first moment, MRCA second moment and their probability ratio must be assembled with the stable scale. |
@@ -495,3 +495,108 @@ throughout these checks; subsequent edits only record this evidence. These
 are local verification results, not a remote-CI or complete-article claim.
 Neither main/preflight nor Web/Sim/frozen thesis/PDF was modified, and no
 external registration or mathematical novelty claim is made.
+
+## Matching horizontal upper bound and full logarithmic rate
+
+Core `HorizontalTube/StableUpper.lean` now derives the raw-clock bound
+`P(lower aₙ≤x+Sⱼ≤upper aₙ,0≤j≤Hₙ)≤exp(DHₙ/κν(aₙ))`, eventually
+uniformly over every real initial x, for each
+`dC/((upper−lower)/2)^α<D`. It needs no mark law or tail condition. The
+stable law is intrinsic in the reference escape-rate data rather than
+repeated as an extra hypothesis. Its functional limit is derived from
+actual scalar attraction, and uniqueness identifies its law with the
+reference. The actual clock limit and positive clock value are shared
+normalization data, not assumed path convergence or tightness.
+
+The proof directly reuses the existing Mogul'skii arbitrary-block upper
+estimate: slight range widening gives a strict stable probability base by
+closed-set Portmanteau, complete blocks yield its power, and quotient-count
+asymptotics remove the fixed parameter. It does not duplicate the native
+independent-block or path comparison arguments. This unfolds the
+Mogul'skii upper argument cited in Mallein's Theorem 2.3/Corollary 2.5 and
+Lemma 2.6; the benefit over the earlier canonical-clock wrapper is an
+actual-law bound for arbitrary Hₙ with κν(aₙ)/Hₙ→0, without Hₙ/n→τ.
+No boundary-zero assumption, extra increment moment or varying diagonal
+is introduced.
+
+Core `Marked/StableRate.lean` combines this upper bound with the existing
+sharp marked lower bound. The coordinatewise projection of the joint IID
+field has exactly the canonical IID displacement law, proved by
+`iidSequenceLaw_map_coordinatewise`; no replacement noise model or
+independence within a displacement/mark pair is used. The lower bound first
+proves pₙ>0 eventually, so real logarithms never exploit log(0)=0. The
+conclusion is
+
+`κν(aₙ) log pₙ/Hₙ → dC/((upper−lower)/2)^α`
+
+for lower<0<upper, aₙ→∞, Hₙ>0, κν(aₙ)/Hₙ→0 and
+κν(aₙ)ν{mark>thresholdₙ}→0. P is the original stable path law and d is
+the actual increment-based clock. This is a complete horizontal zero-start
+survival rate in the covered index range, not just a liminf.
+
+Research `HorizontalRate.lean` independently reassembles the retained
+Research lower proof with the shared Core Mogul'skii upper result; it never
+imports or calls Core `Marked.StableRate`. Its source-scale corollary
+derives clock smallness from aₙ→∞ and aₙ/Bₙ→0 and retains source (2.5)'s
+non-strict tail and the same global n cutoff at Hₙ=n. It does not separately
+reprove the shared Mogul'skii upper machinery or scalar functional limit.
+
+**Still open:** general starting intervals and terminal windows in Lemma
+2.6, moving boundaries, unrestricted index-one drift, the discrete
+Gaussian functional endpoint, the printed source norming and C*
+identification, and the article's stable branching barriers/selection
+speed. The current α<2 and index-one sine restriction remain explicit.
+No full-article completion or stable restart extension is asserted.
+
+### Primary-source checks for subsequent barrier work
+
+The [author's publication page](https://www.math.univ-toulouse.fr/~bmallein/en/publications/brwalphaspine.html)
+explicitly labels its PDF a submitted version. The SIAM DOI page offers
+access options, and the MathNet full-text route redirected to the article
+page during this check. This does not establish collation of the published
+full text. The already pinned arXiv v2 remains the version authority.
+
+In the submitted text, (1.9) controls a relative family weight under the
+selected-child bias: `log(W/exp(ell_selected))`. Lemma 3.4 uses the relative
+sibling mark `xi=log(sum_siblings exp(V(v)−V(u)))`, with tail (3.7).
+The new Core theorem accepts arbitrary correlated displacement/mark laws
+and arbitrary global cutoff sequences, so it can use this actual mark and
+cutoff δaₙ. Do not substitute the whole-family log-weight mark from the
+finite-variance equivalence argument without proving the transfer in the
+stable regime. In particular, a stable spine need not have the second
+moment used by that equivalence. Relative family weight is `1+siblingSum`;
+this gives the strict-tail domination needed for (3.7). A real log-positive
+sibling mark handles zero siblings at positive cutoffs without inventing
+a new extended-mark process. The bias-law identification, tail rescaling
+and actual branching moment estimates are still proof obligations.
+
+### Horizontal logarithmic-rate checkpoint: executed checks
+
+Core `9b96e6732d42f9c9b06727458e7a97fdb7151eef` passed full checks in
+210.52 s: 12,481 production build jobs, all 197 required regressions
+with reviewed axioms (174.68 s), tooling, import boundaries and style
+on 2,015 production modules. Evidence is in the isolated Core worktree
+under `.lake/mallein-horizontal-rate-required`; the report records dirty
+base `b27c4420`. Production statements/proofs were frozen throughout.
+
+Research pins that immutable public SHA; all inherited dependency pins
+are unchanged. Its complete default build passed (11,090 jobs). The first
+literature pass correctly failed on the new cross-file reassembly: stale
+pre-split `LiteratureProofTest` artifacts in the dependency Core cache
+shadowed Research's own namespace during fresh entry compilation. Only
+unowned ignored cache directories in the two isolated worktrees were
+removed; no source or dependency revision was changed. Core production
+and required tests have no Research imports. The fresh entry then passed,
+and a complete clean literature pass validated all 23 entries and their
+axiom inventories. Evidence and the failed diagnostic are both retained
+under `.lake/mallein-horizontal-rate-literature-clean` and
+`.lake/mallein-horizontal-rate-literature`. This also prevents treating
+replayed old monorepo literature artifacts as independent Research evidence.
+
+The native existing N-BRW Solution/ModelBridge checks passed (10,467 jobs,
+2 and 15 reviewed axiom reports), and all four research-runner tooling tests
+passed. The dependency checkout's Git connectivity and clean pinned source
+were verified. Sources stayed frozen during final checks; only audit and
+manifest descriptions were subsequently updated. These are local results,
+not a remote-CI or complete-article claim. No main/preflight/Pages or frozen
+thesis/PDF source was modified, and no external registration was made.

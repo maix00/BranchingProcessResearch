@@ -166,6 +166,13 @@
         "LiteratureProofTest.Mallein2018Stable.HorizontalLower.exists_corridorLowerRate_of_stableDomain",
         "LiteratureProofTest.Mallein2018Stable.HorizontalLower.horizontalLower_of_sourceScale"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/HorizontalRate.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.HorizontalRate.exists_corridorLogRate_of_stableDomain",
+        "LiteratureProofTest.Mallein2018Stable.HorizontalRate.horizontalLogRate_of_sourceScale"
+      ]
     }
   }
 }
