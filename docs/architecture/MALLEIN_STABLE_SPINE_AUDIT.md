@@ -2076,3 +2076,56 @@ This certifies the actual almost-sure root/generation identification and the
 fixed-root uniform-probability integral bound, not the still-open final
 numerical MRCA sum, entrance, or Lemma 3.4 lower asymptotic. Frozen
 thesis/PDF, main and old preflight were not modified.
+
+
+## Numerical first-normal-root weight integration
+
+The exact siblings-only cutoff now gives a numerical bound for the actual
+first-normal-root weight sum. At split generation k, the selected child has
+position at least L_(k+1), and S≤exp R implies
+
+    Σ_(i≠spine child) exp(−y_i) ≤ exp(R−L_(k+1)).
+
+Multiplication by the conditional continuation factor exp(U) q_(k+1),
+followed by the already checked first-normal/generation reindexing, gives
+Σ_(k<n) exp(U−L_(k+1)+R) q_(k+1). All actual spinal families have finite
+weight by the native LocalBias density support theorem; dividing by the
+positive finite exponential parent weight identifies absolute family weight.
+Thus the all-family mark cutoff is legitimately converted to the exact
+siblings-only cutoff without adding a family-moment assumption.
+
+Core's pointwise entry uses arbitrary countable child slots, an explicit
+default slot and arbitrary real initial position. Research SpinalNumerical
+reassembles the source argument independently from shared count reindexing,
+sibling identities and existing biased-tree support; it does not call that
+completed Core entry. Integrating on the existing whole spinal corridor
+event A gives its actual probability factor P_hat(A). Finite q_j give
+finiteness of the actual root-weight integral via the same bound and the
+finiteness of the biased probability measure. No event/family independence,
+cross moment, finite offspring or additional tail assumption is used.
+
+The finite numeric root integral is **not yet** the full original-count
+second moment. Remaining: interchange/sum the fixed-normal-root actual
+conditional descendant estimates, identify P_hat(A) with an upper tube
+probability q_0, assemble the finite positive second-moment envelope and
+Cauchy–Schwarz ratio, then retain the entrance floor error and terminal
+window in the first-moment lower bound. Full Lemma 3.4 remains open.
+
+### Exact remaining integral-identification step
+
+The accepted fixed-normal-root conditional estimate is written under
+`State.generationPathLaw`, while the numerical root-weight envelope above
+is under the canonical biased `treeKernel`. These are the same process:
+`State.treeKernel_generations` and `State.pathKernel_eq_generationPathLaw`
+identify the generations pushforward of the tree law with the Dirac-root
+path law. The next proof must transport the entire measurable descendant
+count/event integrands through that map, use countable nonnegative
+integration for the fixed roots, and then apply the numerical envelope.
+No new Markov construction or event/family independence is needed. The
+existing actual-MRCA/first-normal-root a.e. identity identifies the count sum;
+it must not be used to skip this integral-law transfer. The root weight
+calculation and its actual integral are proved here; this transfer is not.
+
+These additions are AI-assisted formalization of the cited argument and its
+reusable form; no new mathematical novelty, completed human review or external
+registry acceptance is claimed.

@@ -308,3 +308,24 @@ exp(upper(n)−y) q at the inherited normal-root state y, in the same integral
 with the complete spinal event. This uses the shared path many-to-one
 endpoint-weight inequality after the actual conditional subtree comparison.
 The remaining numerical generation aggregation and entrance are not assumed.
+
+
+### Lemma 3.4 numerical first-normal-root weights
+
+`SpinalNumerical.normalRoot_expWeightIntegral_le` now proves
+
+    E_hat[1_A Σ_(u first normal, |u|≤n) exp(U−y_u) q_|u|]
+      ≤ P_hat(A) Σ_(k<n) exp(U−L_(k+1)+R) q_(k+1).
+
+`normalRoot_expWeightIntegral_ne_top` derives finiteness of the actual
+root-weight integral from finite q_(k+1), k<n. Canonical family finiteness
+is derived, not an additional hypothesis. Core's corresponding pointwise
+entry works for arbitrary countable child slots and deterministic initial
+position. Research independently reconstructs the source summation rather
+than calling the completed Core numerical entry.
+
+Still open: use normal-subtree conditional integration to identify the actual
+MRCA descendant integrals with this envelope, bound P_hat(A) by q_0 under
+the identified spinal path law, assemble the full finite second-moment
+number and its probability ratio, and prove the marked floor entrance with
+its final window. This checkpoint is not full Lemma 3.4.

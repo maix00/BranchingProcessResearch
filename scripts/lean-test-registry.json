@@ -274,6 +274,13 @@
         "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.descendantIntegral_le_originalTubeMean",
         "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.descendantIntegral_le_uniformTubeProbability"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SpinalNumerical.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SpinalNumerical.normalRoot_expWeightIntegral_le",
+        "LiteratureProofTest.Mallein2018Stable.SpinalNumerical.normalRoot_expWeightIntegral_ne_top"
+      ]
     }
   }
 }
