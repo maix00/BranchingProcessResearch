@@ -215,10 +215,38 @@ Research `Mallein2018Stable/SpinalEvent.lean` independently reconstructs the
 count partition and cutoff-removal calculation, then supplies the concrete
 full-spine indicator to the established conditional count law.
 
-**Still open:** identify/dominate each source Γ(u) by its suffix path count,
+**Still open:** identify/dominate each source Λ(u) by its suffix path count,
 use finite-generation biased density and the relative sibling budget to sum
 those actual MRCA contributions, apply the uniform prefix/suffix estimates,
 and combine with the marked first-moment entrance and retained terminal
 window. The entrance uses `p=floor(ε a_n)` and `[xp,yp]`, not the unrounded
 interval. These conditional/count statements do not yet prove the complete
 Lemma 3.4 survival lower bound; Theorem 3.1, Remark 3.2 and §4 remain downstream.
+
+
+### Mallein v2 Lemma 3.4: exact source cutoff and integrated sibling means
+
+**Proved:** the original siblings-only weight S and the all-family mark B
+satisfy 1+S=exp B at every present finite-weight selected child. The existing
+spinal event is migrated to B≤log(1+exp R), exactly log S≤R, rather than the
+previous stronger cutoff B≤R. Native extended logarithms retain log 0=−∞.
+No second family law, source event or compatibility interface is retained.
+
+`ReproductiveTail.lean` reconstructs the raw weighted (1.9) tail as a joint
+spinal-law probability and proves the siblings-only tail implication for any
+eventually nonnegative scalar prefactor. It retains the non-strict (3.7) tail and strict (1.9) tail, using
+event inclusion rather than equality of tails; exponential normalization supplies a.e. finite weight and unit joint
+mass. Neither finite variance nor a finite cross moment is assumed.
+`BarrierSteps.lean` independently integrates the actual original-law sibling
+continuation means on a measurable event, retaining that event's probability
+and the selected child's lower-position bound. The old all-family specialization
+in Core derives from the same exact sibling estimate.
+
+**Still open:** apply this one-family integral inside the complete first-normal
+subtree/spinal-path disintegration; identify each actual Λ(u) with or below its
+suffix count; sum over the actual ancestral generations and apply uniform
+prefix/suffix rates. The forced entrance still uses p=floor(ε a_n), the actual
+[xp,yp] endpoint interval, and the final terminal window. Neither the full MRCA
+aggregate nor the Lemma 3.4 entrance/probability lower bound is claimed complete.
+Theorem 3.1, Remark 3.2 and §4 remain downstream. The raw/source clock audit is
+unchanged.

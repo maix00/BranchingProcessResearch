@@ -26,7 +26,7 @@ public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Tree.Immig
   multiplied by a nonnegative stopped-information observable.
 
 B. Mallein, *N-branching random walk with α-stable spine*,
-arXiv:1503.03762v2, proof of Lemma 3.4, pp.10–11: the conditional Γ(u)
+arXiv:1503.03762v2, proof of Lemma 3.4, pp.10–11: the conditional Λ(u)
 calculation uses the original ordinary subtree distribution for siblings.
 Positions follow Core's reflected spatial convention with bias exp(−X).
 Core's general state-tree observation and optional-line law are reused; the

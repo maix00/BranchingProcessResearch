@@ -19,7 +19,11 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment
   l_0<x and the terminal corridor collapses, u_N≤l_N.
 * `LiteratureProofTest.Mallein2018Stable.BarrierSteps.siblingMean_of_relativeWeight`:
   conditional on a realized parent family and distinguished child i,
-  `∑_(j≠i) E Z_j≤exp(U−x) q exp(T) w_i` if log W+X_i≤T.
+  `∑_(j≠i) E Z_j≤exp(U−x) q exp(T) w_i` if the siblings-only
+  relative sum S≤exp(T).
+* `LiteratureProofTest.Mallein2018Stable.BarrierSteps.integrated_siblingMean_of_relativeWeight`:
+  integrates these actual child means over the joint spinal law on a measurable
+  event, retaining its probability and a lower bound for the chosen child's position.
 
 B. Mallein, *N-branching random walk with α-stable spine*,
 arXiv:1503.03762v2, proof of Lemma 3.3 pp.8–9 and Lemma 3.4 pp.10–11.
@@ -31,21 +35,18 @@ sibling-mean bound. Deterministic ancestral inclusion, general child moment
 bounds, field independence and the deterministic relative-weight identity
 are shared dependencies.
 
-The relative mark here includes the distinguished child's own weight:
-log(W/w_i), exactly the quantity in (1.9), instead of log((W−w_i)/w_i)
-in the source count. The former is nonnegative and controls the latter;
-its cutoff counts a subset and directly retains the assumed tail, including
-one-child families without a log-zero real mark, and the nonnegative mark
-convention of Lemma 2.6 even when the sibling-only logarithm is negative. This uses the same source
-truncation/first-moment/MRCA route. No finite cross moment, finite variance
-or total-family-weight tail is substituted. The finite-weight condition at
-the realized family follows almost surely from original normalization; it
-is not a new reproductive-moment condition. No (1.10) consequence is used.
+The exact source siblings-only budget is used, including S=0 when there are
+no siblings. SpinalEvent expresses log S≤T through the existing all-family
+mark B using B≤log(1+exp T); ReproductiveTail proves the (1.9) tail implication
+without equating the two marks. No finite cross moment, finite variance or
+(1.10) consequence is used. The integration is reconstructed directly from
+the pointwise source estimate and monotonicity of the nonnegative integral;
+it does not call Core's completed integrated bound.
 
-These are finite quantitative steps, not the complete asymptotics in
-Lemmas 3.3–3.4: variable prefix/suffix horizons, the boundary-start entrance,
-full spine MRCA conditional decomposition and stable energy optimization
-remain to be assembled.
+These are finite quantitative moment steps. BarrierSurvival assembles the
+raw-clock Lemma 3.3 upper bound. For Lemma 3.4, the full ancestral-generation
+MRCA sum and the marked boundary entrance with its final endpoint window
+remain to be assembled; the integrated bound here is for one actual family.
 -/
 
 @[expose] public section
@@ -135,24 +136,67 @@ theorem siblingMean_of_relativeWeight
     (hp : ∀ y : ℝ, x + y ∈ window → tiltedIncrementFieldLaw φ μ
       {increment | prependHistory x (history n (x + y) increment) ∈ corridor} ≤ q)
     (ξ : Step ℕ X) (i : ℕ) (hi : survive ξ i)
-    (hf : totalPotentialWeight φ (-1) ξ ≠ ∞) {T : ℝ}
-    (hT : logTotalPotentialWeight φ ξ + ξ.potentialValue' φ i ≤ T) :
+    {T : ℝ} (hT : relativeSiblingWeight φ (ξ, i) ≤ ENNReal.ofReal (Real.exp T)) :
     (∑' j : ℕ, if j ≠ i then ∫⁻ η, pathGenerationChildObservable φ n
       (corridor.indicator fun _ => (1 : ℝ≥0∞)) x j ξ η ∂offspringFieldLaw μ else 0) ≤
       (ENNReal.ofReal (Real.exp (U - x)) * q) *
         (ENNReal.ofReal (Real.exp T) * realizedPotentialWeight φ (-1) ξ i) := by
   apply sibling_mean_of_budget φ μ hboundary n x U corridor hc ht window q hw hp
     ξ i (ENNReal.ofReal (Real.exp T))
-  have hsum : (∑' j : ℕ, if j ≠ i then realizedPotentialWeight φ (-1) ξ j else 0) ≤
-      totalPotentialWeight φ (-1) ξ := by
-    apply tsum_le_tsum
-    intro j
-    dsimp only
-    split_ifs <;> simp_all
-  exact hsum.trans (totalPotentialWeight_le_of_relative_log_le φ (-1) ξ i hi hf
-    (by simpa only [neg_one_mul, sub_neg_eq_add, logTotalPotentialWeight] using hT))
+  simpa only [ne_eq, ite_not] using siblingPotentialWeight_le_of_cutoff φ (ξ, i) hi hT
+
+/-- Integrating the actual sibling continuation means on a measurable family/child
+ event requires only its sibling budget and the selected child's lower position.
+ No cross moment or independence of the event and family is assumed. -/
+theorem integrated_siblingMean_of_relativeWeight
+    {X : Type*} [MeasurableSpace X]
+    (φ : Potential X) (μ : Measure (Step ℕ X)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ)
+    (n : ℕ) (x U L : ℝ) (corridor : Set (Fin (n + 2) → ℝ))
+    (hc : MeasurableSet corridor)
+    (ht : ∀ p ∈ corridor, p ⟨n + 1, by omega⟩ ≤ U)
+    (window : Set ℝ) (q : ℝ≥0∞)
+    (hw : ∀ p ∈ corridor, p ⟨1, by omega⟩ ∈ window)
+    (hp : ∀ y : ℝ, x + y ∈ window → tiltedIncrementFieldLaw φ μ
+      {increment | prependHistory x (history n (x + y) increment) ∈ corridor} ≤ q)
+    (A : Set (Step ℕ X × ℕ)) (hA : MeasurableSet A) (T : ℝ)
+    (ha : ∀ p ∈ A, survive p.1 p.2 ∧ relativeSiblingWeight φ p ≤ ENNReal.ofReal (Real.exp T) ∧
+      L ≤ x + p.1.potentialValue' φ p.2) :
+    (∫⁻ p, A.indicator (fun p => ∑' j : ℕ, if j ≠ p.2 then
+        ∫⁻ η, pathGenerationChildObservable φ n
+          (corridor.indicator fun _ => (1 : ℝ≥0∞)) x j p.1 η ∂offspringFieldLaw μ
+        else 0) p ∂tiltedFamilyChildLaw φ (-1) μ) ≤
+      ((ENNReal.ofReal (Real.exp (U - x)) * q) *
+        (ENNReal.ofReal (Real.exp T) * ENNReal.ofReal (Real.exp (x - L)))) *
+          (tiltedFamilyChildLaw φ (-1) μ) A := by
+  classical
+  calc
+    _ ≤ ∫⁻ p, A.indicator (fun _ =>
+        (ENNReal.ofReal (Real.exp (U - x)) * q) *
+          (ENNReal.ofReal (Real.exp T) * ENNReal.ofReal (Real.exp (x - L)))) p
+          ∂tiltedFamilyChildLaw φ (-1) μ := by
+      apply lintegral_mono
+      intro p
+      by_cases h : p ∈ A
+      · simp only [Set.indicator_of_mem h]
+        obtain ⟨hs, hK, hL⟩ := ha p h
+        have hweight : realizedPotentialWeight φ (-1) p.1 p.2 ≤
+            ENNReal.ofReal (Real.exp (x - L)) := by
+          simp only [realizedPotentialWeight, hs, ite_true]
+          apply ENNReal.ofReal_le_ofReal
+          apply Real.exp_le_exp.mpr
+          linarith
+        exact (siblingMean_of_relativeWeight φ μ hboundary n x U
+          corridor hc ht window q hw hp p.1 p.2 hs hK).trans
+            (mul_le_mul' le_rfl (mul_le_mul' le_rfl hweight))
+      · simp only [Set.indicator_of_notMem h, le_refl]
+    _ = _ := by
+      rw [lintegral_indicator hA, lintegral_const]
+      simp only [Measure.restrict_apply_univ, mul_comm]
 
 end LiteratureProofTest.Mallein2018Stable.BarrierSteps
 
 #print axioms LiteratureProofTest.Mallein2018Stable.BarrierSteps.firstMoment_crossing_bound
 #print axioms LiteratureProofTest.Mallein2018Stable.BarrierSteps.siblingMean_of_relativeWeight
+
+#print axioms LiteratureProofTest.Mallein2018Stable.BarrierSteps.integrated_siblingMean_of_relativeWeight

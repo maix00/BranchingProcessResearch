@@ -213,7 +213,8 @@
       "category": "literature",
       "declarations": [
         "LiteratureProofTest.Mallein2018Stable.BarrierSteps.firstMoment_crossing_bound",
-        "LiteratureProofTest.Mallein2018Stable.BarrierSteps.siblingMean_of_relativeWeight"
+        "LiteratureProofTest.Mallein2018Stable.BarrierSteps.siblingMean_of_relativeWeight",
+        "LiteratureProofTest.Mallein2018Stable.BarrierSteps.integrated_siblingMean_of_relativeWeight"
       ]
     },
     "LiteratureProofTest/Mallein2018Stable/BarrierPrefix.lean": {
@@ -254,7 +255,14 @@
         "LiteratureProofTest.Mallein2018Stable.SpinalEvent.spinalCorridorEvent_iff_on_ray",
         "LiteratureProofTest.Mallein2018Stable.SpinalEvent.immigration_count_on_spinalCorridor_condLExp",
         "LiteratureProofTest.Mallein2018Stable.SpinalEvent.immigration_count_on_spinalCorridor_condLExp_le",
-        "LiteratureProofTest.Mallein2018Stable.SpinalEvent.spinal_count_decomposition"
+        "LiteratureProofTest.Mallein2018Stable.SpinalEvent.spinal_count_decomposition",
+        "LiteratureProofTest.Mallein2018Stable.SpinalEvent.spinalCorridorCondition_sibling_iff"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/ReproductiveTail.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.ReproductiveTail.sibling_tail_of_weighted_family_tail"
       ]
     }
   }

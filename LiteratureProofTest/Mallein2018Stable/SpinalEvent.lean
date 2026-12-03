@@ -18,6 +18,9 @@ public import LiteratureProofTest.Mallein2018Stable.MarkedCountLaw
 * `LiteratureProofTest.Mallein2018Stable.SpinalEvent.spinalCorridorCondition`
   imposes the actual scalar corridor and relative-family cutoff on the existing
   joint ancestral observations.
+* `LiteratureProofTest.Mallein2018Stable.SpinalEvent.spinalCorridorCondition_sibling_iff`
+  proves the calibrated threshold is exactly the original sibling-log cutoff
+  on present finite-weight families.
 * `LiteratureProofTest.Mallein2018Stable.SpinalEvent.spinalCorridorEvent` is
   the generation-n spinal corridor event, retaining the relative family
   cutoff at every selected ancestral child and both endpoint generations.
@@ -45,11 +48,12 @@ path count. It does not call Core's completed integral comparison.
 
 B. Mallein, *N-branching random walk with α-stable spine*,
 arXiv:1503.03762v2, proof of Lemma 3.4, pp.10–11, full-spine good event
-in the conditional Γ(u) estimate. The explicit cutoff below uses the
-all-family relative mark log W+X from (1.9), which dominates the source's
-siblings-only log weight. It is the already retained, potentially smaller
-qualified count; its count partition and conditional laws are exact for this
-stated version. No equivalence with the siblings-only event is claimed.
+in the conditional Λ(u) estimate. The cutoff is expressed through the
+all-family mark log W+X with the exact
+threshold log(1+exp R), not R. At a present finite-weight family this is exactly
+the source sibling-log cutoff ξ≤R, including ξ=−∞ for no siblings. The
+pointwise equivalence below retains those domain hypotheses; normalization
+transfers a.e. finiteness to the joint spinal law without an added moment.
 Positions use Core's reflected exp(−X)
 convention. The observation reads inherited states and strict ancestors'
 whole offspring families. It does not inspect normal descendants or own
@@ -73,7 +77,7 @@ def spinalCorridorCondition {ι : Type*} (B : Spine.LocalBias ℝ ι)
     lower k ≤ ((p.1 k).map (Sum.elim id Subtype.val)).getD 0 ∧
     ((p.1 k).map (Sum.elim id Subtype.val)).getD 0 ≤ upper k) ∧
   ∀ j : Fin u.length, BranchingRandomWalk.relativeSpinalWeight realPotential
-    ((p.2 j).map (Sum.elim id Subtype.val),u.get j) ≤ R
+    ((p.2 j).map (Sum.elim id Subtype.val),u.get j) ≤ Real.log (1 + Real.exp R)
 
 private theorem measurableSet_corridorCondition {ι : Type*} [Countable ι]
     (B : Spine.LocalBias ℝ ι) (lower upper : ℕ → ℝ) (R : ℝ) (u : List ι) :
@@ -96,10 +100,30 @@ private theorem measurableSet_corridorCondition {ι : Type*} [Countable ι]
   have h1 := MeasurableSet.iInter fun k : Fin (u.length + 1) =>
     (measurableSet_le (measurable_const (a := lower k)) (hpos k)).inter
       (measurableSet_le (hpos k) (measurable_const (a := upper k)))
-  have h2 := MeasurableSet.iInter fun j => measurableSet_le (hmark j) (measurable_const (a := R))
+  have h2 := MeasurableSet.iInter fun j => measurableSet_le (hmark j) (measurable_const (a := Real.log (1 + Real.exp R)))
   convert h1.inter h2 using 1
   ext p
   simp only [spinalCorridorCondition,Set.mem_ofPred_eq,Set.mem_inter_iff,Set.mem_iInter]
+
+/-- Exact source sibling-log cutoffs represented by the existing all-family
+mark. No equality of the two logarithms is used. -/
+theorem spinalCorridorCondition_sibling_iff {ι : Type*} (B : Spine.LocalBias ℝ ι)
+    (lower upper : ℕ → ℝ) (R : ℝ) (u : List ι)
+    (p : (Fin (u.length + 1) → Option (ℝ ⊕ B.domain)) ×
+      (Fin u.length → Step ι (ℝ ⊕ B.domain)))
+    (hs : ∀ j, survive ((p.2 j).map (Sum.elim id Subtype.val)) (u.get j))
+    (hf : ∀ j, totalPotentialWeight realPotential (-1)
+      ((p.2 j).map (Sum.elim id Subtype.val)) ≠ ∞) :
+    spinalCorridorCondition B lower upper R u p ↔
+      ((∀ k : Fin (u.length + 1),
+        lower k ≤ ((p.1 k).map (Sum.elim id Subtype.val)).getD 0 ∧
+        ((p.1 k).map (Sum.elim id Subtype.val)).getD 0 ≤ upper k) ∧
+      ∀ j : Fin u.length, ENNReal.log (BranchingRandomWalk.relativeSiblingWeight realPotential
+        ((p.2 j).map (Sum.elim id Subtype.val),u.get j)) ≤ (R : EReal)) := by
+  unfold spinalCorridorCondition
+  apply and_congr Iff.rfl
+  exact forall_congr' fun j =>
+    (BranchingRandomWalk.log_relativeSiblingWeight_cutoff_iff realPotential _ (hs j) (hf j) R).symm
 
 /-- The complete finite spinal good event, before any normal-subtree averaging. -/
 def spinalCorridorEvent {ι : Type*} (B : Spine.LocalBias ℝ ι) (n : ℕ)
@@ -121,7 +145,7 @@ theorem measurableSet_spinalCorridorEvent {ι : Type*} [Countable ι]
     (measurableSet_corridorCondition B lower upper R)
 
 /-- On the realized unique ray this is exactly the event imposed on that
-spine, for the stated full-family cutoff version. -/
+spine, with the calibrated original sibling-weight threshold. -/
 theorem spinalCorridorEvent_iff_on_ray {ι : Type*}
     (B : Spine.LocalBias ℝ ι)
     (x : Π k : ℕ, (Unit × (Fin k → ι)) → Option (ℝ ⊕ B.domain))
@@ -348,6 +372,7 @@ theorem spinal_count_decomposition {α : Type*} (B : Spine.LocalBias ℝ α)
         exact hu (hkn ▸ hk.symm)
   rw [hav] at he
   exact he.trans (add_comm _ _)
+#print axioms spinalCorridorCondition_sibling_iff
 #print axioms spinalCorridorCondition
 #print axioms spinalCorridorEvent
 #print axioms measurableSet_spinalCorridorEvent

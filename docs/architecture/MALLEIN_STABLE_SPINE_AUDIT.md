@@ -1751,13 +1751,12 @@ instantiates them with scalar corridor bounds and the relative family mark at
 **every** chosen ancestral child, including the terminal edge. It proves that,
 when distinguished nodes are exactly the realized ray, its existential event
 is precisely the stated scalar and full-family constraints on that ray.
-The budget observes log W+X of (1.9), which dominates the siblings-only log
-weight ξ in the source Lemma 3.4. The qualified count may therefore be smaller
-than the source count; no literal equality of those cutoff events is asserted.
-This is the previously retained relative-mark version, with the same source
-first/second-moment route and no finite-variance tail substitution. It then inserts the concrete
-indicator into the existing normal-subtree conditional count identity, with
-no assumed measurability of the coefficient.
+At this checkpoint the cutoff was the stronger log W+X≤R, giving a subset
+of the original count. The later exact-cutoff checkpoint below replaces that
+threshold in the same event by log(1+exp R), proving its pointwise equivalence
+to the original siblings-only logarithmic cutoff on present finite-weight
+families. The full-spine indicator still enters the existing normal-subtree
+conditional identity without an assumed coefficient-measurability premise.
 
 The count split is also proved deterministically. General line reindexing in
 `Combinatorics/UlamHarris/Line/Sum.lean` retains a separate unexited payoff;
@@ -1823,3 +1822,80 @@ after the final four reports completed; no Lean proof source changed during
 the run. Frozen thesis/PDF, main, old preflight and website repositories were
 not modified. No new axiom, sorry, compatibility alias, extra reproductive
 moment or second process/law interface was introduced.
+
+
+## Exact original sibling cutoff and one-family integral
+
+This checkpoint supersedes the stronger B≤R source-event choice in the preceding
+conditioning checkpoint. For w_i=exp(−X_i), W=Σ_j w_j and present i with W finite,
+S=Σ_(j≠i)w_j/w_i and B=log W+X_i satisfy 1+S=exp B. Consequently
+log S≤R iff S≤exp R iff B≤log(1+exp R). The first logarithm is the native extended
+logarithm: it equals −∞ when there are no siblings. The all-family real score is
+not identified with that logarithm. `SpinalEvent.spinalCorridorCondition` is
+updated in place to the calibrated threshold, with its pointwise equivalence
+proved under present/finite realized families; all its existing stopped-event
+measurability and normal-subtree conditional formulas recompile unchanged.
+
+For the source (1.9) weighted integral, the one-generation marked compensation
+formula gives exactly the joint-law B tail. The S-log tail is bounded by that
+strict B tail at the same R: log S≥R implies S≥exp R and exp B=1+S>S.
+`ReproductiveTail.sibling_tail_of_weighted_family_tail`
+therefore proves c(R) Qhat(log S≥R)→0 whenever the raw weighted B tail times
+c(R) tends to zero and c is eventually nonnegative. This includes the source
+prefactor, without importing a finite-variance equivalence or assuming equality
+of the two tail events. Raw a.e. finite W and probability of Qhat follow from
+E W=1. The structural transfer helper in Core works even without normalization.
+
+For each actual family, S≤K gives Σ_(j≠i)w_j≤K w_i without a finite-W premise.
+Original-law continuation means are bounded childwise by exp(U−x)q w_j;
+summing and using the selected child's absolute position x+X_i≥L gives
+Σ_(j≠i)E Z_j≤exp(U−x)q K exp(x−L). Integrating on a measurable family/child
+event A retains its actual Qhat(A) factor. No independence of A and the family
+is asserted or needed. Core exposes arbitrary nonnegative K, including infinity;
+Research independently reconstructs the source K=exp R integration from the
+child estimate and nonnegative integral monotonicity, without calling Core's
+completed integrated sibling theorem. The stronger all-family Core cutoff
+specialization is now derived from this single exact-budget implementation.
+
+### Remaining mathematical boundary
+
+This is a one-family integral, not the complete finite-generation MRCA bound.
+The remaining chain is actual source Λ(u) suffix-count domination, the full spinal
+conditioning and sum over generations with uniform prefix/suffix bounds,
+followed by the marked forced entrance with p=floor(ε a_n), interval [xp,yp]
+and retained terminal constraint. The entrance rounding must not be replaced
+by [xε a_n,yε a_n] pointwise. Lemma 3.4, Theorem 3.1, Remark 3.2 and §4 are not
+claimed closed. The printed/source normalization issue is not changed here.
+
+The source p.11 denotes the descendant count by Λ(u); references to Γ(u) in
+older audit entries refer to this same still-unassembled descendant count,
+not a separate source random variable. The full record many-to-one theorem
+`Spine.familyPathManyToOne` already retains all ancestral families and slots,
+and `Spine.markedPathManyToOne` supplies their joint increment/mark IID
+projection. The entrance first moment can use these established identities;
+there is no need to postulate an additional actual-spine mark independence law.
+The original p.10 display drops its final window and uses the unrounded
+[xεa_n,yεa_n]; the already recorded repair must retain the final window and
+actual [xp,yp] before a limiting interior enlargement.
+
+
+### Exact-cutoff checkpoint verification
+
+Core `7cd94d8226dad6a4c0f840ca194492f61f5b8e2b` completed the final full check
+with proof sources fixed throughout: all five stages exited 0, 12,553 build
+jobs, 197 fresh required Lean regressions with registered axiom verification,
+68 tooling tests, import boundaries and Mathlib style. The final report is
+Core `.lake/mallein-sibling-source-exact-verified/report.json` (236.86 seconds).
+This final run followed the strengthening to the source's non-strict (3.7)
+sibling tail; the earlier in-progress run is not the final evidence.
+
+Research pins that exact public Core SHA; every other manifest package record
+is unchanged. Research `.lake/mallein-sibling-source-exact-verified/report.json`
+records four actual exit-0 stages (152.95 seconds): the 11,258-job build,
+35 fresh literature Lean/axiom checks, the native 2/15-declaration interface
+checks, and 4 tooling tests. Source proofs were fixed throughout those checks.
+Registered declarations use only propext, Classical.choice and Quot.sound;
+no new axiom, sorry, or additional reproductive moment is introduced.
+These checks certify the exact tail/calibration and one-family integral
+checkpoint above, not the still-open complete Lemma 3.4 MRCA/entrance bound.
+Frozen thesis sources/PDF, main and old preflight were not modified.
