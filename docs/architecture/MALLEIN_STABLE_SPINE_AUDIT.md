@@ -59,11 +59,11 @@ mathematical bridge is completed.
 | Proposition 2.1 | Biased tree and spine | General `BranchingProcess/Spine/LocalBias` and homogeneous specializations exist. Exact source notation/assumption regression pending. |
 | Lemma 2.2 | Many-to-one | General observed-generation/path formulas exist; reflect positions and identify source tilt in the article regression. |
 | Theorems 2.3–2.4 | Stable small deviations and functional limit | Actual scalar attraction constructs the full discrete path limit at its original norming for all 0<α≤2, including general index-one drift and Gaussian domains of infinite increment variance, with no sine or untruncated-moment premise. Finite truncation-bias bounds, Gaussian path tightness and strictness are derived; FunctionalAttraction checks the actual source assumptions. The raw Gaussian clock and horizontal marked rate include infinite-variance attraction domains. The printed normalization/escape-constant comparison remains open. |
-| Corollary 2.5 | Upper bound uniform over initial positions | Existing stable corridor estimates are dependencies. Exact source supremum statement and normalization need a source regression. |
+| Corollary 2.5 | Upper bound uniform over initial positions | The full all-initial-position supremum rate is now proved with the raw increment clock. UniformStart independently retains the finite-cover/enlargement proof; starts outside the initial section have zero probability. Literal printed norming identification remains separate. |
 | Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction supplies the path limit, stable escape constant and strict local window masses for every 0<α≤2, without sine centering. Full horizontal raw-clock rates cover 0<α≤2. The actual floor-clock ratio and source-clock smallness are derived, and the joint marks/global cutoff are preserved. Horizontal general initial/terminal windows have matching rates and positivity at the true terminal generation; independent Research assembly is checked. The all-n terminal completion is now proved with its original joint final-observation law and zero logarithmic cost. The actual moving-marked finite product is now identified, including the initial grid point and final mark. Continuous-boundary cell/core selection, exact floor partition, energy assembly and the enlarged unmarked upper comparison are now proved with the identified raw-clock coefficient; MovingRate independently reassembles them. The literal printed C* norming comparison remains separately audited. |
 | Theorem 3.1, Remark 3.2 | Near-critical branching survival bounds and regular-variation scaling | Stable branching-barrier assembly open; finite-variance specializations are not the full result. |
-| Lemma 3.3 | Upper branching-barrier estimate | Many-to-one and uniform small-deviation dependencies exist; source formula not yet assembled. |
-| Lemma 3.4 | Lower branching-barrier estimate | Marked first moment, MRCA second moment and their probability ratio must be assembled with the stable scale. |
+| Lemma 3.3 | Upper branching-barrier estimate | The actual first-crossing prefix reduction and finite many-to-one sum are now proved without stable or moment assumptions, with independent BarrierSteps reassembly. Prefix horizons, the shrinking terminal corridor, Riemann/max optimization and the asymptotic rate remain open. |
+| Lemma 3.4 | Lower branching-barrier estimate | Relative sibling-weight control and conditional original-law child continuation means are now proved and independently reassembled. Full marked entrance/first-moment lower bound, spine MRCA conditioning, stable prefix/suffix rate and final moment ratio remain open. Whole-family-tail finite-variance specializations are not substituted for source (1.9). |
 | Remark 3.5 | Conditional ODE formulation | Not claimed as an unconditional theorem; source itself conditions this observation on an ODE solution. |
 | Lemma 4.1, Corollary 4.2 | Offspring/population/capacity coupling | General selection and actual process-law couplings exist; exact comparison of different reproduction laws needs a source regression. |
 | Lemmas 4.3–4.4, Remark 4.5 | Diameter, all-rank common speed, variational expectations | Existing first-moment left-endpoint speed is not automatically the full source diameter/all-rank/inf-sup assertion. Audit each output and source (1.10). |
@@ -1314,3 +1314,142 @@ and all four literature-tooling tests. Production and Research proof files
 were unchanged during their respective final validations. This factual
 record was appended after all reports finalized. No frozen thesis/PDF,
 main, old preflight, Pages or other repository was modified.
+
+## Uniform initial positions and finite branching-barrier steps
+
+V2 Corollary 2.5, p.5 is a supremum over every real initial position;
+its journal counterpart is Corollary 2.1, p.372. It is not the infimum
+over an interior compact initial interval in Lemma 2.6. `Path/Uniform`
+now retains the source finite-cover proof: starts outside [f(0),g(0)]
+give an empty event; finitely many intervals around starts cover that
+compact interval; each event is contained in a widened continuous corridor.
+Energy continuity removes the width margin. The same original raw clock
+and escape witness are used in every cover element. The ordinary one-start
+lower bound comes from zero marks in the general lower theorem, not from
+the uniform-start upper theorem, so the proof dependency is acyclic.
+Research `UniformStart` independently reassembles that source upper proof
+and log squeeze. Neither extra increment moments nor a uniform-initial
+conclusion assumed as input is used.
+
+The code constant C is the negative small-radius escape exponent for the
+range-diameter tube of width 2r. The existing
+`IsStableLevyProcess.exists_jointCorridorEscapeRate` identifies its constant
+with the centered corridor (-r,r) under the same stable path law. Spatial
+self-similarity and the arbitrarily narrower/wider corridor comparison give
+the source width-one convention C_*=-2^α C for that **same** stable law.
+The raw walk limit remains d C 2^α E(f,g), with κ_X(B_n)/n→d; the unit-clock
+reindexed reference is spatially scaled by d^(1/α), with constant d C.
+Therefore its canonical width-one constant is -2^α d C. These two reference
+laws must not be silently identified. For any separately specified source
+clock κ_s, conversion of the raw logarithmic limit requires proving
+κ_s(a_n)/κ_X(a_n)→r, giving coefficient r d C 2^α; the literal source
+coefficient for the unscaled stable Y requires r d=1. The printed
+L*(x)=x^(α−2)E[Y²1{|Y|≤x}] remains in both v2 and the official journal text.
+An exact proof of this source-clock conversion along its printed norming
+has not been supplied. This is the precise remaining normalization bridge,
+not a demonstrated counterexample or permission to replace Y by X.
+
+`Spine/Path/Crossing` proves the actual source Lemma 3.3 finite sum,
+reflected to the library's left-selection convention. The deterministic
+ancestral inclusion uses the first crossing of l before u_N≤l_N, retains
+surviving prefixes, and then the existing many-to-one/first-moment bound gives
+P(survival below u)≤Σ_(k=1)^N exp(l_k−initial) P(l_j<S_j≤u_j,j<k).
+It does not yet prove the shrinking-curve asymptotic in Lemma 3.3.
+
+Lemma 3.4 uses ξ(u)=log(Σ_(v sibling of u)e^(V(v)−V(u))), which may be
+minus infinity in a one-child family. Condition (1.9) instead directly
+controls log(W/w_i), including the distinguished child's weight. Using
+that nonnegative mark keeps a subset of the source-counted paths and gives
+Σ_(j≠i)w_j≤W≤exp(T)w_i under its cutoff. This preserves the source
+truncation/first-moment/spinal-MRCA argument. It does **not** assert the
+finite-variance equivalence with a total-family-weight tail in the general
+stable setting. `siblingContinuationMean_le_of_weight_bound` proves the
+conditional mean estimate under the weaker, exact sibling-weight budget;
+`...of_relative_log_le` derives the source-(1.9) sufficient condition.
+Finite W at a realized surviving child is a pointwise domain condition;
+original normalization makes it a.s. valid and supplies no new moment.
+The independently reassembled BarrierSteps entry checks this precise sum.
+No completed asymptotic first/second moment or full spine MRCA conditional
+factorization is claimed yet; (1.9) and (1.10) are unchanged and not silently
+discharged by finite-variance results.
+
+## Finite-time comparison with Mallein's critical-rate selection article
+
+The distinct reference is Bastien Mallein, *Branching random walk with
+selection at critical rate*, arXiv:1502.07390v3, Theorem 4.2 and Remark 4.3;
+Bernoulli 23(3) (2017), 1784–1821, DOI 10.3150/15-BEJ796. Theorem 4.2
+assumes its own (1.1)–(1.3), with positive continuous h, and gives both
+extremal endpoints divided by n^(1/3), almost surely. Remark 4.3 explicitly
+specializes constant h to fixed capacity on scale (log N)^3/h^3. This
+already supplies an a=1, same-scale almost-sure endpoint comparison; it is
+not merely a fixed-N speed theorem, and must be included in novelty comparisons.
+It does not assert the general initial exponent a or L¹ convergence.
+The rightmost endpoint corresponds after reflection to the library's
+left frontier. Constant h=t^(-1/3) gives the reflected full-capacity
+coefficient -1+(π²σ²/2)t. Its displayed statements concern the article's
+specified triangular capacities, so an exact arbitrary-N reindexing must
+be checked before claiming a literal equivalence of every public statement.
+
+The stable finite-horizon scale relevant to a future extension is
+T_N=(log N)^(α+1)/L*(log N). The stable selected-speed formula alone
+cannot give its endpoint L¹ limit: fixed-N time convergence supplies no
+uniform error at these N-dependent times, nor uniform integrability.
+No general stable finite-horizon L¹ or restart extension is asserted here.
+Primary texts: https://arxiv.org/html/1503.03762v2 ,
+https://www.mathnet.ru/eng/tvp5117 ,
+https://arxiv.org/html/1502.07390v3 .
+
+### Separate issue in the literal global inverse (1.7)
+
+A visual check of v2 p.2 confirms that (1.7) takes the infimum over all
+x>0 with equality κ_Y(x)=n; no large-x restriction is printed. This has
+a small-branch problem independently of the X/Y scaling distinction.
+For standard normal Y with density φ, put
+H(x)=E[Y²1{|Y|≤x}]=2∫₀ˣ t²φ(t)dt. Continuity and φ(0)>0 give
+H(x)~(2φ(0)/3)x³ as x↓0 and hence κ_Y(x)=x²/H(x)~3/(2φ(0)x)→∞.
+For each ε>0 and every integer n>κ_Y(ε), continuity gives a solution
+0<x<ε of κ_Y(x)=n. For each fixed n the divergence at zero also keeps its nonempty level set
+a positive distance from zero. Thus 0<b_n≤ε eventually, and **the literal
+b_n tends to zero**, rather than infinity.
+Taking X=Y standard normal satisfies ordinary attraction to that Y along
+√n. But S_n/b_n then has Gaussian variance n/b_n²→∞ and is not tight,
+so this is a counterexample to the standalone claimed attraction/norming
+“if and only if” after (1.7). It is not claimed as a counterexample to
+the full selected-speed theorem under all its branching assumptions.
+Unlike the withdrawn variance-mismatch example, this argument specifies
+exactly the premise (ordinary Gaussian attraction) and conclusion that fail.
+
+This calculus/source review is **not** a new Lean proof of the Gaussian
+small-branch assertion. It is retained as an explicit mathematical audit;
+no literature entry claims the literal inverse has been verified. A bounded
+modification or a generalized inverse on a sufficiently large-x domain is
+the usual way to select the asymptotic branch; neither is silently written
+into the source. The production interfaces require the actual stable
+attraction and divergent norming and are unaffected by the printed inverse.
+The raw-clock/source-clock scaling distinction still needs its own proof,
+even after this inverse convention is repaired. The frozen exposition is
+unchanged.
+
+Validation for uniform starting positions and finite barrier steps: Core
+`ebc1456c2247a10f5ec88950ff92d6ae0dab8377` passed the final
+`.lake/mallein-uniform-crossing-final-required/report.json`, every stage
+exit 0 in 207.53 seconds: 12,527 build jobs, all 197 required Lean tests
+with named axiom audits, 68 tooling tests, import boundaries and Mathlib
+style. A preceding full run also passed; the final run followed the
+weakening that removes the unnecessary zero-in-initial-section premise
+from the public supremum theorem. The source-specific Corollary 2.5
+reassembly retains its displayed source hypotheses.
+
+Research pins that exact public Core SHA, preserves every external package
+record, and keeps the dependency checkout clean. Final evidence is
+`.lake/mallein-uniform-barrier-source-verified/report.json`: full build
+11,150 jobs, all 29 literature entries freshly compiled and axiom-audited,
+the native result interface (10,479 jobs; two and fifteen declarations),
+and four literature-tooling tests all exited 0. The BarrierSteps focus
+build initially lacked an explicit namespace open; it was corrected before
+this final fresh validation. All successful final axiom reports use only
+propext, Classical.choice and Quot.sound. Neither proof source was changed
+during its final verification; this record was appended after completion.
+The Gaussian inverse-definition diagnosis is the mathematical review above,
+not a new Lean theorem hidden behind those test counts. No frozen thesis,
+PDF, main, old preflight or website was changed.

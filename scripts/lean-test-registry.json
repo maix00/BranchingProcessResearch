@@ -202,6 +202,19 @@
       "declarations": [
         "LiteratureProofTest.Mallein2018Stable.MovingRate.continuousLogRate_of_sourceScale"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/UniformStart.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.UniformStart.sup_closedGridLogRate_of_sourceScale"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/BarrierSteps.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.BarrierSteps.firstMoment_crossing_bound",
+        "LiteratureProofTest.Mallein2018Stable.BarrierSteps.siblingMean_of_relativeWeight"
+      ]
     }
   }
 }
