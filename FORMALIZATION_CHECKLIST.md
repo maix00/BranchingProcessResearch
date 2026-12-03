@@ -158,10 +158,19 @@ incorrectly required to have positive terminal width on `[0,1]`. Core's old
 fixed-horizon and horizontal uppers are derived special cases of the shared
 range/partition proof; Research retains the old finite-cover source route.
 
-**Still open:** evaluating the shrinking-width energy and optimizing the
-first-crossing finite sum for Lemma 3.3; the marked boundary entrance and
+**Still open:** the common-threshold finite-mesh prefix instantiation and
+subexponential cardinality factor for Lemma 3.3; the marked boundary entrance and
 actual biased-tree conditional sibling decomposition for Lemma 3.4; the
 resulting survival exponent, stable-scale reindexing and §4 selected speed.
 The relative-sibling budget already proved in BarrierSteps is not the
 conditional tree decomposition. The printed (1.7) inverse and limiting-law
 clock issues remain independent of this actual-increment-clock progress.
+
+`BarrierUpper.lean` now evaluates the shrinking-width energy explicitly,
+converts the actual prefix upper estimate to the critical scale
+`a_n κ_X(a_n)/n→1`, and reassembles the critical-slope finite crossing-sum
+bound on the actual tree. The final finite bound still takes each prefix
+probability estimate and the mesh/endpoint comparison explicitly; it is not
+an automatic asymptotic Lemma 3.3. Deriving them simultaneously from the
+finite time mesh, absorbing its n factor, and the actual-tree marked second
+moment in Lemma 3.4 remain the next obligations. No new cross moment is used.

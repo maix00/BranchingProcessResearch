@@ -1512,3 +1512,58 @@ Classical.choice and Quot.sound; failed exploratory elaborations were corrected
 before this complete fresh check. Proof sources were not edited during final
 validation. This record is appended after the reports completed. No frozen
 thesis source/PDF, main, old preflight, website or external registry changed.
+
+### Shrinking energy and finite probability optimization
+
+`BarrierUpper.lean` now computes the exact restricted energy for a corridor
+with width `w(1−t)^(1/(α+1))`. The two native substitutions and Mathlib
+`integral_rpow` give
+`∫₀^τ (1−s)^(−α/(α+1))ds = (α+1)(1−(1−τ)^(1/(α+1)))`.
+The retained original-clock prefix exponent is
+`d C 2^α w^(−α)(α+1)/τ * (1−(1−τ)^(1/(α+1)))`.
+All boundary constraints remain at `j/n`, including the prefix endpoint.
+No auxiliary probability model or moment assumption is introduced.
+
+The critical balance `a_n κ_X(a_n)/n→1` now derives the required
+`κ_X(a_n)/n→0` and converts the estimate to exponent `a_n(E(τ)+ε)`.
+In particular the clock-smallness conclusion is not an extra input in this
+source-scale entry, and convergence at a fixed n is not evaluated illegally
+at a varying horizon.
+
+The source critical equation
+`θ=K w^(−α)−w/(α+1)` and native real-exponent Bernoulli give
+`θt−w(1−t)^(1/(α+1))−K w^(−α)(α+1)(1−(1−t)^(1/(α+1)))≤−w`.
+The finite weighted crossing sum consequently has bound
+`card(ι) exp(a(−w+ε))` whenever the displayed prefix and endpoint comparison
+inputs hold. The actual raw offspring-field survival event is then bounded
+by `N exp(a(−w+ε))`, using Research's independently reassembled first-moment
+crossing result. The four new named checks retain only the reviewed axioms.
+
+**Exact remaining boundary:** this is not the complete asymptotic Lemma 3.3.
+Its last finite-tree bound explicitly takes prefix probability estimates for
+the chosen mesh map and endpoint-curve error. These must still be instantiated
+simultaneously from the fixed finite time mesh, with one common n threshold;
+the growing cardinality factor needs its critical-scale logarithmic estimate.
+No such target conclusion is silently assumed by a completion claim. The
+actual biased-tree marked second moment and Lemma 3.4 remain open. No finite
+cross moment or variance replaces the original relative-sibling tail.
+The raw increment clock and printed limiting-law clock remain distinguished.
+
+Next cardinality step (mathematical route, **not yet a Lean theorem**):
+no new regular-variation premise is needed. Critical balance and divergent
+a_n give a cutoff R with `c=Vν(R)>0`; monotonicity gives Vν(a_n)≥c
+eventually. Since κ_X(a_n)=a_n²/Vν(a_n), critical balance yields
+`n≤(2/c)a_n³` eventually. Taking logarithms and using log(a_n)/a_n→0
+gives log(n)/a_n→0. The remaining finite-mesh and common-threshold argument
+still needs to be formalized; this observation is not counted as completion.
+
+Verification for this source-only checkpoint: Core remains pinned at public
+`d052cd8b11f3d061929ad3cbaa10544f5977812b`; its source tree and all dependency
+records are unchanged. `.lake/mallein-shrinking-energy-crossing-verified/report.json`
+records exit 0 for full Research build (11,160 jobs), all 31 freshly compiled
+reference entries with their named axiom audits, the native result build and
+2/15-declaration axiom audits, and four tooling tests. All four new declaration
+reports use only propext, Classical.choice and Quot.sound. Failed focus
+elaborations were corrected before this complete verification. Sources stayed
+frozen during the final run; this evidence was appended after completion.
+No frozen thesis/PDF, main, old preflight or website files changed.

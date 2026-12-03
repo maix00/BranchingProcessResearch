@@ -101,6 +101,11 @@
       "module": "LiteratureProofTest.Mallein2018Stable.BarrierPrefix",
       "source_correspondence": "Mallein arXiv:1503.03762v2 proof of Lemma 3.3 pp.8–9, actual prefix event at time j/n up to H_n with H_n/n→tau>0. Uniform continuity gives one-sided uniform convergence of the rescaled boundaries; an exact time-grid identity retains the spatial scale a_n and both endpoints. Uses Core variable-boundary finite range-product upper as a shared small-deviation tool, not a completed BRW survival theorem. The independent finite-cover route for source Corollary 2.5 remains in UniformStart. This entry does not close the shrinking-width energy optimization or Lemmas 3.3–3.4. No extra moment, finite cross weight or canonical raw-clock assumption is introduced.",
       "source_review_status": "source_prefix_reassembly_shared_partition_upper"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.BarrierUpper",
+      "source_correspondence": "Mallein arXiv:1503.03762v2 proof of Lemma 3.3 p.9. Evaluates the shrinking-width prefix energy by native Mathlib power integration and changes to the original critical scale using a_n*kappa_X(a_n)/n→1, deriving rather than assuming clock smallness. Native Bernoulli proves the critical-slope exponential optimization; a finite weighted sum is combined with the independently reassembled original-tree crossing bound. Uses shared Core small deviations, and Research BarrierPrefix/BarrierSteps; no completed survival asymptotic is called. The actual finite-mesh prefix probability instantiation and common threshold, the subexponential cardinality factor, the full Lemma 3.3 and Lemma 3.4 remain open. Original raw clock/limit constant distinction is preserved; no finite cross moment, extra variance or mark independence is added.",
+      "source_review_status": "source_shrinking_energy_finite_crossing_optimization_partial"
     }
   ]
 }

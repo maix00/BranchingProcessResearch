@@ -29,9 +29,11 @@ identity recovers j/n. Core's variable-boundary range-product theorem is a
 shared small-deviation tool, not the target BRW survival theorem; no such
 finished theorem is called. The independent finite-cover proof of source
 Corollary 2.5 remains in UniformStart. No new moment or source-clock
-normalization is assumed. The source shrinking-width energy, first-crossing
-sum optimization and actual BRW second-moment asymptotics remain separate
-obligations; this entry does not claim Lemma 3.3 or 3.4 is complete.
+normalization is assumed. BarrierUpper supplies the explicit shrinking-width
+energy, critical-scale conversion and finite crossing-sum optimization.
+The uniform mesh instantiation and actual BRW second-moment asymptotics
+remain separate obligations; this entry does not claim Lemma 3.3 or 3.4
+is complete.
 -/
 
 @[expose] public section
