@@ -283,3 +283,28 @@ estimates to obtain the numerical source bound involving Ψ_(0,A) and Ψ_(a+1,A)
 proved finite MRCA-integral bound. The marked entrance retains p=floor(εa_n),
 the actual [xp,yp] interval and the final endpoint window, and is still open.
 Full Lemma 3.4, Theorem 3.1, Remark 3.2 and §4 are not claimed completed.
+
+
+### Lemma 3.4 actual first-normal/MRCA identification
+
+`SpinalSecondMoment.ae_mrcaSum_eq_normalRootSum` now identifies the actual
+finite sum over split generations with the descendant sum rooted at the
+first normal births, under the same canonical biased additive tree law.
+Canonical reproduction supplies ancestral presence simultaneously at all
+addresses. No additional moment, finite-family or independent-event hypothesis
+is used. The deterministic support helper remains private in Research; Core
+owns the general first-normal root sum and canonical ancestral support.
+
+This closes the reindexing bridge to the existing conditional subtree mean
+comparison. It does **not** close its numerical integration with the exact
+sibling cutoff, the two uniform tube probability factors, finite-positive
+numerical probability-ratio denominator, or the marked floor entrance/final
+window. Those obligations and full Lemma 3.4 remain open.
+
+The fixed-root numerical step is now explicit in
+`SpinalSecondMoment.descendantIntegral_le_uniformTubeProbability`: a uniform
+original-spine suffix probability envelope q gives the factor
+exp(upper(n)−y) q at the inherited normal-root state y, in the same integral
+with the complete spinal event. This uses the shared path many-to-one
+endpoint-weight inequality after the actual conditional subtree comparison.
+The remaining numerical generation aggregation and entrance are not assumed.

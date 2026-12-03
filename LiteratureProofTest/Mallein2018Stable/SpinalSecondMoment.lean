@@ -4,8 +4,12 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: WANG Yiyang
 -/
 module
+public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.Observation
+public import BranchProc.Probability.BranchingProcess.State.Support
+public import BranchProc.Probability.BranchingProcess.Spine.Tree.Observation.Immigration
 public import BranchProc.Probability.BranchingProcess.Spine.LocalBias.ManyToOne
 public import BranchProc.Combinatorics.UlamHarris.Line.RayBoundary
+public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.ManyToOne.PathCount
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Additive.StateKernel
 public import BranchProc.Probability.BranchingProcess.Spine.Tree.Density.Weight
 public import BranchProc.Probability.BranchingProcess.State.Observation.MarkedPaths
@@ -24,9 +28,16 @@ public import LiteratureProofTest.Mallein2018Stable.SpinalEvent
 * `LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.markedCount_probability_ratio`
   applies the existing nonnegative Cauchy–Schwarz inequality to this actual
   count and actual finite MRCA expression when that expression is finite positive.
+* `LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.ae_mrcaSum_eq_normalRootSum`
+  identifies the actual finite MRCA descendant sum with the first-normal-root
+  descendant sum almost surely under the same biased additive tree law.
+  Ancestral presence is derived from canonical reproduction, not assumed.
 * `LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.descendantIntegral_le_originalTubeMean`
   bounds the actual Λ(u) integral on the first-normal line by its original-law
   suffix tube mean, retaining the already measurable full-spine event.
+* `LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.descendantIntegral_le_uniformTubeProbability`
+  inserts the uniform suffix tube probability into that same actual integral,
+  giving the factor exp(upper(n)−y) q at the inherited normal-root state y.
 
 B. Mallein, *N-branching random walk with α-stable spine*,
 arXiv:1503.03762v2, proof of Lemma 3.4, p.11: fixed-generation spinal
@@ -49,8 +60,13 @@ payoff F. All actual descendant sums, correlated full-spine factors and endpoint
 generations remain visible. No cross moment, finite offspring, original variance
 or additional tail assumption is imposed. The actual Λ(u) is dominated by its suffix tube count, and the existing
 first-normal conditional law gives the integrated original-law tube mean.
-The subsequent sibling-budget/generation aggregation, uniform probability
-bounds and their stable rates,
+The shared general path many-to-one endpoint-weight bound turns the original
+suffix mean into exp(upper(n)−y) q for any uniform suffix probability envelope.
+This is still integrated with the same full-spine event; no independence is
+used to remove that event.
+The exact normal-root/generation reindexing is also proved on the actual
+biased tree, including absent nodes and infinite families. The numerical
+sibling-budget aggregation, uniform probability bounds and their stable rates,
 and the marked entrance with floor error and final window are not claimed here.
 -/
 @[expose] public section
@@ -458,6 +474,95 @@ theorem markedCount_mrca_secondMoment
   simp_rw [← count_eq_tsum] at h
   simpa only [term] using h
 
+/-- The actual MRCA descendant sum is the same first-normal-root sum used
+by the ordinary conditional subtree law. Present ancestors are explicit here;
+the canonical tree law supplies them almost surely without a moment condition. -/
+private theorem mrcaSum_eq_normalRootSum
+    (B : BranchingProcess.Spine.LocalBias ℝ ℕ)
+    (t : List ℕ → Option (ℝ ⊕ B.domain)) (f : ℕ → ℕ)
+    (hcarrier : distinguishedNodes t = Set.range (lineagePrefix f))
+    (hprefix : ∀ u v : List ℕ, survive t (u ++ v) → survive t u)
+    (n : ℕ) (F : (Fin (n+1) → ℝ) × (Fin n → ℝ) → ℝ≥0∞) :
+    let g (u : List ℕ) := ∑' v : List ℕ,
+      if (u ++ v).length = n ∧ survive (fun w => (t w).map (Sum.elim id Subtype.val)) (u ++ v) then
+        F (State.ancestralHistory 0 n (u ++ v) (fun w => (t w).map (Sum.elim id Subtype.val)),
+          fun j : Fin n => relativeSpinalWeight realPotential
+            ((fun i => (t ((u ++ v).take j ++ [i])).map (Sum.elim id Subtype.val)),
+              (u ++ v).getD j 0)) else 0
+    (∑ k ∈ Finset.range n, ∑' i : ℕ,
+      if i ≠ f k then g (lineagePrefix f k ++ [i]) else 0) =
+      ∑' u : RootIndexed.Line.firstEntrance
+        {u : Unit × List ℕ | ∃ y, t u.2 = some (Sum.inl y)}, g u.1.2 := by
+  dsimp only
+  let erase (w : List ℕ) := (t w).map (Sum.elim id Subtype.val)
+  let g (u : List ℕ) := ∑' v : List ℕ, term n F (u ++ v) erase
+  have hw (u : List ℕ) (hu : g u ≠ 0) :
+      ∃ v : List ℕ, term n F (u ++ v) erase ≠ 0 := by
+    by_contra h
+    apply hu
+    exact tsum_eq_zero_iff.mpr (fun v => by simpa using not_exists.mp h v)
+  have hterm (u v : List ℕ) (hv : term n F (u ++ v) erase ≠ 0) :
+      (u ++ v).length = n ∧ survive t (u ++ v) := by
+    have hh : (u ++ v).length = n ∧ survive erase (u ++ v) := by
+      by_contra h
+      exact hv (by rw [term,ite_eq_right h])
+    refine ⟨hh.1,?_⟩
+    rw [survive_iff_ne_none] at hh ⊢
+    intro hnone
+    exact hh.2 (by simp [erase,hnone])
+  have hs (u : List ℕ) (hu : g u ≠ 0) (k : ℕ) : survive t (u.take k) := by
+    obtain ⟨v,hv⟩ := hw u hu
+    have h := hterm u v hv
+    have h' := hprefix u v h.2
+    have he : u.take k ++ u.drop k = u := List.take_append_drop k u
+    exact hprefix (u.take k) (u.drop k) (he.symm ▸ h')
+  have hd (u : List ℕ) (hu : g u ≠ 0) : u.length ≤ n := by
+    obtain ⟨v,hv⟩ := hw u hu
+    have h := (hterm u v hv).1
+    simp only [List.length_append] at h
+    omega
+  have h := tsum_normalEntrance_eq_spineSiblings t f hcarrier n g hs hd
+  simpa only [g,term,erase] using h.symm
+
+/-- On the actual biased additive tree, no extra ancestral-support premise is
+needed: the canonical reproduction law and its unique spine give the exact
+MRCA/first-normal-root identification almost surely. -/
+theorem ae_mrcaSum_eq_normalRootSum
+    {E : Type*} [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ℕ E)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ) (n : ℕ)
+    (F : (Fin (n+1) → ℝ) × (Fin n → ℝ) → ℝ≥0∞) :
+    let Q := offspringKernel φ μ
+    let B := BranchingProcess.Spine.LocalBias.ofWeight (ι := ℕ) weight
+    let hB := BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible Q measurable_weight
+      (fun y _ _ => harmonic_weight φ μ hboundary y)
+    let s : B.domain := ⟨0, weight_ne_zero 0, weight_ne_top 0⟩
+    ∀ᵐ t ∂BranchingProcess.Spine.LocalBias.treeKernel Q B hB (some (Sum.inr s)),
+      let g (u : List ℕ) := ∑' v : List ℕ,
+        if (u ++ v).length = n ∧ survive (fun w => (t w).map (Sum.elim id Subtype.val)) (u ++ v) then
+          F (State.ancestralHistory 0 n (u ++ v) (fun w => (t w).map (Sum.elim id Subtype.val)),
+            fun j : Fin n => relativeSpinalWeight realPotential
+              ((fun i => (t ((u ++ v).take j ++ [i])).map (Sum.elim id Subtype.val)),
+                (u ++ v).getD j 0)) else 0
+      (∑ k ∈ Finset.range n, ∑' i : ℕ,
+        if i ≠ spineRay 0 t k then g (List.ofFn (spinePrefix 0 t k) ++ [i]) else 0) =
+        ∑' u : RootIndexed.Line.firstEntrance
+          {u : Unit × List ℕ | ∃ y, t u.2 = some (Sum.inl y)}, g u.1.2 := by
+  dsimp only
+  let Q := offspringKernel φ μ
+  let B := BranchingProcess.Spine.LocalBias.ofWeight (ι := ℕ) weight
+  let hB := BranchingProcess.Spine.LocalBias.ofWeight_isAdmissible Q measurable_weight
+    (fun y _ _ => harmonic_weight φ μ hboundary y)
+  let s : B.domain := ⟨0, weight_ne_zero 0, weight_ne_top 0⟩
+  let := reproductionKernel_isMarkovKernel Q B hB
+  filter_upwards [State.ae_treeKernel_survive_prefix (reproductionKernel Q B)
+    (some (Sum.inr s)), ae_treeKernel_spineRay Q B hB s 0] with t ht hf
+  obtain ⟨hray,hcarrier⟩ := hf
+  have hp (k : ℕ) : List.ofFn (spinePrefix 0 t k) = lineagePrefix (spineRay 0 t) k :=
+    spinePrefix_eq_of_isRay 0 t (spineRay 0 t) hray hcarrier k
+  simp_rw [hp]
+  exact mrcaSum_eq_normalRootSum B t (spineRay 0 t) hcarrier ht n F
+
 /-- The actual Cauchy–Schwarz ratio uses the same marked count and its finite
 MRCA integral bound. Positivity/finiteness refer to this displayed bound;
 they are not silently assumed consequences of the source's tail condition. -/
@@ -580,8 +685,86 @@ theorem descendantIntegral_le_originalTubeMean
       (lintegral_condLExp hL.measurableSpace_le P W).symm
     _ ≤ _ := lintegral_mono_ae hi
 
+/-- The fixed normal-root Λ(u) integral has the source's numerical suffix
+probability factor. The full-spine event remains inside the same integral;
+no independence between this event and the offspring family is used. -/
+theorem descendantIntegral_le_uniformTubeProbability
+    {E : Type*} [MeasurableSpace E]
+    (φ : Potential E) (μ : Measure (Step ℕ E)) [IsProbabilityMeasure μ]
+    (hboundary : HasBoundaryNormalization φ μ)
+    (B : BranchingProcess.Spine.LocalBias ℝ ℕ)
+    (hB : B.IsAdmissible (offspringKernel φ μ))
+    (initial : Measure (Unit → Option (ℝ ⊕ B.domain))) [IsProbabilityMeasure initial]
+    (n : ℕ) (lower upper : ℕ → ℝ) (R : ℝ)
+    {F : (Fin (n+1) → ℝ) × (Fin n → ℝ) → ℝ≥0∞}
+    (hunit : ∀ p, F p ≤ 1)
+    (hpath : ∀ p, F p ≠ 0 → ∀ j : Fin (n+1), lower j ≤ p.1 j ∧ p.1 j ≤ upper j)
+    (u : RootIndexed.TreeNode Unit ℕ) (hu : u.2.length ≤ n)
+    (q : ℝ≥0∞)
+    (hprob : ∀ y : ℝ, (BranchingRandomWalk.Spine.tiltedIncrementFieldLaw φ μ) {increment |
+      ∀ j : Fin (n-u.2.length+1),
+        lower (u.2.length+j) ≤ ProbabilityTheory.RandomWalk.history (n-u.2.length) y increment j ∧
+        ProbabilityTheory.RandomWalk.history (n-u.2.length) y increment j ≤ upper (u.2.length+j)} ≤ q) :
+    let Q := offspringKernel φ μ
+    let := BranchingProcess.Spine.LocalBias.reproductionKernel_isMarkovKernel Q B hB
+    let P := State.generationPathLaw (BranchingProcess.Spine.LocalBias.reproductionKernel Q B) initial
+    let g (v : List ℕ) (t : List ℕ → Option ℝ) :=
+      if v.length = n ∧ survive t v then
+        F (State.ancestralHistory 0 n v t, fun j : Fin n =>
+          relativeSpinalWeight realPotential ((fun i => t (v.take j ++ [i])),v.getD j 0)) else 0
+    (∫⁻ x, {x | u ∈ normalEntranceLine B x}.indicator (fun x =>
+      (SpinalEvent.spinalCorridorEvent B n lower upper R).indicator (fun _ => 1) x *
+        ∑' v : List ℕ, g (u.2 ++ v)
+          (fun w => (State.stateAt (u.1,w) x).map (Sum.elim id Subtype.val))) x ∂P) ≤
+    ∫⁻ x, {x | u ∈ normalEntranceLine B x}.indicator (fun x =>
+      (SpinalEvent.spinalCorridorEvent B n lower upper R).indicator (fun _ => 1) x *
+        ((State.stateAt u x).bind (Sum.elim some (fun _ => none))).elim 0
+          (fun y => ENNReal.ofReal (Real.exp (upper n-y)) * q)) x ∂P := by
+  dsimp only
+  have hi := descendantIntegral_le_originalTubeMean φ μ B hB initial n lower upper R
+    hunit hpath u hu
+  dsimp only at hi
+  apply hi.trans
+  apply lintegral_mono
+  intro x
+  by_cases hx : u ∈ normalEntranceLine B x
+  · simp only [Set.indicator_of_mem (show x ∈ {x | u ∈ normalEntranceLine B x} from hx)]
+    apply mul_le_mul' le_rfl
+    cases he : ((State.stateAt u x).bind (Sum.elim some (fun _ => none))) with
+    | none => simp only [Option.elim_none,le_refl]
+    | some y =>
+      simp only [Option.elim_some]
+      let C : Set (Fin (n-u.2.length+1) → ℝ) :=
+        {h | ∀ j : Fin (n-u.2.length+1), lower (u.2.length+j) ≤ h j ∧ h j ≤ upper (u.2.length+j)}
+      have hC : MeasurableSet C := by
+        convert MeasurableSet.iInter (fun j : Fin (n-u.2.length+1) =>
+          (measurableSet_le (measurable_const (a := lower (u.2.length+j)))
+            (measurable_pi_apply j)).inter
+          (measurableSet_le (measurable_pi_apply j)
+            (measurable_const (a := upper (u.2.length+j))))) using 1
+        ext h
+        simp only [C,Set.mem_ofPred_eq,Set.mem_iInter,Set.mem_inter_iff]
+      have ht : ∀ h ∈ C, h ⟨n-u.2.length,Nat.lt_succ_self _⟩ ≤ upper n := by
+        intro h hh
+        have hlast := (hh ⟨n-u.2.length,Nat.lt_succ_self _⟩).2
+        have hhindex : u.2.length+(n-u.2.length) = n := by omega
+        simpa only [hhindex] using hlast
+      have hm := BranchingRandomWalk.Spine.lintegral_pathGeneration_le_exp_mul_spineProbability φ μ hboundary
+        (n-u.2.length) y (upper n) C hC ht
+      have hG : C.indicator (fun _ => (1 : ℝ≥0∞)) =
+          fun h => if ∀ j : Fin (n-u.2.length+1),
+            lower (u.2.length+j) ≤ h j ∧ h j ≤ upper (u.2.length+j) then 1 else 0 := by
+        funext h
+        simp only [Set.indicator,C,Set.mem_ofPred_eq]
+      rw [hG] at hm
+      exact hm.trans (mul_le_mul' le_rfl (hprob y))
+  · simp only [Set.indicator_of_notMem (show x ∉ {x | u ∈ normalEntranceLine B x} from hx),le_refl]
+
+#print axioms descendantIntegral_le_uniformTubeProbability
+
 #print axioms descendantIntegral_le_originalTubeMean
 
 #print axioms markedCount_mrca_secondMoment
+#print axioms ae_mrcaSum_eq_normalRootSum
 #print axioms markedCount_probability_ratio
 end LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment

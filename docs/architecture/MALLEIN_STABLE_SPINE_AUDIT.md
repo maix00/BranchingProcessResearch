@@ -1985,3 +1985,94 @@ not certify the still-open numerical tube aggregation, marked floor entrance
 or complete Lemma 3.4/Theorem 3.1/§4. The source probability-ratio finiteness and
 positivity premises are recorded explicitly above and have not been disguised
 as consequences of the as-yet-unassembled stable bound.
+
+
+## 2026-12-04: identify actual normal-root and finite-generation sums
+
+Mallein v2 Lemma 3.4 p.11 conditions the actual Λ(u) descendants at the first
+normal birth. Its subsequent display groups those roots by split generation.
+The previously checked conditional mean was a fixed-root statement, whereas
+the checked second moment was expressed as a finite generation sum. The
+identification between these expressions is now proved on the actual biased
+additive tree in `SpinalSecondMoment.ae_mrcaSum_eq_normalRootSum`.
+
+Core `State.ae_treeKernel_survive_prefix` derives ancestor presence from the
+existing optional reproduction law: an absent parent has only absent children.
+It works for arbitrary measurable states and countable slots, without
+measurable state equality. Core `Spine.tsum_normalEntrance_eq_spineSiblings`
+reindexes any nonnegative root payoff supported at depth at most n and with
+present ancestors on its positive support. On such support, being normal is
+exactly being off the unique distinguished ray; first normal birth is therefore
+first departure from the ray. Native countable summation and the existing
+ray-boundary generation identity give the finite generation sum.
+
+Research applies this support result to the existing actual descendant count,
+whose positive summands already require generation n survival. It derives
+all support premises under the canonical biased law and uses the already
+proved measurable ray observation. No model, count, local bias, independence,
+finite offspring or cross-moment interface is introduced. The source-specific
+deterministic support argument is private; the general mathematical root sum
+is shared from Core.
+
+This is a support/reindexing checkpoint, not the numerical conclusion of
+Lemma 3.4. Remaining obligations: interchange the normal-root conditional
+integrals with the actual MRCA sum; insert exact sibling budgets and both
+uniform tube probabilities; obtain a finite positive numerical denominator;
+then prove the marked entrance with p=floor(εa_n), actual [xp,yp] positions,
+and final endpoint window. No stable survival lower rate is claimed here.
+
+The same checkpoint additionally proves
+`descendantIntegral_le_uniformTubeProbability`. At each inherited normal-root
+state y, the existing path many-to-one inequality bounds the original suffix
+mean by exp(upper(n)−y) times the suffix tube probability. Inserting any
+uniform envelope q into the previously proved actual Λ(u) integral gives
+that numerical factor while leaving the whole spinal event inside the
+integral. This is an actual original-law subtree estimate, not the unrelated
+one-family tilted-law integral; it does not assume independence of the event
+and family. The general path many-to-one endpoint-weight inequality is shared
+Core mathematics; no completed Core second-moment/survival target is called.
+The q envelope is explicit input to this finite-root estimate, not an assumed
+BRW second moment, normalized rate, or completed survival result. Aggregating
+it with the exact sibling budget is still required.
+
+### Next numerical target (not yet a Lean conclusion)
+
+Write U for the terminal upper position, L_j for the tube's lower position,
+and R for the exact siblings-only cutoff log S≤R. If q_0 bounds the full
+unmarked spine tube probability and q_j bounds the suffix probability after
+generation j, the remaining conditional integration must give
+
+    E[C²] ≤ exp(U) q_0 [1 + Σ_(k<n) exp(U−L_(k+1)+R) q_(k+1)].
+
+Both probability factors must be retained. The q_j can be chosen as the
+strictly positive finite exponential upper envelopes supplied by the checked
+uniform small-deviation estimates, rather than as exact probabilities that
+might vanish. The displayed finite numerical expression would then be
+strictly positive and finite: exp(U)q_0>0 and the bracket is at least 1.
+This explains how to discharge the probability-ratio side conditions without
+assuming that an exact tube probability is positive. It is not a proof of
+the missing integral aggregation. The marked first-moment lower bound still
+needs its floor entrance and final terminal window.
+
+### Normal-root checkpoint verification
+
+Core `05c07dddbae3a5d9ddef013ac85d2b7b717453f8` passed the full required
+check: 12,557 build jobs, 197 fresh Lean regressions with registered axiom
+checks, tooling, import boundaries and Mathlib style, all five exit codes 0.
+The report at Core `.lake/mallein-normal-root-verified/report.json` records
+238.80 seconds.
+
+Research pins that exact public SHA; every external package record is
+unchanged and its Core dependency checkout is clean. Its final report at
+`.lake/mallein-normal-root-verified/report.json` records all four exits 0
+(130.15 seconds): 11,264-job build, 36 independent fresh literature checks
+with registered axiom audits, native 2/15-declaration result-interface checks,
+and 4 tooling tests. Both new source entries and the new Core support
+theorems use only propext, Classical.choice and Quot.sound. Mathematical
+sources were fixed throughout final validation; only this evidence paragraph
+was appended afterward. No sorry or new axiom is introduced.
+
+This certifies the actual almost-sure root/generation identification and the
+fixed-root uniform-probability integral bound, not the still-open final
+numerical MRCA sum, entrance, or Lemma 3.4 lower asymptotic. Frozen
+thesis/PDF, main and old preflight were not modified.
