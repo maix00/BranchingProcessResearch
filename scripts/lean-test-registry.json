@@ -159,6 +159,13 @@
       "declarations": [
         "LiteratureProofTest.Mallein2018Stable.FunctionalAttraction.exists_stablePathLimit_of_index_ne_one"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/HorizontalLower.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.HorizontalLower.exists_corridorLowerRate_of_stableDomain",
+        "LiteratureProofTest.Mallein2018Stable.HorizontalLower.horizontalLower_of_sourceScale"
+      ]
     }
   }
 }

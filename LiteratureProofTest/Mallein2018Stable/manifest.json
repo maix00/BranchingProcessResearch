@@ -6,7 +6,7 @@
     "title": "N-branching random walk with α-stable spine",
     "year": 2018,
     "results": [
-      "arXiv:1503.03762v2 Lemma 2.6, local block exclusion and return iteration only",
+      "arXiv:1503.03762v2 Lemma 2.6, local blocks and sharp horizontal zero-start survival lower exponent only",
       "arXiv:1503.03762v2 Theorem 2.4, 0<alpha<2 and alpha!=1 subrange only"
     ],
     "identifier": "arXiv:1503.03762v2; DOI:10.1137/S0040585X97T988611",
@@ -40,6 +40,12 @@
       "recovery_revision": "56ef749eef3b249400da8c35768dc1316e224f99",
       "source_correspondence": "Source-assumption regression for v2 Theorem 2.4 in 0<alpha<2, alpha!=1. Actual scalar attraction to a general stable law produces the full path limit without supplied strictness, tightness, moments, process or time-normalization constant. Strictness is derived by the shared zero-centered attraction theorem. Calls production, not an independent Prokhorov proof. Index-one general drift and alpha=2 functional coverage remain open.",
       "source_review_status": "partial_source_assumption_regression"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.HorizontalLower",
+      "recovery_revision": "b27c44203ce6630250e58e3b06389ff5df57f0c1",
+      "source_correspondence": "Source-specific reassembly of v2 Lemma 2.6 pp.6–7: fixed return blocks, global cutoff, per-block loss removal and interior-margin limit. Uses Core local block bounds but does not import or call Core StableLower. Derives the horizontal survival sharp lower exponent with the actual increment-based clock d and original-law C. Shared scalar/path/window results are not independently reproved. General starts, terminal windows, moving boundaries, unrestricted index-one drift and Gaussian functional coverage remain open; printed v2 norming caveat is retained. The source-scale corollary derives clock smallness from a_n→infinity and a_n/B_n→0 rather than assuming it; explicit divergence repairs the already documented missing hypothesis in v2 Lemma 2.6.",
+      "source_review_status": "source_reassembly_shared_local_blocks"
     }
   ]
 }

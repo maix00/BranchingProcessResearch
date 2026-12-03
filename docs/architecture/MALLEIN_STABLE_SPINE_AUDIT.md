@@ -46,7 +46,7 @@ mathematical bridge is completed.
 | Lemma 2.2 | Many-to-one | General observed-generation/path formulas exist; reflect positions and identify source tilt in the article regression. |
 | Theorems 2.3–2.4 | Stable small deviations and functional limit | Actual scalar attraction now constructs the full discrete path limit at its original norming for α<2, with the explicit index-one sine condition. The general stable α≠1 subrange has a source-assumption regression; strictness is now derived. Gaussian and unrestricted index-one coverage, and the sharp small-deviation statement, remain open. |
 | Corollary 2.5 | Upper bound uniform over initial positions | Existing stable corridor estimates are dependencies. Exact source supremum statement and normalization need a source regression. |
-| Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction now supplies the functional limit, stable escape constant and strict limiting window masses for marked returns (α<2, explicit index-one condition). The source floor-clock/global-cutoff specialization is checked with its deterministic norming ratio explicit. Full sharp stable rate and general entry/terminal windows/moving boundaries remain open. |
+| Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction now supplies the functional limit, stable escape constant and strict limiting window masses for marked returns (α<2, explicit index-one condition). The actual floor-clock ratio is derived and the global cutoff is preserved. Sharp horizontal zero-start lower exponents now remove the block and interior-margin losses; the source-scale corollary derives clock smallness. Matching full rates and general entry/terminal windows/moving boundaries remain open. |
 | Theorem 3.1, Remark 3.2 | Near-critical branching survival bounds and regular-variation scaling | Stable branching-barrier assembly open; finite-variance specializations are not the full result. |
 | Lemma 3.3 | Upper branching-barrier estimate | Many-to-one and uniform small-deviation dependencies exist; source formula not yet assembled. |
 | Lemma 3.4 | Lower branching-barrier estimate | Marked first moment, MRCA second moment and their probability ratio must be assembled with the stable scale. |
@@ -419,3 +419,79 @@ Production statements and proofs stayed frozen throughout final validation;
 only documentation was updated afterward. No remote-CI, extra cache or
 full-article completion claim is made. Frozen thesis/PDF files, dependency
 pins, main and split-repository paths remain unchanged.
+
+## Split-repository horizontal lower-rate checkpoint
+
+Work resumed on Core main `dc8224f36d4ed966818c53e05560c6422b1f6dff` and
+Research main `7e4377805bb7ad1803ec78c26dd5dee23898e6c4`, in isolated
+`codex/mallein-stable-rate` branches. Core main already includes the verified
+raw-clock checkpoint `497cf64de`. No old preflight or website-relay branch
+is a destination of the new mathematical work. Core owns reusable mathematics;
+Research owns this audit, the checklist and reference reassemblies.
+
+Core `Marked/StableLower.lean` proves
+`exists_corridorLowerRate_of_stableDomain`. From the same uncentered scalar
+attraction, α<2, explicit index-one centering and two-sided CDF mass, it
+constructs one d>0, the original stable path law P and its C<0. For every
+lower<0<upper and D<dC/((upper−lower)/2)^α, every diverging scale aₙ,
+positive integer horizon Hₙ, κν(aₙ)/Hₙ→0 and
+κν(aₙ)ν{mark>thresholdₙ}→0 give eventually
+
+`exp(D Hₙ/κν(aₙ)) ≤ Pν(marked horizontal corridor through Hₙ from 0)`.
+
+This removes both the fixed per-block loss and the interior-width loss of
+the earlier product estimate. It retains the true terminal generation,
+correlation of displacement and mark, the original stable law and its
+non-unit raw clock. The proof fixes a positive margin, then a fixed A,
+before taking n→∞. Quotient-count asymptotics give the normalized cost
+`d(C/R_margin^α−δ)−log(2)/A`. Margin continuity and large fixed A give each
+strict target D. Path-law uniqueness and uniqueness of the clock/escape
+limits identify d and C across all margin choices; changing constants
+with the corridor is not silently assumed harmless.
+
+Research `HorizontalLower.lean` reproduces this fixed-block/margin argument
+without importing or calling Core `StableLower`. It uses the shared Core
+local return blocks, functional limit and inverse scale. Its additional
+`horizontalLower_of_sourceScale` derives κν(aₙ)/n→0 from the original
+small-deviation scale by the existing canonical reindexing and Potter-bound
+estimate; it also converts source (2.5)'s non-strict tail to the strict
+cutoff loss and specializes Hₙ=n. It is an independent reassembly of these
+steps, not an independent proof of the shared analytic prerequisites.
+
+**Remaining:** this is the sharp horizontal zero-start survival **lower**
+exponent, not a complete logarithmic limit or all of Lemma 2.6. General
+starting intervals, prescribed terminal windows, moving boundaries and
+matching upper bounds still require assembly. Unrestricted index-one drift,
+the discrete Gaussian functional endpoint, the source norming discrepancy,
+the C versus C* convention, stable branching barriers and selection speed
+remain open. No new moment or atomlessness assumption is added, and the
+printed limiting-law-based clock is not certified by the increment-based
+statement. Frozen thesis/PDF and the four-repository ownership remain intact.
+
+### Split horizontal-lower checkpoint: executed checks
+
+Core `b27c44203ce6630250e58e3b06389ff5df57f0c1` is publicly available on
+`codex/mallein-stable-rate`. Full Core checks exited 0 in 214.51 s:
+12,477 production build jobs, all 197 required regressions with reviewed
+axiom inventories (177.92 s), tooling, import boundaries and style on
+2,013 production modules. Reports identify dirty main baseline `dc8224f3`
+and are retained in the isolated Core worktree under
+`.lake/mallein-sharp-required`.
+
+Research pins that full public Core SHA in Lake and its generated manifest;
+all inherited dependency revisions are unchanged. Its complete default
+build passed (11,086 jobs), all 22 manifested literature entries passed
+including both new horizontal-lower declarations, and the existing native
+N-BRW Solution/ModelBridge check passed (10,467 build jobs; 2 and 15 reviewed
+axiom reports). The four research-runner tooling tests passed after fixing
+an existing overbroad workflow assertion: only optional dependency-cache
+retrieval may ignore a download failure, whereas both proof-check commands
+remain failure-reporting steps. No workflow was edited.
+
+Research evidence is retained under `.lake/mallein-sharp-literature`,
+`.lake/mallein-sharp-research-build.log` and
+`.lake/mallein-sharp-native-interface.log`. Final proof sources were frozen
+throughout these checks; subsequent edits only record this evidence. These
+are local verification results, not a remote-CI or complete-article claim.
+Neither main/preflight nor Web/Sim/frozen thesis/PDF was modified, and no
+external registration or mathematical novelty claim is made.
