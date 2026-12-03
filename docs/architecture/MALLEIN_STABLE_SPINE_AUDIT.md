@@ -44,9 +44,9 @@ mathematical bridge is completed.
 | --- | --- | --- |
 | Proposition 2.1 | Biased tree and spine | General `BranchingProcess/Spine/LocalBias` and homogeneous specializations exist. Exact source notation/assumption regression pending. |
 | Lemma 2.2 | Many-to-one | General observed-generation/path formulas exist; reflect positions and identify source tilt in the article regression. |
-| Theorems 2.3–2.4 | Stable small deviations and functional limit | Actual scalar attraction constructs the full discrete path limit at its original norming for all 0<α<2, including general index-one drift, with no sine or untruncated-moment premise. Finite truncation-bias bounds and strictness are derived; FunctionalAttraction checks the actual source assumptions. The Gaussian functional endpoint and the printed normalization/escape-constant comparison remain open. |
+| Theorems 2.3–2.4 | Stable small deviations and functional limit | Actual scalar attraction constructs the full discrete path limit at its original norming for all 0<α≤2, including general index-one drift and Gaussian domains of infinite increment variance, with no sine or untruncated-moment premise. Finite truncation-bias bounds, Gaussian path tightness and strictness are derived; FunctionalAttraction checks the actual source assumptions. The Gaussian full-horizon clock/rate assembly and the printed normalization/escape-constant comparison remain open. |
 | Corollary 2.5 | Upper bound uniform over initial positions | Existing stable corridor estimates are dependencies. Exact source supremum statement and normalization need a source regression. |
-| Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction supplies the path limit, stable escape constant and strict window masses for every 0<α<2, without sine centering. The actual floor-clock ratio and source-clock smallness are derived, and the joint marks/global cutoff are preserved. Horizontal general initial/terminal windows have matching rates and positivity at the true terminal generation; independent Research assembly is checked. Moving marked boundaries and the printed C* normalization comparison remain open. |
+| Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction supplies the path limit, stable escape constant and strict local window masses for every 0<α≤2, without sine centering. Full raw-clock rates currently cover α<2. The actual floor-clock ratio and source-clock smallness are derived, and the joint marks/global cutoff are preserved. Horizontal general initial/terminal windows have matching rates and positivity at the true terminal generation; independent Research assembly is checked. Moving marked boundaries and the printed C* normalization comparison remain open. |
 | Theorem 3.1, Remark 3.2 | Near-critical branching survival bounds and regular-variation scaling | Stable branching-barrier assembly open; finite-variance specializations are not the full result. |
 | Lemma 3.3 | Upper branching-barrier estimate | Many-to-one and uniform small-deviation dependencies exist; source formula not yet assembled. |
 | Lemma 3.4 | Lower branching-barrier estimate | Marked first moment, MRCA second moment and their probability ratio must be assembled with the stable scale. |
@@ -874,3 +874,52 @@ passing. The native result interface build exited 0 (10,471 jobs), with
 2 solution and 15 model-bridge declarations using only the reviewed axiom
 allowlist. All four literature-runner tooling tests passed. The thesis,
 PDFs, main and website repositories were not changed.
+
+
+### Gaussian functional endpoint (2026-12-03)
+
+Core `4bb441b669e05991139e55de1b08709625cb4a90` removes the `α<2`
+premise from the existing scalar-domain functional-limit and canonical
+source-tightness entries. This is the same interface, with callers migrated
+in place; no Gaussian parallel public path-law construction is added.
+For α=2, zero-center scalar attraction first supplies strict stability;
+the limit μ is Gaussian with variance v>0. Standardizing the raw norming to
+sqrt(v) B_n gives attraction to N(0,1). The existing Normal.Tightness theorem
+applies even when the original increment variance is infinite. Continuous
+path scaling by sqrt(v) restores the exact original path laws, at every n,
+including any zero normalizers in the finite prefix. Thus native compactness
+and the existing stable finite-dimensional identification give the original
+μ and B_n functional limit. Neither an additional first moment nor a
+finite second moment is input.
+
+The marked arbitrary-block transition and return lower bounds inherit all
+0<α≤2 coverage; their unused α<2 premises were removed. The full raw-clock
+entries retain α<2 for now: their compatibility formula
+(2−α)J(α)/c cannot be evaluated at two. In particular the present change does
+not claim the full Gaussian marked-corridor rate. `FunctionalAttraction`
+now checks the complete stable-index parameter range of source Theorem 2.4,
+with separate index-one and index-two examples and the same public theorem
+name. It remains a production-using source-assumption regression, not an
+independent reconstruction of Prokhorov's original proof.
+
+The next compatibility bridge is precise: standard Gaussian attraction
+makes L*_ν slowly varying and κ_ν(sqrt(v)B_n)/n→1. Regular variation then gives
+κ_ν(B_n)/n→1/v. Only eventual positive norming is needed; a measurable issue
+is absent because these are deterministic sequences, and a finite prefix
+may be changed before applying the existing norming theorem. This has been
+checked in an ignored Core scratch proof (`.lake/GaussianClock.lean`) but is
+not yet a public theorem or a completed full-horizon assembly. Once promoted
+under the existing norming owner, the non-Gaussian explicit constant and this
+Gaussian constant can supply one general raw-clock interface. Moving marked
+boundaries, branching barriers, selection speed and the printed source
+normalization comparison remain uncompleted.
+
+Validation: Core `.lake/mallein-gaussian-required/report.json` records exit 0
+for all full-check stages (215.47 seconds): 12,489 build jobs, 197 required
+regressions, tooling, reviewed axioms, import boundaries and style. Research
+pins public Core `4bb441b669e05991139e55de1b08709625cb4a90`, with all other
+Lake dependency records unchanged. Its full build exited 0 (11,100 jobs),
+all 24 literature regressions exited 0, and the native result build exited 0
+(10,473 jobs), with 2 solution and 15 bridge axioms audited. Four runner
+unit tests also passed. Log prefixes are `.lake/mallein-gaussian-*`. No
+thesis, PDF, main, old preflight or website source was changed.

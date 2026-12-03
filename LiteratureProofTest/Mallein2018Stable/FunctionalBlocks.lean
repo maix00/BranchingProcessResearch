@@ -130,7 +130,7 @@ theorem globalCutoff_transitionBlocks_of_stableDomain
                     (Set.Icc ((targetCenter - 3 * ε) * scale n)
                       ((targetCenter + 3 * ε) * scale n))) := by
   obtain ⟨P, hP, C, hEscape, htransition⟩ :=
-    exists_transitionBlockLowerBound_of_stableDomain ν hDOA hStable hα₂ hcdf
+    exists_transitionBlockLowerBound_of_stableDomain ν hDOA hStable hcdf
   refine ⟨P, hP, C, hEscape, ?_⟩
   intro lower upper sourceCenter targetCenter ε hε hlower hupper hwindows δ hδ
   obtain ⟨r₀, hr₀, hblocks⟩ := htransition lower upper sourceCenter targetCenter
