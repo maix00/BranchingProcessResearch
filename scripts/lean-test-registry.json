@@ -145,7 +145,8 @@
     "LiteratureProofTest/Mallein2018Stable/FunctionalBlocks.lean": {
       "category": "literature",
       "declarations": [
-        "LiteratureProofTest.Mallein2018Stable.FunctionalBlocks.globalCutoff_clockBlocks_of_stableDomain"
+        "LiteratureProofTest.Mallein2018Stable.FunctionalBlocks.globalCutoff_clockBlocks_of_stableDomain",
+        "LiteratureProofTest.Mallein2018Stable.FunctionalBlocks.globalCutoff_transitionBlocks_of_stableDomain"
       ]
     },
     "LiteratureProofTest/Mallein2018Stable/BlockPathLimit.lean": {

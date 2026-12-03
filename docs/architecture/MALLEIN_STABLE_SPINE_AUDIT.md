@@ -600,3 +600,64 @@ were verified. Sources stayed frozen during final checks; only audit and
 manifest descriptions were subsequently updated. These are local results,
 not a remote-CI or complete-article claim. No main/preflight/Pages or frozen
 thesis/PDF source was modified, and no external registration was made.
+
+
+## Distinct initial and terminal core checkpoint
+
+The finite-window step of arXiv v2 Lemma 2.6, pp. 6–7, (2.8) now
+allows different core centers s and t. For scale a_n, the initial core is
+[(s−3ε)a_n,(s+3ε)a_n], the terminal core is
+[(t−3ε)a_n,(t+3ε)a_n], and the physical corridor is [la_n,ua_n].
+The Portmanteau input is the same seven open windows for the path started
+at zero, with inset corridor (l−s+4ε,u−s−4ε) and endpoint windows
+(t−s+(i−1)ε,t−s+(i+1)ε), −3≤i≤3. Choosing the original finite window
+according to the initial offset gives an event inclusion, not a random
+change of the joint law. The same uniform rare-noise bound handles marks,
+without independence between displacement and mark. The old central-return
+transfer is derived by s=t=0; its repeated kernel/retention proof was removed.
+
+The stable endpoint-band adapter now has a translated endpoint center;
+the previous centered adapter is its specialization. In
+`Marked.StableBlocks.exists_transitionBlockLowerBound_of_stableDomain`,
+actual scalar attraction supplies the stable path law and those masses.
+For every fixed sufficiently large r, B_(b_n)/a_n→r and vanishing local
+mark loss yield the uniform transition lower bound
+exp((C/((u−l−8ε)/2)^α−δ)r^α)/2. No target path law, tightness or
+window probability is supplied as an assumption. The same α<2 and
+explicit index-one centering restriction remain; this checkpoint does
+not remove them. Research's FunctionalBlocks checks the global cutoff n
+using the source's non-strict tail; it is a parameter regression sharing
+Core's analytic results, not an independently repeated functional-limit proof.
+
+Remaining work is mathematical assembly: the first/last transitions must
+be concatenated with interior returns at the actual horizon, including its
+remainder, then made uniform over a compact initial interval. A single
+fixed-block transition is not the full general-window logarithmic rate.
+The unrestricted index-one drift and Gaussian functional endpoints remain
+separate obligations, as do moving boundaries, branching barriers and speed.
+No new proof route, moment condition or boundary-nullity assumption was used.
+
+
+### Distinct-core checkpoint: executed verification
+
+Core `bc4b7e47ce28f2abd1615fb22dfab4d1322eb69d` passed full checks
+in 222.65 s: 12,481 production build jobs, all 197 required regressions
+with reviewed axioms (175.76 s), tooling (19.57 s), import boundaries
+(4.22 s) and Mathlib style (4.35 s). The two new transition entries have
+explicit reviewed axiom inventories. Evidence is retained in the isolated
+Core worktree under `.lake/mallein-transition-required`; the report records
+base `9b96e673` with the frozen proof patch. The public branch SHA was
+verified after push; its working tree is clean.
+
+Research pins that exact public Core SHA. The remaining inherited dependency
+records are unchanged, and the dependency checkout is clean with verified
+Git connectivity. Its complete build passed (11,090 jobs); all 23 literature
+entries, including both FunctionalBlocks declarations, passed fresh source
+and axiom checks. The native N-BRW Solution/ModelBridge regression passed
+(10,467 jobs, 2 and 15 reviewed declarations), and all four runner tooling
+tests passed. Logs are retained under `.lake/mallein-transition-build.log`,
+`.lake/mallein-transition-literature`, `.lake/mallein-transition-native.log`
+and `.lake/mallein-transition-tooling.log`. Source proofs stayed frozen
+during final checks; this verification record was added afterward. These
+are local checks, not a claim of remote CI completion or a full-article
+proof. Frozen thesis/PDF, main, old preflight and Pages were not modified.

@@ -31,7 +31,7 @@
     {
       "module": "LiteratureProofTest.Mallein2018Stable.FunctionalBlocks",
       "recovery_revision": "57102dd77e4fdeb8a8aa7076448344ad8ce6dad2",
-      "source_correspondence": "Actual scalar attraction to a general stable law derives strictness, functional limits, seven window masses and the raw source time constant d. Checks v2 Lemma 2.6 global n cutoff and floor(A kappa_n) blocks directly from (2.5), with amplitude (dA)^(1/alpha); no assumed norming ratio. Uses production, not an independent Prokhorov proof. Full sharp rate, alpha=2 functional coverage and unrestricted index-one drift remain open.",
+      "source_correspondence": "Actual scalar attraction to a general stable law derives strictness, functional limits, seven window masses and the raw source time constant d. Checks v2 Lemma 2.6 global n cutoff and floor(A kappa_n) blocks directly from (2.5), with amplitude (dA)^(1/alpha); no assumed norming ratio. Uses production, not an independent Prokhorov proof. Full sharp rate, alpha=2 functional coverage and unrestricted index-one drift remain open. The transition regression also permits distinct source and terminal cores, retaining the global n cutoff and non-strict source tail. The local source/terminal transitions are proved; general compact initial intervals and arbitrary-horizon terminal-window rates still require assembly.",
       "source_review_status": "partial_source_parameter_regression"
     },
     {

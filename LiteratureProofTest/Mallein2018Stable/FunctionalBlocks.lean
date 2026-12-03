@@ -15,6 +15,10 @@ import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Asymptotic
 
 ## Public declarations
 
+- `LiteratureProofTest.Mallein2018Stable.FunctionalBlocks.globalCutoff_transitionBlocks_of_stableDomain`:
+  transitions between distinct initial and terminal cores use the original
+  global n cutoff and the non-strict tail condition, as in (2.8).
+
 - `LiteratureProofTest.Mallein2018Stable.FunctionalBlocks.globalCutoff_clockBlocks_of_stableDomain`:
   actual scalar stable attraction supplies the path limit and open-window
   masses. The source clock constant, block-normalization ratio and local loss are
@@ -27,8 +31,8 @@ It no longer takes a functional limit or limiting window masses as inputs.
 It is not an independent Prokhorov proof or the complete sharp rate of
 Lemma 2.6. The actual raw time constant is retained, α<2 is explicit and
 the index-one sine condition is not claimed to follow from the source.
-The sharp full-time rate, unrestricted α=1 drift and Gaussian case remain
-separate obligations. Source normalization caveats are in the audit.
+General starting-interval/terminal-window full-time assembly, unrestricted
+α=1 drift and the Gaussian case remain separate obligations. Source normalization caveats are in the audit.
 -/
 
 @[expose] public section
@@ -91,6 +95,60 @@ theorem globalCutoff_clockBlocks_of_stableDomain
         (measureReal_mono (fun z (hz : (n : ℝ) < z.2) => hz.le)) hn
   exact hreturn A hA scale (fun n => n) hscale he
 
+/-- The same global cutoff n applies to transitions from a source core to
+any strictly interior terminal core; it is not replaced by the block length.
+This is a source-parameter regression, sharing Core's analytic transfer. -/
+theorem globalCutoff_transitionBlocks_of_stableDomain
+    (ν : Measure (ℝ × ℝ)) [IsProbabilityMeasure ν]
+    {μ : Measure ℝ} [IsProbabilityMeasure μ] {α : ℝ} {B : ℕ → ℝ}
+    (hDOA : IsInDomainOfAttractionAlong (ν.map Prod.fst) μ B (fun _ => 0))
+    (hStable : IsAlphaStable α μ) (hα₂ : α < 2)
+    (hcenter : α ≠ 1 ∨ IsMogulskiiIndexOneCentered (ν.map Prod.fst) B)
+    (hcdf : 0 < cdf μ 0 ∧ cdf μ 0 < 1) :
+    ∃ P : ProbabilityMeasure (CadlagPath unitInterval ℝ),
+      IsStableClockProcessLaw α μ unitInterval.clock (P : Measure _) ∧
+      ∃ C : ℝ, HasStableProcessEscapeRate α μ (P : Measure _) C ∧
+        ∀ (lower upper sourceCenter targetCenter ε : ℝ), 0 < ε →
+          lower - sourceCenter + 4 * ε < 0 →
+          0 < upper - sourceCenter - 4 * ε →
+          (∀ i ∈ Finset.Icc (-3 : ℤ) 3,
+            lower - sourceCenter + 4 * ε <
+                targetCenter - sourceCenter + ((i : ℝ) - 1) * ε ∧
+              targetCenter - sourceCenter + ((i : ℝ) + 1) * ε <
+                upper - sourceCenter - 4 * ε) →
+          ∀ δ > 0, ∃ r₀ : ℝ, 0 < r₀ ∧ ∀ r > r₀,
+            ∀ (scale : ℕ → ℝ) (blockLength : ℕ → ℕ),
+            (∀ᶠ n in atTop, 0 < scale n) → Tendsto blockLength atTop atTop →
+            Tendsto (fun n => B (blockLength n) / scale n) atTop (𝓝 r) →
+            Tendsto (fun n => (blockLength n : ℝ) * ν.real {z | (n : ℝ) ≤ z.2})
+              atTop (𝓝 0) →
+            ∀ᶠ n in atTop, ∀ x ∈ Set.Icc ((sourceCenter - 3 * ε) * scale n)
+                ((sourceCenter + 3 * ε) * scale n),
+              ENNReal.ofReal (Real.exp
+                ((C / (((upper - lower - 8 * ε) / 2) ^ α) - δ) * r ^ α) / 2) ≤
+                iidSequenceLaw ν
+                  (corridorEndpointEvent (lower * scale n) (upper * scale n) 0
+                    (n : ℝ) (blockLength n) x
+                    (Set.Icc ((targetCenter - 3 * ε) * scale n)
+                      ((targetCenter + 3 * ε) * scale n))) := by
+  obtain ⟨P, hP, C, hEscape, htransition⟩ :=
+    exists_transitionBlockLowerBound_of_stableDomain ν hDOA hStable hα₂ hcenter hcdf
+  refine ⟨P, hP, C, hEscape, ?_⟩
+  intro lower upper sourceCenter targetCenter ε hε hlower hupper hwindows δ hδ
+  obtain ⟨r₀, hr₀, hblocks⟩ := htransition lower upper sourceCenter targetCenter
+    ε hε hlower hupper hwindows δ hδ
+  refine ⟨r₀, hr₀, ?_⟩
+  intro r hr scale blockLength hscale hblock hratio htail
+  have he : Tendsto (fun n => (blockLength n : ℝ) * ν.real {z | (n : ℝ) < z.2})
+      atTop (𝓝 0) := by
+    apply squeeze_zero (fun _ => mul_nonneg (Nat.cast_nonneg _) measureReal_nonneg) _ htail
+    intro n
+    exact mul_le_mul_of_nonneg_left
+      (measureReal_mono (fun z (hz : (n : ℝ) < z.2) => hz.le)) (Nat.cast_nonneg _)
+  exact hblocks r hr scale blockLength hscale hblock hratio (fun n => n) he
+
 end LiteratureProofTest.Mallein2018Stable.FunctionalBlocks
 
 #print axioms LiteratureProofTest.Mallein2018Stable.FunctionalBlocks.globalCutoff_clockBlocks_of_stableDomain
+
+#print axioms LiteratureProofTest.Mallein2018Stable.FunctionalBlocks.globalCutoff_transitionBlocks_of_stableDomain
