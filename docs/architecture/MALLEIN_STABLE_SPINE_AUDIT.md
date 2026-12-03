@@ -46,7 +46,7 @@ mathematical bridge is completed.
 | Lemma 2.2 | Many-to-one | General observed-generation/path formulas exist; reflect positions and identify source tilt in the article regression. |
 | Theorems 2.3–2.4 | Stable small deviations and functional limit | Actual scalar attraction constructs the full discrete path limit at its original norming for all 0<α≤2, including general index-one drift and Gaussian domains of infinite increment variance, with no sine or untruncated-moment premise. Finite truncation-bias bounds, Gaussian path tightness and strictness are derived; FunctionalAttraction checks the actual source assumptions. The raw Gaussian clock and horizontal marked rate include infinite-variance attraction domains. The printed normalization/escape-constant comparison remains open. |
 | Corollary 2.5 | Upper bound uniform over initial positions | Existing stable corridor estimates are dependencies. Exact source supremum statement and normalization need a source regression. |
-| Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction supplies the path limit, stable escape constant and strict local window masses for every 0<α≤2, without sine centering. Full horizontal raw-clock rates cover 0<α≤2. The actual floor-clock ratio and source-clock smallness are derived, and the joint marks/global cutoff are preserved. Horizontal general initial/terminal windows have matching rates and positivity at the true terminal generation; independent Research assembly is checked. Moving marked boundaries and the printed C* normalization comparison remain open. |
+| Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction supplies the path limit, stable escape constant and strict local window masses for every 0<α≤2, without sine centering. Full horizontal raw-clock rates cover 0<α≤2. The actual floor-clock ratio and source-clock smallness are derived, and the joint marks/global cutoff are preserved. Horizontal general initial/terminal windows have matching rates and positivity at the true terminal generation; independent Research assembly is checked. The all-n terminal completion is now proved with its original joint final-observation law and zero logarithmic cost. The whole moving-marked product and the printed C* normalization comparison remain open. |
 | Theorem 3.1, Remark 3.2 | Near-critical branching survival bounds and regular-variation scaling | Stable branching-barrier assembly open; finite-variance specializations are not the full result. |
 | Lemma 3.3 | Upper branching-barrier estimate | Many-to-one and uniform small-deviation dependencies exist; source formula not yet assembled. |
 | Lemma 3.4 | Lower branching-barrier estimate | Marked first moment, MRCA second moment and their probability ratio must be assembled with the stable scale. |
@@ -1013,3 +1013,87 @@ inventories; all four runner tooling tests passed. Logs use the
 `.lake/mallein-gaussian-clock-*` prefix. Frozen thesis/PDF, main, old preflight
 and website sources were not changed. This remains a partial whole-article
 formalization, with the exact remaining source obligations above.
+
+
+### Actual final joint observation, prefix information and zero log cost (2026-12-03)
+
+The earlier ignored prefix/grid scratch work is now promoted under its real
+mathematical owners. Sequence.Filtration recognizes an ordinarily measurable
+prefix-invariant event as prefix-measurable, for arbitrary coordinate spaces,
+including empty spaces. It reuses the existing measurable finite-block
+extension. The terminal-left path owner proves equality for increments that
+agree at indices j<n−1, and transfers measurable observed-path events to
+that exact prefix. An arbitrary measurable observation map is not needed as
+an extra premise when the actual event preimage is already measurable. The
+new IID event factorization reuses the existing coordinate-prefix independence
+and native Mathlib independent-event multiplication. It is valid for a whole
+joint observation: no independence of its components is assumed.
+
+The deterministic Grid result appends the final displacement to a path lying
+between f+ε and g−ε. The terminal-left endpoint is S_(n−1)/a_n, and
+S_n=S_(n−1)+X_n. If |X_n|≤εa_n, the resulting path satisfies the closed
+positive-grid inequalities through n. Boundaries in this comparison can be
+arbitrary functions; no continuity, moment, or probability premise is needed.
+The spatial scale is positive, n>0, and the last-increment condition already
+implies ε≥0. These are lower-event inclusions, not asserted event equalities.
+
+Marked.TerminalStep combines these results. If P_n is the margin-protected
+terminal-left event with marks ≤b_n at all indices j<n−1, then
+
+  P(P_n) ν{|X|≤εa_n, ξ≤b_n}
+    ≤ P(closed-grid corridor through n, ξ_j≤b_n for all j<n).
+
+The factor is the original joint ν mass. Its proof explicitly verifies the
+prefix mark event's sigma-algebra, uses its independence from index n−1,
+and splits every mark index j<n into j<n−1 or j=n−1. This is the actual last
+observation, rather than a fresh coordinate or an unproved random-time law.
+For any finite joint ν and radii and thresholds tending to infinity, that
+mass tends to ν(univ), by the existing finite-measure event-limit theorem.
+No Markov assumption or increment/mark moment is imposed.
+
+Research TerminalStep specializes b_n=n, everywhere, in the finite
+comparison. It derives prefix-event measurability from boundary continuity
+only on [0,1], using the existing terminal-left continuous-corridor result;
+there is no additional source measurability hypothesis. Under the original
+scalar stable attraction and divergent small-deviation scale, it proves
+
+  κ_ν(a_n)/n · log ν{|X|≤εa_n, ξ≤n} → 0,  ε>0.
+
+The acceptance mass tends to one; its logarithm therefore tends to zero.
+The source clock conversion is extracted once in internal Lemmas.Clock and
+reused by the existing non-strict-tail conversion and the new log-cost proof.
+Tail (2.5), κ_ν(a_n)P(ξ≥n)→0, remains unchanged in all whole-prefix rate
+statements. It is unnecessary for just one final observation, and is not
+silently removed from the main lemma. No small unconditional error is
+subtracted from an exponentially small corridor probability. There is no
+new fixed rate constant or within-pair independence premise.
+
+This completes the lower endpoint bookkeeping needed to use a terminal-left
+estimate for the actual all-n event. The reverse comparison with an enlarged
+native corridor still needs the uniform-continuity/grid inclusion before a
+verbatim source Theorem 2.3 claim. Whole moving-marked Lemma 2.6 is also not
+claimed: the finite partition must still compose the changing corridor
+kernels with uniform initial/terminal windows. In particular the current
+full endpoint-window theorem is indexed by its actual horizon n. Partition
+cells have floor((j+1)n/m)−floor(jn/m) steps; the direct next step is to
+weaken that existing theorem in place to a varying positive horizon H_n
+with κ_ν(a_n)/H_n→0, preserving the cutoff n as a separate parameter.
+Its already balanced remainder proof should be reused, not an inverse-index
+selection or a second endpoint interface. Then the finite kernel product
+and continuous reciprocal-width energy squeeze can follow the source proof.
+The terminal tool remains useful for the native path-class representation;
+it is not a replacement for Mallein's actual all-step block-product argument.
+
+Validation: Core public commit `a6205fa6c3678c09f8e4c2face37b6fc44d83bce`
+passed the full measured check in 220.24 seconds: 12,495 build tasks,
+197 required regressions, tooling, all named axiom inventories, import
+boundaries and style exited 0. The existing path regression was extended
+with seven new axiom entries and the n=1 empty-prefix example. Research
+pins that exact public SHA; all other Lake dependency records are unchanged.
+Its full build exited 0 (11,110 jobs); all 25 literature entries passed,
+including TerminalStep's two source declarations. Native solution/bridge
+checks exited 0 (10,475 build jobs, 2+15 named axiom checks); all four runner
+tooling tests passed. Log prefixes are `.lake/mallein-terminal-step-*`.
+Both repositories' source worktrees are kept isolated from main, old
+preflight, website, frozen thesis and PDF; no such source was modified.
+No complete moving-marked rate or complete-article claim is made.

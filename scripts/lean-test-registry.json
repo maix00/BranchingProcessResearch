@@ -182,6 +182,13 @@
         "LiteratureProofTest.Mallein2018Stable.EndpointWindows.exists_endpointLogRate_of_stableDomain",
         "LiteratureProofTest.Mallein2018Stable.EndpointWindows.endpointLogRate_of_sourceScale"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/TerminalStep.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.TerminalStep.globalCutoff_fullGrid_ge_terminalLeft_mul_last",
+        "LiteratureProofTest.Mallein2018Stable.TerminalStep.terminalFactor_log_cost_tendsto_zero"
+      ]
     }
   }
 }
