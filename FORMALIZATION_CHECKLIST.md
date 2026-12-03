@@ -250,3 +250,36 @@ prefix/suffix rates. The forced entrance still uses p=floor(ε a_n), the actual
 aggregate nor the Lemma 3.4 entrance/probability lower bound is claimed complete.
 Theorem 3.1, Remark 3.2 and §4 remain downstream. The raw/source clock audit is
 unchanged.
+
+
+### Mallein v2 Lemma 3.4: actual finite MRCA integration and count ratio
+
+**Proved:** the actual markedPathCount square under the original additive
+state-tree law is bounded by exp(U) times the spinal diagonal mean plus the
+finite k=0,...,n−1 sum of integrals of the full spinal payoff multiplied by
+actual brother-descendant counts Λ(u) on that same realized tree. The finite
+sum comes from the existing first-exit line partition, not independent
+replacement subtrees or an assumed moment bound. Infinite offspring/counts
+remain allowed. Only measurability, payoff≤1, endpoint≤U, raw probability
+and exponential normalization are needed; the inverse-density budget is
+derived by telescoping and the existing field-to-state law transport.
+
+Research `SpinalSecondMoment.lean` reconstructs this compensation/integration
+proof without importing/calling either completed Core second-moment theorem.
+Private address summands are reindexed to the existing markedPathCount;
+no second count/process/law is retained. Its Cauchy–Schwarz corollary gives
+the squared actual mean divided by this same computed MRCA expression as a
+lower bound for the actual nonzero-count event, with finiteness/positivity
+of that expression explicit. They are not silently assumed source consequences.
+
+**Also proved:** each actual Λ(u), retaining its full ancestral constraints,
+is dominated by the suffix tube count from u. On the first-normal line, the
+existing full-spine-event conditional law then gives the integrated original-law
+tube mean, with no independence premise.
+
+**Still open:** combine those normal-root bounds over generations using the
+exact relative sibling cutoff, then insert the uniform prefix/suffix tube
+estimates to obtain the numerical source bound involving Ψ_(0,A) and Ψ_(a+1,A). This is distinct from the now
+proved finite MRCA-integral bound. The marked entrance retains p=floor(εa_n),
+the actual [xp,yp] interval and the final endpoint window, and is still open.
+Full Lemma 3.4, Theorem 3.1, Remark 3.2 and §4 are not claimed completed.

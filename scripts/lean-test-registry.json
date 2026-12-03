@@ -264,6 +264,14 @@
       "declarations": [
         "LiteratureProofTest.Mallein2018Stable.ReproductiveTail.sibling_tail_of_weighted_family_tail"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SpinalSecondMoment.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.markedCount_mrca_secondMoment",
+        "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.markedCount_probability_ratio",
+        "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.descendantIntegral_le_originalTubeMean"
+      ]
     }
   }
 }

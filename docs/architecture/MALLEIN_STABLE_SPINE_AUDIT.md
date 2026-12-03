@@ -63,7 +63,7 @@ mathematical bridge is completed.
 | Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction supplies the path limit, stable escape constant and strict local window masses for every 0<α≤2, without sine centering. Full horizontal raw-clock rates cover 0<α≤2. The actual floor-clock ratio and source-clock smallness are derived, and the joint marks/global cutoff are preserved. Horizontal general initial/terminal windows have matching rates and positivity at the true terminal generation; independent Research assembly is checked. The all-n terminal completion is now proved with its original joint final-observation law and zero logarithmic cost. The actual moving-marked finite product is now identified, including the initial grid point and final mark. Continuous-boundary cell/core selection, exact floor partition, energy assembly and the enlarged unmarked upper comparison are now proved with the identified raw-clock coefficient; MovingRate independently reassembles them. The literal printed C* norming comparison remains separately audited. |
 | Theorem 3.1, Remark 3.2 | Near-critical branching survival bounds and regular-variation scaling | Stable branching-barrier assembly open; finite-variance specializations are not the full result. |
 | Lemma 3.3 | Upper branching-barrier estimate | The actual first-crossing prefix reduction and finite many-to-one sum are now proved without stable or moment assumptions, with independent BarrierSteps reassembly. Prefix horizons, the shrinking terminal corridor, Riemann/max optimization and the asymptotic rate remain open. |
-| Lemma 3.4 | Lower branching-barrier estimate | Relative sibling-weight control and conditional original-law child continuation means are now proved and independently reassembled. The actual relative-mark count/state-tree law identification, concrete full-spine event measurability, ordinary immigration-subtree conditional count and cutoff-removal bound, and deterministic count partition are now proved. Full marked entrance/first-moment lower bound, finite-generation spine MRCA aggregate, stable prefix/suffix rate and final moment ratio remain open. Whole-family-tail finite-variance specializations are not substituted for source (1.9). |
+| Lemma 3.4 | Lower branching-barrier estimate | Actual relative-mark count/state-tree law, full-spine measurability, original normal-subtree conditional law, exact sibling cutoff and source (1.9) to non-strict (3.7) tail transfer are proved. The actual marked-count finite MRCA-integral second-moment bound and Cauchy–Schwarz ratio are now independently reassembled, with the density budget derived from endpoints. The actual descendant count is dominated by its suffix tube count and has the integrated original-law normal-subtree bound. Summing those normal-root bounds with exact sibling budgets and uniform tube rates, and the marked floor entrance with terminal window, remain open. No finite cross moment or original variance is imposed. |
 | Remark 3.5 | Conditional ODE formulation | Not claimed as an unconditional theorem; source itself conditions this observation on an ODE solution. |
 | Lemma 4.1, Corollary 4.2 | Offspring/population/capacity coupling | General selection and actual process-law couplings exist; exact comparison of different reproduction laws needs a source regression. |
 | Lemmas 4.3–4.4, Remark 4.5 | Diameter, all-rank common speed, variational expectations | Existing first-moment left-endpoint speed is not automatically the full source diameter/all-rank/inf-sup assertion. Audit each output and source (1.10). |
@@ -1899,3 +1899,89 @@ no new axiom, sorry, or additional reproductive moment is introduced.
 These checks certify the exact tail/calibration and one-family integral
 checkpoint above, not the still-open complete Lemma 3.4 MRCA/entrance bound.
 Frozen thesis sources/PDF, main and old preflight were not modified.
+
+
+## Actual finite MRCA square bound and original marked-count probability ratio
+
+The former one-family integral checkpoint is now followed by actual finite
+MRCA integration. The deterministic ray-boundary partition groups generation-n
+payoffs as the ray endpoint and the finite k<n sum over siblings born at
+k+1 and all their descendant suffixes. No positive payoff is lost, and absent
+branches have zero source payoff. Infinite families are not replaced by finite
+families, and the sums are nonnegative extended sums.
+
+For general admissible local bias, let R_u be its existing address density
+and C(T)=Σ_u g(u,T). The original-law a.e. density budget 1≤D R_u on g>0
+implies C²≤D Σ_(|u|=n)R_u g(u,T)C(T). Fixed-generation many-to-one applies
+to the full generation-measurable product gC, preserving all family marks.
+On the unique realized ray, the deterministic finite partition and g≤1 give
+E C²≤D(E_hat A+Σ_(k<n)E_hat[A Σ_siblings Λ(u)]), where A=g(w_n,T),
+Λ(u)=Σ_v g(uv,T). These are actual counts on the original biased complete
+tree; no conditional expectation, immigration bound or future independence
+is assumed as input. No finite second moment is assumed.
+
+The additive specialization does not request this density budget from the
+caller: on raw field realizations, presence of a counted endpoint supplies
+presence of every ancestor. The existing harmonic address-weight telescope
+then gives R_u=exp(−endpoint), with root zero. Endpoint≤U yields 1≤exp(U)R_u.
+The existing complete raw-field/state-tree law transports the resulting a.e.
+budget to the original canonical tree. Only raw probability and EΣexp(−φ)=1
+are used. In particular no spine mean/variance or reproductive tail is needed
+for this algebraic finite-generation step.
+
+Research `SpinalSecondMoment.lean` independently reproduces these steps and
+specializes its address payoff to the actual summand of existing
+State.markedPathCount with its relative-family mark. The fixed-source F may
+contain the exact calibrated reproductive cutoff; F and its correlated state
+and mark records are not replaced by independent marginal observations.
+The private list/tuple reindexing proves equality with markedPathCount, not
+merely a comparison with another count. Its probability-ratio corollary uses
+the actual mean and the displayed actual MRCA expression, via the existing
+nonnegative Cauchy–Schwarz theorem. A finite positive displayed expression is
+an explicit premise there, not a claimed consequence of (1.9) at this stage.
+The source route is preserved from Research 396f36b690fd570b03fc2d04de298bebff31a11d;
+neither completed Core second-moment target is imported/called by this entry.
+
+### Exact remaining obligations
+
+The deterministic domination of each actual Λ(u) by its suffix tube count
+is now proved: source-positive terms have length n, the suffix has length
+n−|u|, and (u++v).take(|u|+j)=u++v.take(j) identifies the actual inherited
+states. Family constraints and earlier ancestry are dropped only in this
+upper comparison; the original count definition is unchanged. The existing
+first-normal conditional count estimate, with the already measurable complete
+spinal event, gives descendantIntegral_le_originalTubeMean after native
+nonnegative conditional integration. No integrability or independence is added.
+
+The numerical source estimate still requires summing these normal-root bounds
+by generation with the exact sibling budgets. Only then may the uniform tube bounds turn the
+actual integrals into Ψ_(0,A) Ψ_(a+1,A) terms and yield the claimed logarithmic
+second-moment rate. That evaluation is not smuggled into the new theorem as
+a moment/independence assumption. The marked entrance with p=floor(εa_n),
+[xp,yp] and the final terminal window is also still open. The new ratio is
+not a completed Lemma 3.4 survival asymptotic, Theorem 3.1 or §4 speed proof.
+
+
+### Actual-MRCA checkpoint verification
+
+Core `7ce036c11dd4a95b52eb580dffbc5874235651bf` completed its final full check
+with mathematical sources fixed throughout: all five actual exits 0,
+12,557 build jobs, 197 fresh required Lean regressions with registered axiom
+audits, 68 tooling tests, import boundaries and Mathlib style. Core's
+`.lake/mallein-actual-mrca-verified/report.json` records 214.76 seconds.
+
+Research pins that exact public Core SHA; every other manifest package record
+is unchanged. Research `.lake/mallein-actual-mrca-verified/report.json` records
+four actual exit-0 stages: 11,262-job build, 36 fresh literature/axiom checks,
+native 2/15-declaration interface checks, and 4 tooling tests. The three new
+source declarations and all registered declarations use only propext,
+Classical.choice and Quot.sound. Mathematical sources were fixed during this
+final verification. No new axiom/sorry, extra moment, model or count interface
+is introduced. Frozen thesis/PDF, main and old preflight remain untouched.
+
+This certifies the actual finite MRCA-integral square bound, its actual-count
+probability ratio and the fixed-normal-root Λ(u) integral comparison. It does
+not certify the still-open numerical tube aggregation, marked floor entrance
+or complete Lemma 3.4/Theorem 3.1/§4. The source probability-ratio finiteness and
+positivity premises are recorded explicitly above and have not been disguised
+as consequences of the as-yet-unassembled stable bound.
