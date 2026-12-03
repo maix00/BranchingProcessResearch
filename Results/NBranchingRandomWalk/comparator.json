@@ -1,0 +1,39 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "BranchProc.Research.NBranchingRandomWalk.tendsto_eLpNorm_one_minimumPosition_sub_linear_drift",
+    "BranchProc.Research.NBranchingRandomWalk.exists_speed_with_drift_logSq_limit"
+  ],
+  "definition_names": [
+    "BranchProc.Research.NBranchingRandomWalk.optionalRealMeasurableSpace",
+    "BranchProc.Research.NBranchingRandomWalk.Offspring",
+    "BranchProc.Research.NBranchingRandomWalk.Node",
+    "BranchProc.Research.NBranchingRandomWalk.Field",
+    "BranchProc.Research.NBranchingRandomWalk.nodeOrder",
+    "BranchProc.Research.NBranchingRandomWalk.key",
+    "BranchProc.Research.NBranchingRandomWalk.lowerFinite",
+    "BranchProc.Research.NBranchingRandomWalk.firstNSpec",
+    "BranchProc.Research.NBranchingRandomWalk.firstN",
+    "BranchProc.Research.NBranchingRandomWalk.pathSum",
+    "BranchProc.Research.NBranchingRandomWalk.position",
+    "BranchProc.Research.NBranchingRandomWalk.observed",
+    "BranchProc.Research.NBranchingRandomWalk.children",
+    "BranchProc.Research.NBranchingRandomWalk.population",
+    "BranchProc.Research.NBranchingRandomWalk.minimumPosition",
+    "BranchProc.Research.NBranchingRandomWalk.fieldLaw",
+    "BranchProc.Research.NBranchingRandomWalk.zeroInitialMinimumPosition",
+    "BranchProc.Research.NBranchingRandomWalk.firstDisplacement",
+    "BranchProc.Research.NBranchingRandomWalk.childWeight",
+    "BranchProc.Research.NBranchingRandomWalk.totalWeight",
+    "BranchProc.Research.NBranchingRandomWalk.familyBias",
+    "BranchProc.Research.NBranchingRandomWalk.spineLaw",
+    "BranchProc.Research.NBranchingRandomWalk.weakTail"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": true
+}

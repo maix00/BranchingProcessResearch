@@ -1,0 +1,10 @@
+{
+  "source_commit": "6cdbf070c64d816e70a54bde59a76e1863c4224f",
+  "repository": "BranchingProcessResearch",
+  "stage": "First independent public Research tree; full local preparation history retained separately",
+  "original_license": "Apache-2.0",
+  "local_candidate_commit": "ec0ddfc6b9cc6f051b2ba81ad8c928f45ae996a2",
+  "math_checkpoint": "497cf64de4239d2ddaf485d01b95cab12ea90ab4",
+  "core_public_revision": "09b23de2ad762d7a64806e0fe94f339a6e5e114e",
+  "registry_submission": false
+}

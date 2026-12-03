@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "allowed_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "entries": {
+    "LiteratureProofTest/Wang2026AsymptoticSpeed/EndpointUpperTail/Theorem.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Wang2026AsymptoticSpeed.endpointUpperTail_twoStage"
+      ]
+    },
+    "LiteratureProofTest/Wang2026AsymptoticSpeed/EndpointConvergence.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Wang2026AsymptoticSpeed.tendsto_eLpNorm_two_countableRootEndpointMinimum_div_sub",
+        "LiteratureProofTest.Wang2026AsymptoticSpeed.tendsto_eLpNorm_two_selectedPopulationEndpoint_div_sub"
+      ]
+    },
+    "LiteratureProofTest/Wang2026AsymptoticSpeed/Speed/FourthMoment.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.FourthMoment.singleRootMean_via_secondMoment",
+        "LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.FourthMoment.exists_speed_with_logSq_limit"
+      ]
+    },
+    "LiteratureProofTest/Wang2026AsymptoticSpeed/Speed/Limit.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.exists_speed_with_logSq_limit"
+      ]
+    },
+    "LiteratureProofTest/Shi2015/ConditionalSpine.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Shi2015.condLExp_treeKernel_fixedAddress",
+        "LiteratureProofTest.Shi2015.ae_treeKernel_totalWeight",
+        "LiteratureProofTest.Shi2015.condLExp_treeKernel_spinePrefix"
+      ]
+    },
+    "LiteratureProofTest/Shi2015/FamilySelection.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Shi2015.ae_biasedFamilyChild_eligible"
+      ]
+    },
+    "LiteratureProofTest/Shi2015/StatePath.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Shi2015.ae_treeKernel_statePath",
+        "LiteratureProofTest.Shi2015.treeKernel_statePath",
+        "LiteratureProofTest.Shi2015.statePath_isMarkovChain"
+      ]
+    },
+    "LiteratureProofTest/BigginsKyprianou2004/LineMass.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.BigginsKyprianou2004.lintegral_mass_eq",
+        "LiteratureProofTest.BigginsKyprianou2004.martingale_truncatedMass",
+        "LiteratureProofTest.BigginsKyprianou2004.ae_truncatedMass_eq",
+        "LiteratureProofTest.BigginsKyprianou2004.integral_truncatedMass",
+        "LiteratureProofTest.BigginsKyprianou2004.ae_tendsto_truncatedMass"
+      ]
+    },
+    "LiteratureProofTest/Shi2015/NormalTrees.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Shi2015.NormalTrees.treeKernel_normal",
+        "LiteratureProofTest.Shi2015.NormalTrees.treeKernel_normal_map",
+        "LiteratureProofTest.Shi2015.NormalTrees.traj_normalDescendantTrees"
+      ]
+    },
+    "LiteratureProofTest/Wang2026AsymptoticSpeed/Speed/RestartMean.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Wang2026AsymptoticSpeed.Speed.eventually_singleRootEndpointMean_div_log_le_of_remainingMean"
+      ]
+    },
+    "LiteratureProofTest/Mogulskii1974/ContinuousShortExcursions.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions.exists_shortIncrement_constants_of_attraction",
+        "LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions.exists_shortMaximum_constants_of_attraction",
+        "LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions.exists_eventually_uniform_shortIncrement_bound_of_attraction",
+        "LiteratureProofTest.Mogulskii1974.ContinuousShortExcursions.exists_eventually_uniform_shortMaximum_bound_of_attraction"
+      ]
+    },
+    "LiteratureProofTest/Feller1971/NormalBlocks.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Feller1971.NormalBlocks.tendsto_nat_mul_abs_truncatedIncrementMean_div_scale_zero_of_gaussian",
+        "LiteratureProofTest.Feller1971.NormalBlocks.eventually_truncatedIncrementBias_le_of_gaussian",
+        "LiteratureProofTest.Feller1971.NormalBlocks.eventually_measure_blockPrefixExceedance_le_of_gaussian"
+      ]
+    },
+    "LiteratureProofTest/Mogulskii1974/InverseNorming.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mogulskii1974.InverseNorming.stableScaleTime_isRegularlyVaryingAtTop",
+        "LiteratureProofTest.Mogulskii1974.InverseNorming.truncatedSecondMoment_isRegularlyVarying_of_stableSlowVariation",
+        "LiteratureProofTest.Mogulskii1974.InverseNorming.stableScaleTime_eq_square_div_truncatedSecondMoment",
+        "LiteratureProofTest.Mogulskii1974.InverseNorming.stableScaleTime_tendsto_atTop_of_stableSlowVariation",
+        "LiteratureProofTest.Mogulskii1974.InverseNorming.tendsto_floorBlock_normalization_div_scale",
+        "LiteratureProofTest.Mogulskii1974.InverseNorming.tendsto_normalization_div_scale_of_blockLengthRatio"
+      ]
+    },
+    "LiteratureProofTest/Mogulskii1974/CenteredCorridorRate.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mogulskii1974.CenteredCorridorRate.centered_corridor_scaling",
+        "LiteratureProofTest.Mogulskii1974.CenteredCorridorRate.stable_reference_block_rate"
+      ]
+    },
+    "LiteratureProofTest/Mogulskii1974/InverseTimeCorridor.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mogulskii1974.InverseTimeCorridor.inverse_time_corridor_bounds"
+      ]
+    },
+    "LiteratureProofTest/Mogulskii1974/FixedCutCorridors.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullEntrance_inter_continuation",
+        "LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullReturn_inter_return",
+        "LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullCorridor_ge_entrance_mul_fullCorridor",
+        "LiteratureProofTest.Mogulskii1974.FixedCutCorridors.measure_fullCorridor_le_pow_floor_inv_horizon"
+      ]
+    },
+    "LiteratureProofTest/Mogulskii1974/EndpointBlocks.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mogulskii1974.EndpointBlocks.iInf_sevenBlockEndpointProbability_pow_le_corridor_of_horizon"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/MarkedBlocks.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.MarkedBlocks.eventually_pow_restrictNoise_ge",
+        "LiteratureProofTest.Mallein2018Stable.MarkedBlocks.eventually_pow_le_survival_restrictNoise",
+        "LiteratureProofTest.Mallein2018Stable.MarkedBlocks.tendsto_floorBlock_discardMass"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/FunctionalBlocks.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.FunctionalBlocks.globalCutoff_clockBlocks_of_stableDomain"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/BlockPathLimit.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.BlockPathLimit.tendstoInDistribution_normalizedStepBlockPathLaw_of_baseTightness"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/FunctionalAttraction.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.FunctionalAttraction.exists_stablePathLimit_of_index_ne_one"
+      ]
+    }
+  }
+}

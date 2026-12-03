@@ -1,0 +1,77 @@
+{
+  "stage": "Historical independent comparison at df046a5d; superseded by the final source checkpoint",
+  "recorded_at": "2026-12-03T16:54:01.027160+08:00",
+  "core_git_revision": "d72bd7f675ab9396183d618f9dba811d52fd6818",
+  "research_proof_git_revision": "df046a5d89848cc374987008ee98bac93105557b",
+  "canonical_git_dependencies": {
+    "BranchingProcess": {
+      "url": "https://github.com/maix00/BranchingProcess.git",
+      "rev": "d72bd7f675ab9396183d618f9dba811d52fd6818"
+    },
+    "BranchingProcessResearch": {
+      "url": "https://github.com/maix00/BranchingProcessResearch.git",
+      "rev": "df046a5d89848cc374987008ee98bac93105557b"
+    }
+  },
+  "source_note": "Body hashes refer specifically to the recorded df046a5d source. Later style-only reformatting is tested at a separate final immutable checkpoint; this historical receipt does not claim byte identity of later files.",
+  "verified_declaration_body_sha256": {
+    "Definitions.lean": "841f3d5b67a3a50d7c24e5d8bb2d4a8095e921cbc602d27356a2ec73ad589d4b",
+    "ModelBridge.lean": "7ae0efeeb6782bffaef204ed177ef3bb953c4d9515e1cfb20e8e02377908ef38",
+    "Solution.lean": "97b1ab382bcd17916dc125b90d7a50844313b5ce80cfc63d436d404eee710fcf"
+  },
+  "challenge": {
+    "lines": 175,
+    "bytes": 9276,
+    "sha256": "07a59048f96c9f8105278f977cb80390170234c01b7366348511cdd8f6f12502",
+    "imports": "Mathlib-only direct imports and their canonical pinned dependencies; no BranchProc/Research/BrownianMotion import",
+    "intentional_placeholders": 2,
+    "holes_in_definitions": 0
+  },
+  "comparator": {
+    "theorem_names": [
+      "BranchProc.Research.NBranchingRandomWalk.endpoint_L1",
+      "BranchProc.Research.NBranchingRandomWalk.asymptotic_speed"
+    ],
+    "definition_count": 23,
+    "process_exit": 0,
+    "mode": "official local Comparator with --inadvisably-no-sandbox; warning retained",
+    "nanoda_accepted": true,
+    "lean_default_kernel_accepted": true,
+    "permitted_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ]
+  },
+  "native_checks": {
+    "main_theorems": 2,
+    "model_bridge_declarations": 15,
+    "process_exit": 0,
+    "literature_entries": 17,
+    "literature_exit": 0,
+    "tooling_tests": 4,
+    "metadata_schema": "formalization.yaml v0.4; passed"
+  },
+  "source_statement": "Independent full-candidate raw model; all population/path/measure/tilt identities proved, none assumed. Finite negative Laplace mass suffices for a.e. lower-finite candidates at all generations. No path-uniform conclusion.",
+  "pr19": {
+    "state": "MERGED",
+    "head": "fbe3db6d151ca1d1511db402319fde860c20b692",
+    "merge_commit": "03e739464c402f281c9dea0731ebe00848e8fe16",
+    "merge_method": "normal protected merge after exact-head required Lake build success"
+  },
+  "remaining": [
+    "Official Linux sandbox and registry source-policy acceptance",
+    "Clean public Git fetches after coordinated repository publication",
+    "Full Mallein/source novelty audit and Max approval before registration",
+    "No Hexagon submission until supervisor agreement"
+  ],
+  "publication_performed": false,
+  "frozen_thesis_modified": false,
+  "log_sha256": {
+    "nbrw-fixed-git-dependencies.log": "ea20241cb883e2a3a72fab475b7cf3f3ed39bf2fdbffc32ff16df62e3e2e5e46",
+    "nbrw-fixed-git-comparator.log": "0380e2870478e654ebb35a5b8b424b44951ee0908180444a181f18930c5079c8",
+    "nbrw-final-native-axioms.log": "9cd76403086893dd8c9d61b6380c01b7eced88a770e0b1a8947089ae5eef8aac",
+    "nbrw-independent-literature.log": "1f85bef2f24269db0ee9bf210a34c36d69951639de15daf4edd93970d2ff18b9",
+    "nbrw-research-tooling-final.log": "56e03afda220e7ba78bbcecf9a2e53a0149cfc3e311fa10bbd01b25e8e5ba671"
+  }
+}

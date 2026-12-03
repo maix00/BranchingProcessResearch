@@ -1,0 +1,14 @@
+name = "BranchingProcessResearch"
+version = "0.1.0"
+defaultTargets = ["LiteratureProofTest"]
+[[require]]
+name = "BranchingProcess"
+git = "https://github.com/maix00/BranchingProcess.git"
+rev = "09b23de2ad762d7a64806e0fe94f339a6e5e114e"
+[[lean_lib]]
+name = "LiteratureProofTest"
+globs = ["LiteratureProofTest.+"]
+
+[[lean_lib]]
+name = "ResearchResults"
+roots = ["Results.NBranchingRandomWalk.Solution", "Results.NBranchingRandomWalk.Definitions", "Results.NBranchingRandomWalk.ModelBridge"]

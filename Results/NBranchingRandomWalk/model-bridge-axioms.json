@@ -1,0 +1,17 @@
+[
+  "BranchProc.Research.NBranchingRandomWalk.firstN_eq",
+  "BranchProc.Research.NBranchingRandomWalk.position_eq",
+  "BranchProc.Research.NBranchingRandomWalk.observed_eq",
+  "BranchProc.Research.NBranchingRandomWalk.children_eq",
+  "BranchProc.Research.NBranchingRandomWalk.population_eq",
+  "BranchProc.Research.NBranchingRandomWalk.minimumPosition_eq",
+  "BranchProc.Research.NBranchingRandomWalk.fieldLaw_eq",
+  "BranchProc.Research.NBranchingRandomWalk.zeroInitialMinimumPosition_eq",
+  "BranchProc.Research.NBranchingRandomWalk.childWeight_eq",
+  "BranchProc.Research.NBranchingRandomWalk.totalWeight_eq",
+  "BranchProc.Research.NBranchingRandomWalk.familyBias_eq",
+  "BranchProc.Research.NBranchingRandomWalk.spineLaw_eq",
+  "BranchProc.Research.NBranchingRandomWalk.weakTail_iff",
+  "BranchProc.Research.NBranchingRandomWalk.firstDisplacement_eq",
+  "BranchProc.Research.NBranchingRandomWalk.admissible_ae"
+]

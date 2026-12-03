@@ -1,0 +1,61 @@
+{
+  "date": "2026-12-03",
+  "proof_source_commit": "c0dc958c83736b2a01367a1a9aceffd1867955c3",
+  "core_public_revision": "09b23de2ad762d7a64806e0fe94f339a6e5e114e",
+  "source_sha256": {
+    "Definitions.lean": "9e254a4b56646c7e74c36b2545649137d002bfcd59fb3987d548cc8112e5118c",
+    "ModelBridge.lean": "1387e4ebbbf73df8b54716e183ec3b41512bbceef6ec112279e03842593ed407",
+    "Solution.lean": "fd55b2c89fbcb15f1037d56314aa30c6f9db18392e991ef1d014fc61dd96cf27",
+    "Challenge.lean": "7a755d43ea4a07d7f783b3c9a0de22f9d443fa27c7143d0382305f39a7fbda82",
+    "comparator.json": "1d7e33f71dd111eb777755f1f854108ba949ec6d39562563a035112204192856",
+    "lakefile.toml": "0bf2886ed353a4a3db5ff0f62620606d0aca3d7f6d1bcb466f632f43df77f043",
+    "lake-manifest.json": "c1c1a941661c095285e3e11e2e03bd3e2374c98f7576c1f68ccefa490105fe6f",
+    "lean-toolchain": "11c697aebe5b539d74f5069e497a588e7dfab1c4eeb74313f28357e351c55ca3"
+  },
+  "logs_sha256": {
+    ".lake/split-final-comparator.log": "7c4a642bd9372651196cc343bb6d4762ff771d1950b600692b0a76adfd60648f",
+    ".lake/split-final-literature.log": "ceabf2e67928e9a95bdf257fd6d859190244894f26b12a14c5588257349bbbff",
+    ".lake/split-final-result.log": "ecf4cb9e2b5421e0b61a950e57124d71ef1dc9a4f9ca84c5eab71789e95b5c89",
+    ".lake/Solution-axioms.log": "677927e471226a8536e6a01e9373d732bccca0c7c06ea5c8f9ab3dbabcc94ddf",
+    ".lake/ModelBridge-axioms.log": "01401d95737bea17edc5966d84bcde075d0aa6b652e37992c9bf41dffb6bd25a"
+  },
+  "checks": {
+    "literature": {
+      "entries": 21,
+      "exit_code": 0
+    },
+    "native_result_interface": {
+      "theorems": 2,
+      "model_bridges": 15,
+      "exit_code": 0,
+      "axioms": [
+        "propext",
+        "Classical.choice",
+        "Quot.sound"
+      ]
+    },
+    "comparator": {
+      "exit_code": 0,
+      "kernels": [
+        "NanoDa",
+        "Lean default"
+      ],
+      "definitions": 23,
+      "theorems": 2,
+      "command": "lake env lake comparator --config comparator.json --inadvisably-no-sandbox"
+    },
+    "materializer": {
+      "exit_code": 0,
+      "challenge_lines": 202,
+      "challenge_bytes": 11548
+    }
+  },
+  "boundaries": [
+    "Local unsandboxed comparison, not official registry acceptance",
+    "Core public source cloned credential-free; compiled caches reused for downstream leaf/umbrella tests",
+    "No novelty or priority claim; source review distinct from mechanical verification",
+    "No Palomar registration",
+    "Complete main mathematical proofs remain in Core",
+    "Full local preparation history retained separately from public initial export"
+  ]
+}

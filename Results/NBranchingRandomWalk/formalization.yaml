@@ -1,0 +1,158 @@
+version: v0.4
+project:
+  name: L¹ Convergence of the Leftmost Particle Position and Speed Asymptotics for N-Branching Random Walks under Weak Moment Assumptions
+  description: >-
+    We consider N-branching random walks retaining the N leftmost particles,
+    with a nonempty, countably indexed offspring displacement law that may
+    produce infinitely many children. For beta>0, assume
+    E sum exp(-beta X)=exp(-beta v), the tilted increment beta(X-v) has mean
+    zero and variance sigma squared in (0,infinity), the weak reproductive
+    quadratic-tail condition holds, and the positive part of the leftmost
+    offspring displacement is integrable. From floor(N^a) particles at zero,
+    for every 0<=a<=1 and H/log^3 N tending to t>0, the leftmost particle
+    position M_H satisfies (M_H-vH)/log N tending in L1 to
+    (-a+pi^2 sigma^2 t/2)/beta. For each fixed N, a deterministic speed v_N
+    exists almost surely and in L1 from every deterministic initial population
+    of between one and N particles. Moreover, (log N)^2(v_N-v) tends to
+    pi^2 sigma^2/(2 beta).
+  authors: [WANG Yiyang]
+  license: Apache-2.0
+  responsible_maintainers: [WANG Yiyang]
+classification:
+  arxiv: [math.PR]
+  msc2020: ['60J80', '60G50']
+sources:
+  - title: Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring
+    authors: [WANG Yiyang]
+    contributors:
+      - name: Élie Aïdékon
+        role: Substantial academic guidance on the original degree thesis and mathematical discussions between March and May 2026, as reported by the maintainer
+      - name: Paul WANG
+        role: Mathematical discussions between March and May 2026, as reported by the maintainer
+    type: other
+    relationship: adapts
+    location: Theorems 1.1 and 1.2, March 2026 version, Fudan University, 2026
+    note: >-
+      Unpublished degree thesis, fixed March 24 version at commit
+      122400b1af57241f36257d3bc8b65b2c83e2c91e. Its centered strong-moment results
+      precede the later AI mathematical derivations and Lean proofs of weak-moment
+      and noncentered extensions. Aïdékon's substantial guidance concerned the
+      thesis as a whole. Between March and May 2026, mathematical discussions
+      took place with Aïdékon and Paul WANG. These acknowledgements do not
+      attribute a specific restart idea to either person or establish later
+      coauthorship, consent or endorsement. Subsequent formalization may use
+      material developed following those discussions; the precise provenance
+      of particular later lemmas or ideas and agreement to those uses remain
+      unresolved. Observable AI proof generation does not establish independent
+      origination of every mathematical idea. May 9 commit
+      82ebd160148a85f47f57357ee45cd7cae0a259d0 records later proof review;
+      no final archival status or line-by-line identity between versions is claimed.
+  - title: Average-weight percolation on the complete graph
+    authors: [Élie Aïdékon, Yueyun Hu]
+    id: arxiv:2512.23266v1
+    type: paper
+    relationship: adapts
+    location: Proposition 3.1 and section 4.2
+    note: >-
+      Research starting point for the original thesis; its specialized offspring model
+      and L2 conclusion are distinct from the present weak-moment L1 statements.
+  - title: N-branching random walk with alpha-stable spine
+    authors: [Bastien Mallein]
+    id: arxiv:1503.03762v2
+    type: paper
+    relationship: background
+    location: Theorem 1.1, condition (1.9), fixed arXiv v2 numbering
+    note: >-
+      Published English edition, Theory of Probability and Its Applications
+      62(2) (2018), 295-318, DOI 10.1137/S0040585X97T988611.
+      Only the finite-variance reproductive-tail regime is used here; the full
+      stable-spine article and its journal formula collation are not claimed
+      complete. This is not an assertion that the speed asymptotic is new.
+  - title: The critical barrier for the survival of branching random walk with absorption
+    authors: [Bruno Jaffuel]
+    id: doi:10.1214/11-AIHP453
+    type: paper
+    relationship: background
+    location: Annales de l'Institut Henri Poincaré, Probabilités et Statistiques 48 (2012), section 1, page 990
+    note: Positive affine normalization; no offspring-moment assumptions of that killed model are imported here.
+  - title: Small Deviations in a Space of Trajectories
+    authors: [A. A. Mogulskii]
+    id: doi:10.1137/1119081
+    type: paper
+    relationship: other
+    location: Theory of Probability and Its Applications 19(4) (1975), 726–736
+    note: >-
+      Small-deviation ingredient of the proofs; Russian original published in
+      1974. This candidate does not present that literature theorem as a new result.
+  - title: 'Branching Random Walks: École d’Été de Probabilités de Saint-Flour XLII–2012'
+    authors: [Zhan Shi]
+    id: doi:10.1007/978-3-319-25372-5
+    type: book
+    relationship: other
+    location: Lecture Notes in Mathematics 2151, Springer, copyright 2015
+    note: Many-to-one and spinal-decomposition proof ingredients, not a claim of new authorship.
+status:
+  scope: >-
+    Four-repository publication preparation continues, while the complete
+    mathematical proofs remain in Core. This result is not to be registered
+    with Palomar; no novelty or priority claim is made.
+    The local unsandboxed Comparator, NanoDa and Lean default kernel accepted
+    both theorem types and all 23 model definitions. Challenge
+    intentionally has exactly two comparison placeholders, with no holes in its
+    definitions. Solution uses the fixed Core dependency and proved selection,
+    position, field-law and tilted-law identities, without assuming any target
+    equivalence. Official registry sandbox acceptance is not claimed or sought.
+    Public publication checks and mathematical source auditing are distinct from
+    local kernel verification. This is not a registry submission or independent review.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      tool_setup: >-
+        Human-directed Codex, the pinned Lean compiler and Mathlib, native named
+        axiom checks and official Comparator tools. This round generated the
+        independent definitions and proved their model-identification adapters;
+        existing mathematical leftmost-position and speed proofs are reused.
+        AI contributions include subsequent mathematical derivation and proof
+        generation, not just translation into Lean.
+  notes: >-
+    Available turn_context records identify gpt-6.1-sol during the later
+    weak-moment, single-root and noncentered proof checkpoints and this model
+    bridge work, with earlier development records also identifying gpt-6-luna.
+    This is not a complete reconstruction of every contributor or model. AI
+    performed mathematical derivations and proof generation as well as Lean
+    implementation and testing. Human roles include the original March thesis,
+    research direction, coordination, maintenance and specific checks; complete
+    line-by-line human review is not claimed. Formalization began in late
+    September 2026, with the earliest available Git record dated September 24.
+acknowledgements: >-
+  Original mathematical authorship, Aidekon's thesis guidance and subsequent
+  formalization contributions are distinct. External Lake dependencies are listed
+  in lakefile.toml and lake-manifest.json, not misclassified as related registered
+  formalizations. No source from Igor Kortchemski's compared projects was copied.
+fidelity:
+  divergences: >-
+    The independent statement uses optional indexed offspring slots, a genuine
+    full-candidate first-N specification and the pre-sampled field. Proved model
+    equalities account for ties, multiplicities, empty populations and countably
+    infinite offspring. The raw original law need not satisfy psi(beta)=0.
+review:
+  status: self-assessed
+  notes: >-
+    No external registration or author endorsement is implied. The local
+    unsandboxed comparison, if successful, is recorded separately from official
+    Linux sandbox/source-policy acceptance. The separate four-repository audit records actual
+    completed checks, immutable source revisions and log hashes.
+alignment:
+  namespace: BranchProc.Research.NBranchingRandomWalk
+  statements:
+    - source: Original-model weak-moment leftmost-position L1 limit, all 0<=a<=1
+      lean: BranchProc.Research.NBranchingRandomWalk.tendsto_eLpNorm_one_minimumPosition_sub_linear_drift
+      module: Solution
+      status: proved
+    - source: Original-model fixed-N speed and precise log-squared correction
+      lean: BranchProc.Research.NBranchingRandomWalk.exists_speed_with_drift_logSq_limit
+      module: Solution
+      status: proved
