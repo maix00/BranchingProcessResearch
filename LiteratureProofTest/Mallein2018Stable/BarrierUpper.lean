@@ -26,10 +26,11 @@ import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 * `LiteratureProofTest.Mallein2018Stable.BarrierUpper.shrinking_crossing_sum_le`:
   the source critical-slope equation and a common endpoint-curve error ε
   bound the finite first-crossing exponential sum by
-  `card(ι) exp(a(−width+ε))`, given each prefix probability bound.
+  `card(ι) exp(a(−width+ε+η))`, given each prefix probability bound
+  with exponent error η and endpoint error ε.
 * `LiteratureProofTest.Mallein2018Stable.BarrierUpper.measure_survival_le_of_shrinking_prefix_bounds`:
   combines that optimization with the independently reassembled actual-tree
-  first-crossing estimate to give `P(survival)≤N exp(a(−width+ε))`.
+  first-crossing estimate to give `P(survival)≤N exp(a(−width+ε+η))`.
   Prefix probability bounds, the finite mesh map and endpoint errors remain
   explicit; they are not replaced by a supplied asymptotic survival bound.
 
@@ -40,9 +41,10 @@ proves the critical-slope optimization, with finite weighted summation.
 These are independent source-proof steps using the shared analytical
 prefix estimate, not a call to a finished BRW survival theorem. No cross
 moment, mark independence, finite variance or source-clock normalization is
-added. The actual-tree first-crossing mesh assembly, its common n threshold,
-the subexponential cardinality factor and full Lemma 3.3 remain separate
-obligations; Lemma 3.4 is not asserted here.
+added. BarrierSurvival supplies the actual-tree mesh instantiation, common
+n threshold and logarithmic prefactor comparison to complete the raw-clock
+upper. Lemma 3.4 and the printed source-clock identification are not asserted
+here.
 -/
 
 @[expose] public section
@@ -240,7 +242,7 @@ private lemma critical_curve_cost_le {α θ width K t : ℝ} (hα : 0 < α) (hθ
 The supplied prefix probabilities are assembled separately from actual
 small deviations; a near-by mesh endpoint incurs only the displayed error. -/
 theorem shrinking_crossing_sum_le
-    {ι : Type*} [Fintype ι] {α θ width K a ε : ℝ}
+    {ι : Type*} [Fintype ι] {α θ width K a ε η : ℝ}
     (hα : 0 < α) (hθ : 0 ≤ θ) (ha : 0 ≤ a)
     (hcrit : θ = K * width ^ (-α) - width / (α + 1))
     (time endpoint : ι → ℝ) (p : ι → ℝ≥0∞)
@@ -248,13 +250,13 @@ theorem shrinking_crossing_sum_le
     (hnear : ∀ i, θ * endpoint i - width * (1 - endpoint i) ^ (1 / (α + 1)) ≤
       θ * time i - width * (1 - time i) ^ (1 / (α + 1)) + ε)
     (hp : ∀ i, p i ≤ ENNReal.ofReal (Real.exp
-      (-a * (K * width ^ (-α) * (α + 1) *
+      (a * (η - K * width ^ (-α) * (α + 1) *
         (1 - (1 - time i) ^ (1 / (α + 1))))))) :
     (∑ i, ENNReal.ofReal (Real.exp
       (a * (θ * endpoint i - width * (1 - endpoint i) ^ (1 / (α + 1))))) * p i) ≤
-      (Fintype.card ι : ℝ≥0∞) * ENNReal.ofReal (Real.exp (a * (-width + ε))) := by
+      (Fintype.card ι : ℝ≥0∞) * ENNReal.ofReal (Real.exp (a * (-width + ε + η))) := by
   calc
-    _ ≤ ∑ _i : ι, ENNReal.ofReal (Real.exp (a * (-width + ε))) := by
+    _ ≤ ∑ _i : ι, ENNReal.ofReal (Real.exp (a * (-width + ε + η))) := by
       apply Finset.sum_le_sum
       intro i hi
       refine (mul_le_mul' (le_refl (ENNReal.ofReal (Real.exp
@@ -268,9 +270,8 @@ theorem shrinking_crossing_sum_le
           K * width ^ (-α) * (α + 1) *
             (1 - (1 - time i) ^ (1 / (α + 1))) ≤ -width + ε := by
         linarith [hnear i]
-      have hh := mul_le_mul_of_nonneg_left ht ha
-      convert hh using 1
-      ring
+      have hh := add_le_add_right (mul_le_mul_of_nonneg_left ht ha) (a * η)
+      convert hh using 1 <;> ring
     _ = _ := by simp [nsmul_eq_mul]
 
 
@@ -281,7 +282,7 @@ theorem measure_survival_le_of_shrinking_prefix_bounds
     (φ : Potential X) (μ : Measure (Step ι X)) [IsProbabilityMeasure μ]
     (hboundary : HasBoundaryNormalization φ μ) (N : ℕ)
     (lower upper : ℕ → ℝ) (hstart : lower 0 < 0) (hend : upper N ≤ lower N)
-    {α θ width K a ε : ℝ} (hα : 0 < α) (hθ : 0 ≤ θ) (ha : 0 ≤ a)
+    {α θ width K a ε η : ℝ} (hα : 0 < α) (hθ : 0 ≤ θ) (ha : 0 ≤ a)
     (hcrit : θ = K * width ^ (-α) - width / (α + 1))
     (time : Fin N → ℝ) (htime : ∀ k, time k ∈ Set.Icc (0 : ℝ) 1)
     (hcurve : ∀ k : Fin N, lower (k + 1) =
@@ -294,11 +295,11 @@ theorem measure_survival_le_of_shrinking_prefix_bounds
     (hp : ∀ k : Fin N, tiltedIncrementFieldLaw φ μ {increment |
         ∀ j : Fin (k + 1), lower j < history (k + 1) 0 increment j.castSucc ∧
           history (k + 1) 0 increment j.castSucc ≤ upper j} ≤
-      ENNReal.ofReal (Real.exp (-a * (K * width ^ (-α) * (α + 1) *
+      ENNReal.ofReal (Real.exp (a * (η - K * width ^ (-α) * (α + 1) *
         (1 - (1 - time k) ^ (1 / (α + 1))))))) :
     offspringFieldLaw μ (hasPathHistoryIn (ι := ι) φ N 0
       {p | ∀ j : Fin (N + 1), p j ≤ upper j}) ≤
-      (N : ℝ≥0∞) * ENNReal.ofReal (Real.exp (a * (-width + ε))) := by
+      (N : ℝ≥0∞) * ENNReal.ofReal (Real.exp (a * (-width + ε + η))) := by
   have h := BarrierSteps.firstMoment_crossing_bound φ μ hboundary N 0 lower upper hstart hend
   refine h.trans ?_
   have hsum := shrinking_crossing_sum_le hα hθ ha hcrit time

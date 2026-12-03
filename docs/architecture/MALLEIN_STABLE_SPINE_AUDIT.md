@@ -1567,3 +1567,97 @@ reports use only propext, Classical.choice and Quot.sound. Failed focus
 elaborations were corrected before this complete verification. Sources stayed
 frozen during the final run; this evidence was appended after completion.
 No frozen thesis/PDF, main, old preflight or website files changed.
+
+### Complete raw-clock upper: common mesh and logarithmic prefactor
+
+The earlier open mesh and n-factor obligations for the raw-clock upper are
+now closed. Core `Norming/Asymptotics/Critical.lean` proves the stronger
+scale theorem under only local finiteness, a_n→∞ and an eventual positive
+lower bound for `a_n κ_X(a_n)/n`: n≤K a_n³ eventually and log(n)/a_n→0.
+No stable-domain, regular-variation, normalization, parameter-sign or global
+moment premise is present in this generic result. A positive fixed truncated
+second moment is derived from the lower balance, not supplied separately.
+The pure κ=u²/V identity was moved, without changing its name or adding an
+alias, from the inverse-scale proof into Norming/Basic.
+
+Core `FloorPartition.exists_prefix_cut` explicitly retains a cut no later
+than the last observation before crossing, at normalized endpoint distance
+at most 1/m+1/n. Compact uniform continuity chooses one fixed finite mesh.
+A finite intersection of eventual prefix bounds supplies the common n
+threshold; the zero-time mesh point uses probability one. No growing mesh
+is substituted into a fixed-mesh eventual statement.
+
+The complete entry is
+`ProbabilityTheory.BranchingRandomWalk.Spine.Barrier.eventually_measure_survival_le_exp_of_critical_scale`
+in `Spine/Barrier/StableUpper.lean`. Under the original normalized raw law,
+spinal scalar attraction and its escape/clock, critical balance, θ≥0 and w>0
+with `θ=K w^(−α)−w/(α+1)`, K=−d C 2^α, it derives
+`P(∃|u|=n: V(u_j)≤θ a_n j/n)≤exp(a_n(−w+ε))` eventually for every ε>0.
+The actual probability bound has no supplied prefix probability, mesh-error,
+UI, cross-moment, finite-variance, finite-family or nonextinction hypothesis.
+It also handles zero survival probability without treating Real.log(0) as
+negative infinity. This is the implicit-root, reflected original-clock
+quantitative form of Mallein v2 Lemma 3.3; the printed clock calibration and
+inverse notation remain the separate source audit above.
+
+The reusable original-time random-walk prefix comparison has one production
+owner, `FromIncrementLaw/Path/Prefix.lean`. Research BarrierPrefix retains
+its independent uniform-continuity/exact-grid proof. Research BarrierUpper
+now separates prefix exponent error η and endpoint-curve error ε in its
+finite estimate. Research BarrierSurvival independently reassembles the
+complete source upper, using those existing reference proofs and shared
+Core floor/logarithmic primitives; it never calls or imports the finished
+Core survival-upper module. The shrinking profile and finite-assembly
+helpers stay private in the single Core branching-barrier entry.
+
+### Immediate Lemma 3.4 boundary
+
+The lower and second-moment argument is still open. The normal-subtree
+conditional law already proved for general state kernels is applicable,
+but the source's actual count retains a mark depending on the entire family
+and selected slot. The raw complete-family observations must be identified
+with that conditional-law interface; bounding only a total-density immigration
+observable would not establish the required unweighted marked count. A pure
+family-record lift, if needed, must preserve the existing law rather than
+introduce a second branching process. The original relative tail (1.9),
+not a finite untruncated cross moment, supplies the sibling budget.
+
+A concrete rounding point for the entrance step: v2 p.10 chooses
+p=floor(εa_n) and forces increments in [x,y]. The actual endpoint interval
+is [xp,yp], not exactly the displayed [xεa_n,yεa_n]. The normalized endpoints
+converge to xε,yε; a slightly enlarged compact interior interval repairs this
+within the original forcing/marked-corridor method. The terminal-window
+restriction from the preceding first-moment display must also be retained
+when applying the marked lower bound. This is a source-proof audit for the
+next implementation, not a newly proved lower estimate or a modification of
+the frozen exposition. Theorem 3.1, Remark 3.2 and §4 remain downstream.
+
+A simpler adapter for Lemma 3.4 is available in the existing additive state
+kernel, so a new family-record interface should not be built first. For a
+present child, if y_j=x+φ(e_j), the required score is
+`log(∑_j exp(−(y_j−x)))+(y_i−x)`. It is recoverable from the parent position
+and the whole indexed offspring-state family; other raw mark information is
+not used by this cutoff. `Spine/Additive/StateKernel.map_stateTree_law`
+already transports the complete raw-field position tree to the ordinary
+state-tree law. The generic normal-subtree law can therefore be instantiated
+with these existing observations. The measurability, count identification
+and finite-generation biased-density calculation must still be proved; this
+paragraph records the minimal route, not a completed second-moment theorem.
+
+Final verification: Core `caafa7548b0d83b8f42d20f32de475761ba0013a`
+passed `.lake/mallein-stable-survival-upper-final-required/report.json`,
+every stage exit 0 in 205.73 s: 12,539 build jobs, all 197 required
+regressions with named axiom audits, 68 tooling tests, import layering and
+Mathlib style. Earlier focus elaborations were repaired before this full run.
+Research pins that exact public Core commit and preserves all other package
+records; its Core dependency checkout stays clean.
+
+`.lake/mallein-complete-survival-upper-verified/report.json` records exit 0
+for full Research build (11,164 jobs), all 32 freshly compiled literature
+entries and their named axiom inventories, the native result build and
+2/15-declaration audits, and four tooling tests. The new actual-tree upper
+uses only propext, Classical.choice and Quot.sound. Proof sources stayed
+unchanged during final verification; this evidence is appended after all
+reports completed. Core and Research keep their separate proof routes, with
+no aliases, new axioms, source-normalization substitution or frozen thesis
+and PDF edits. Main, old preflight and website repositories were untouched.

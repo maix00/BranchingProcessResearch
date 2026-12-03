@@ -230,6 +230,12 @@
         "LiteratureProofTest.Mallein2018Stable.BarrierUpper.shrinking_crossing_sum_le",
         "LiteratureProofTest.Mallein2018Stable.BarrierUpper.measure_survival_le_of_shrinking_prefix_bounds"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/BarrierSurvival.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.BarrierSurvival.eventually_measure_survival_le_exp_of_critical_scale"
+      ]
     }
   }
 }

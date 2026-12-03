@@ -31,9 +31,9 @@ finished theorem is called. The independent finite-cover proof of source
 Corollary 2.5 remains in UniformStart. No new moment or source-clock
 normalization is assumed. BarrierUpper supplies the explicit shrinking-width
 energy, critical-scale conversion and finite crossing-sum optimization.
-The uniform mesh instantiation and actual BRW second-moment asymptotics
-remain separate obligations; this entry does not claim Lemma 3.3 or 3.4
-is complete.
+BarrierSurvival supplies the uniform mesh instantiation for the raw-clock
+upper. Actual BRW second-moment asymptotics remain separate; the complete
+source-normalization audit and Lemma 3.4 are not asserted here.
 -/
 
 @[expose] public section

@@ -34,13 +34,21 @@ Write $c=\pi^2\sigma^2/2$, $L_n=\log N_n$ and $H_n/L_n^3\to t>0$.
 | Theorem 1.2: logarithmic speed | Centered positive finite spinal variance, boundary/nonempty assumptions, leftmost first moment and weak spinal tail (supercriticality derived); $L_N^2v_N\to c$ | Proved: `Frontier/AsymptoticSpeed/Limit/Speed.lean` | Original fourth-moment/Cauchy–Schwarz route: `LiteratureProofTest/Wang2026AsymptoticSpeed/Speed/FourthMoment.lean`. Historical first-moment variant is separately labeled, not identified with every line of the dissertation. |
 | Mallein weak-tail endpoint strengthening, arXiv:1503.03762v2, condition (1.9) | $0<a\le1$ has polynomial tails and probability convergence; **all $0\le a\le1$ have $L^1$ and expectation convergence** under nonempty normalized offspring, weak reproductive tail, centered positive finite spinal variance and the leftmost positive first moment | Proved: `EndpointDeviation/Endpoint/Sequence/FiniteVariance.lean`, `FirstMoment/Basic.lean` | Actual cutoff and MRCA estimates are in `docs/architecture/SPINAL_WEIGHT_TAIL_AUDIT.md`; no finite cross weight or separate supercriticality is imposed. |
 | Noncentered physical-law endpoints and speed | **Proved for the actual raw model:** `β>0`, finite positive `Φ(β)=e^(−βv*)`, nonempty offspring, centered original tilted increment `Y=β(X−v*)` with `σ_Y²>0`, weak relative reproductive tail and physical leftmost positive first moment. All `0≤a≤1` zero-start endpoints obey `(M_H−v*H)/log N → (−a+π²σ_Y²t/2)/β` in `L¹`, with `H/log³N→t>0`. Every deterministic nonempty initial cloud of size at most capacity has a common a.s./`L¹` speed and `(log N)²(v_N−v*)→π²σ_Y²/(2β)`. No supplied ordering or raw `ψ(β)=0` premise | `EndpointDeviation/Endpoint/Sequence/FirstMoment/Noncentered.lean`, `Frontier/AsymptoticSpeed/Limit/Noncentered.lean` | Existing raw/sorted/affine actual trajectory-law equalities and centered proofs are reused. `Spine/Tilted/Affine` and `SpinalWeightTail/Affine` identify the original normalized intensity and joint relative tail, not an assumed independent bias. No path-supremum `L¹` convergence or variational log-Laplace characterization is asserted. |
-| Mallein, arXiv:1503.03762v2, complete stable-spine article | **Open literature-formalization milestone.** Finite-variance weak-tail endpoints/speeds and general stable small-deviation tools do not establish all α-stable branching barriers, selection comparisons or the article's main speed formula | Source inventory and an independent local-block `LiteratureProofTest` now exist. Scale-free rare-noise transition retention and all-horizon return concatenation are proved; (2.5) implies vanishing local block loss with the global cutoff unchanged. Actual scalar attraction to a general stable limit now derives strictness and supplies the functional limit and strict window masses (all 0<α≤2, including general index-one drift and Gaussian domains of infinite increment variance), giving marked central-core block returns without assumed tightness or process data. The raw clock constant and floor-block spatial ratio are now derived from attraction, with the actual non-unit factor retained. The horizontal zero-start marked logarithmic limit is proved: a matching closed-interval upper bound is uniform over all initial positions, projection preserves the actual marginal path law, and positivity precedes logarithms. Source clock smallness is derived in Research. Distinct source/terminal core transitions are now derived from actual scalar attraction, retaining the original joint mark law and global cutoff; the central-return transfer is a specialization. Horizontal general-window full-time assembly is now proved at the actual generation n: entrance/terminal blocks surround an exact balanced middle partition, compact initial intervals are handled by a finite open cover, and the infimum of terminal-window probabilities has the matching logarithmic rate. The index-one scalar-to-path gap is closed by a derived finite truncation-bias bound; no sine-centering or untruncated increment moment is assumed. Gaussian raw-clock compatibility and horizontal full-horizon rates now include α=2 without finite increment variance. The unmarked raw-source finite-partition/general-relative-path/continuous-boundary entries also include α=2. The terminal-left/all-n lower comparison now appends the actual last joint observation, keeps cutoff n on all marks and proves zero normalized logarithmic cost without a new moment assumption. Uniform endpoint-window rates now allow any eventually positive horizon H_n with κ(a_n)/H_n→0, without a limiting H_n/n ratio. The finite changing-core kernel product is proved and independently reassembled. It is now identified with the actual moving-marked path event through the deterministic clock-coordinate realization; all marks, including the final one, retain cutoff n, and the source entry explicitly includes the initial grid point. The continuous cell/core choice, exact floor partition, reciprocal-width energy squeeze and closed-grid/enlarged-native upper comparison are now proved. MovingRate independently reassembles the full continuous marked rate with the identified raw clock, all stable indices and global n cutoff. The all-initial supremum rate (v2 Corollary 2.5) is now independently reassembled. Actual first-crossing finite first moments and relative-sibling conditional continuation estimates are also proved; they do not close the asymptotic barrier moments. Literal printed limiting-Y norming identification, full branching barriers and selection speed remain open | [Stable-spine audit](docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md) records each v2 result, norming/endpoint/index-one issues and publication collation still open. No silent repair or full-paper completion claim; the stable restart extension remains unproved. |
 | Strictness and independence examples | Weak tail with infinite cross weight; weak tail with infinite raw leftmost first moment; weak tail with infinite spinal mark square | Proved: `BranchProc/Probability/BranchingRandomWalk/Examples/SpinalWeight.lean`, `LeftmostMoment.lean`, `SpinalMarkMoment.lean` | Three different examples; one does not establish the other independence claims. |
 
 WANG Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite
 Offspring*, Fudan University dissertation (2026), Chapters 3–4. Numbers refer
 to the compiled PDF. The reference-test manifest records exact recovery versions
 and source correspondence; compile success alone is not source verification.
+
+## Stable-spine branching barriers
+
+Owner paths in this table are relative to `BranchProc/Probability/BranchingRandomWalk/`.
+
+| Source result | Hypotheses and conclusion | Status and production entry | Reference route / boundary |
+| --- | --- | --- | --- |
+| Mallein, arXiv:1503.03762v2, complete stable-spine article | **Open.** Full article assumptions (1.9)/(1.10), stable norming and all source constants remain distinguished from the finite-variance extensions | **Proved:** scalar-to-functional attraction for all 0<α≤2 without extra index-one centering or original variance; horizontal/uniform-start/continuous marked full-grid small deviations at the actual clock; the complete raw-clock quantitative Lemma 3.3 upper below | **Remaining:** printed limiting-law clock/inverse calibration, marked actual-tree Lemma 3.4 lower, Theorem 3.1/Remark 3.2 and §4 selected-speed assembly; exact version and source distinctions in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`. |
+| Mallein v2 Lemma 3.3, original-clock quantitative form | Original normalized offspring law, scalar spinal attraction, actual reference escape/clock, critical balance; positive w with θ=K w^(−α)−w/(α+1), K=−d C 2^α | **Proved:** `Spine/Barrier/StableUpper.lean` gives P(survival below θa_n j/n)≤exp(a_n(−w+ε)) eventually, every ε>0. No finite cross moment, finite original variance, finite family or nonextinction premise | Independent source route: `LiteratureProofTest/Mallein2018Stable/BarrierSurvival.lean`. Common finite mesh, thresholds and n prefactor are derived. Root equation avoids adding an inverse-function model; printed source-clock equivalence remains a separately stated audit obligation. |
 
 ## Dissertation Chapter 3 estimates (PDF numbering)
 
@@ -147,30 +155,23 @@ pending adapter boundary; keep that boundary distinct from mathematical theorem
 completion. Fixed Git dependencies and module headers are packaging work, not
 stronger mathematical claims.
 
-### Mallein §3: variable-prefix upper step
+### Mallein §3: current upper and lower boundaries
 
-`LiteratureProofTest/Mallein2018Stable/BarrierPrefix.lean` identifies the actual
-`j/n`-time prefix, with `H_n/n→τ>0`, the original spatial scale `a_n` and
-both endpoints. Uniform continuity and the shared independent range-block
-upper estimate give the sharp restricted-energy upper cost. Separation is
-needed only on `[0,τ]`, so the terminally collapsing source corridor is not
-incorrectly required to have positive terminal width on `[0,1]`. Core's old
-fixed-horizon and horizontal uppers are derived special cases of the shared
-range/partition proof; Research retains the old finite-cover source route.
+The full original-clock upper is now proved in Core
+`Spine/Barrier/StableUpper.lean` and independently reassembled in
+`LiteratureProofTest/Mallein2018Stable/BarrierSurvival.lean`. The preceding
+prefix, shrinking-energy and finite crossing-sum entries are components of
+this complete probability estimate, not remaining assumed target estimates.
+Every prefix is on one finite mesh with a common threshold. Core's scale
+owner proves n=O(a_n³) and log(n)/a_n→0 from only local finiteness, a_n→∞
+and a positive eventual lower balance; neither regular variation nor an
+original increment moment is added. The exponential API handles zero
+survival probability correctly. The raw-clock constant and implicit positive
+root remain explicit; source printed-clock/inverse identification is separate.
 
-**Still open:** the common-threshold finite-mesh prefix instantiation and
-subexponential cardinality factor for Lemma 3.3; the marked boundary entrance and
-actual biased-tree conditional sibling decomposition for Lemma 3.4; the
-resulting survival exponent, stable-scale reindexing and §4 selected speed.
-The relative-sibling budget already proved in BarrierSteps is not the
-conditional tree decomposition. The printed (1.7) inverse and limiting-law
-clock issues remain independent of this actual-increment-clock progress.
-
-`BarrierUpper.lean` now evaluates the shrinking-width energy explicitly,
-converts the actual prefix upper estimate to the critical scale
-`a_n κ_X(a_n)/n→1`, and reassembles the critical-slope finite crossing-sum
-bound on the actual tree. The final finite bound still takes each prefix
-probability estimate and the mesh/endpoint comparison explicitly; it is not
-an automatic asymptotic Lemma 3.3. Deriving them simultaneously from the
-finite time mesh, absorbing its n factor, and the actual-tree marked second
-moment in Lemma 3.4 remain the next obligations. No new cross moment is used.
+**Next:** Lemma 3.4's marked boundary entrance and actual biased-tree
+conditional sibling decomposition. The already proved relative-sibling budget
+is not the conditional tree decomposition. The existing normal-subtree
+strong-branching law should be applied with actual whole-family observations,
+without replacing relative tail (1.9) by a finite cross moment. Theorem 3.1,
+Remark 3.2, the stable-scale reindexing and §4 selected speed remain open.
