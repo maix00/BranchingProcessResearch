@@ -47,7 +47,7 @@ Owner paths in this table are relative to `BranchProc/Probability/BranchingRando
 
 | Source result | Hypotheses and conclusion | Status and production entry | Reference route / boundary |
 | --- | --- | --- | --- |
-| Mallein, arXiv:1503.03762v2, complete stable-spine article | **Open.** Full article assumptions (1.9)/(1.10), stable norming and all source constants remain distinguished from the finite-variance extensions | **Proved:** scalar-to-functional attraction for all 0<α≤2 without extra index-one centering or original variance; horizontal/uniform-start/continuous marked full-grid small deviations at the actual clock; the complete raw-clock quantitative Lemma 3.3 upper below; actual relative-mark count law, full-spine event conditioning and count partition for Lemma 3.4 | **Remaining:** printed limiting-law clock/inverse calibration, marked actual-tree Lemma 3.4 lower, Theorem 3.1/Remark 3.2 and §4 selected-speed assembly; exact version and source distinctions in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`. |
+| Mallein, arXiv:1503.03762v2, complete stable-spine article | **Open.** Full article assumptions (1.9)/(1.10), stable norming and all source constants remain distinguished from the finite-variance extensions | **Proved:** scalar-to-functional attraction for all 0<α≤2 without extra index-one centering or original variance; horizontal/uniform-start/continuous marked full-grid small deviations at the actual clock; the complete raw-clock quantitative Lemma 3.3 upper below; actual relative-mark count law, full-spine conditioning, complete tree/generation integral transfer, numerical actual-count second moment and derived finite-positive Cauchy–Schwarz denominator for Lemma 3.4 | **Remaining:** printed limiting-law clock/inverse calibration, marked actual-tree Lemma 3.4 lower, Theorem 3.1/Remark 3.2 and §4 selected-speed assembly; exact version and source distinctions in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`. |
 | Mallein v2 Lemma 3.3, original-clock quantitative form | Original normalized offspring law, scalar spinal attraction, actual reference escape/clock, critical balance; positive w with θ=K w^(−α)−w/(α+1), K=−d C 2^α | **Proved:** `Spine/Barrier/StableUpper.lean` gives P(survival below θa_n j/n)≤exp(a_n(−w+ε)) eventually, every ε>0. No finite cross moment, finite original variance, finite family or nonextinction premise | Independent source route: `LiteratureProofTest/Mallein2018Stable/BarrierSurvival.lean`. Common finite mesh, thresholds and n prefactor are derived. Root equation avoids adding an inverse-function model; printed source-clock equivalence remains a separately stated audit obligation. |
 
 ## Dissertation Chapter 3 estimates (PDF numbering)
@@ -169,163 +169,64 @@ original increment moment is added. The exponential API handles zero
 survival probability correctly. The raw-clock constant and implicit positive
 root remain explicit; source printed-clock/inverse identification is separate.
 
-**Next:** Lemma 3.4's marked boundary entrance and actual biased-tree
-conditional sibling decomposition. The already proved relative-sibling budget
-is not the conditional tree decomposition. The existing normal-subtree
-strong-branching law should be applied with actual whole-family observations,
-without replacing relative tail (1.9) by a finite cross moment. Theorem 3.1,
-Remark 3.2, the stable-scale reindexing and §4 selected speed remain open.
+**Next:** Lemma 3.4's actual marked first-moment lower and boundary entrance,
+followed by the original-clock finite-suffix-envelope rate assembly. The
+actual conditional normal-subtree integration, numerical second moment and
+finite-positive Cauchy–Schwarz denominator are now proved below. Theorem 3.1,
+Remark 3.2, printed-clock calibration and §4 selected speed remain open.
 
-### Mallein v2 Lemma 3.4: count-law checkpoint
+### Mallein v2 Lemma 3.4: current proved scope and remaining lower bound
 
-The actual relative-mark path count is now identified with the **same** count
-observed on the existing additive state tree. Core's distributional bridge
-requires only a.e. finite family exponential weight; the source normalized law
-implies this. The full relative-family observation is independent of the
-quadratic-tail assumption owner. There is no new branching/family law or
-finite cross-moment premise.
+**Actual objects and law:** `MarkedCountLaw.lean` identifies the relative-mark
+count with the existing actual state-tree count; no replacement tree or count
+is retained. Original raw marks are arbitrary measurable marks, with their
+probability law and exponential normalization explicit. Infinite families and
+counts are allowed before the estimates derive finiteness.
 
-`LiteratureProofTest/Mallein2018Stable/MarkedCountLaw.lean` independently
-reconstructs the raw/state-tree count identity, then applies the existing normal
-immigration-subtree conditional law to arbitrary nonnegative functions of that
-count and arbitrary nonnegative stopped-information factors. This covers the
-first and squared count without assuming either integrable.
+**Exact source cutoff:** writing B for the all-family relative log weight and
+S for the siblings-only relative weight, the physical finite-weight identity
+1+S=exp(B) gives log S≤R iff B≤log(1+exp(R)). Zero siblings have log S=−∞.
+`ReproductiveTail.lean` transfers (1.9) to the non-strict siblings-only tail
+by event domination, without assuming equality of the two marks or tails.
+Native biased-tree support derives finite family weight along the spine; no
+extra family-moment premise is imposed.
 
-**Still open:** the actual finite-generation spine MRCA aggregate and the
-marked entrance/terminal-window first-moment estimate, with
-`p=floor(ε a_n)` and actual interval `[xp,yp]`. The count-law checkpoint alone
-is not Lemma 3.4's probability lower bound. Theorem 3.1, Remark 3.2 and §4
-remain downstream.
+**Full event and conditional integration:** `SpinalEvent.lean` observes the
+whole finite spine and its actual family records in the existing normal-line
+information. `SpinalSecondMoment.normalDescendantIntegral_le_uniformTubeBounds`
+transports the complete measurable count/event integrands with
+`treeKernel_generations` and `pathKernel_eq_generationPathLaw`, then uses
+native countable nonnegative integration to sum actual normal-descendant
+estimates. Event/family independence and generation observability of a
+line are not assumed. The actual MRCA/first-normal-root identification
+retains physical ancestors and endpoints.
 
-### Mallein v2 Lemma 3.4: full-spine conditioning checkpoint
+**Actual numerical second moment:** for the existing count C and whole spinal
+event A, `markedCount_secondMoment_le_uniformTubeBounds` proves
 
-**Proved:** the concrete entire generation-n spinal corridor and relative-family
-cutoff event is observable at the existing first-normal line. Its existential
-address formulation is identified with the actual distinguished ray. No
-coefficient-measurability premise, generation-observable-line restriction or
-reproductive moment is added. The original normal-subtree conditional count
-formula now accepts this concrete event.
+    E[C²] ≤ exp(V_n) P_hat(A) [1+Σ_(k<n) exp(V_n−L_(k+1)+R) q_(k+1)].
 
-General nonnegative node sums are partitioned into first-normal descendant
-sums and the spinal endpoint contribution, under the exact ray identification.
-The existing finite-depth mass proof reuses the same generic line reindexing.
-Dropping family restrictions bounds the ordinary subtree mean by the original
-raw-law BRW path-count mean, without normalization or finite family weight.
-Research `Mallein2018Stable/SpinalEvent.lean` independently reconstructs the
-count partition and cutoff-removal calculation, then supplies the concrete
-full-spine indicator to the established conditional count law.
+Here q_j bounds the unmarked suffix tube probability uniformly in its start.
+The identified scalar spine path law gives P_hat(A)≤q_0. No second moment
+of the original offspring family, finite cross weight or extra reproductive
+tail condition is used in this finite-generation bound.
 
-**Still open:** identify/dominate each source Λ(u) by its suffix path count,
-use finite-generation biased density and the relative sibling budget to sum
-those actual MRCA contributions, apply the uniform prefix/suffix estimates,
-and combine with the marked first-moment entrance and retained terminal
-window. The entrance uses `p=floor(ε a_n)` and `[xp,yp]`, not the unrounded
-interval. These conditional/count statements do not yet prove the complete
-Lemma 3.4 survival lower bound; Theorem 3.1, Remark 3.2 and §4 remain downstream.
+**Derived probability ratio:**
+`markedCount_probability_ratio_of_exponentialTubeBounds` takes real
+exponential envelopes q_j=exp(b_j), derives a finite strictly positive
+explicit denominator S, proves E[C²]≤S, and returns (E C)²/S≤P(C≠0).
+No target moment or positive mass of A is assumed. The obsolete conditional
+`markedCount_probability_ratio` wrapper is removed, without aliases; the
+existing process-free Cauchy–Schwarz theorem supplies that general use.
+`SpinalNumerical.lean` independently retains the source root-weight summation
+without calling Core's completed numerical bound.
 
-
-### Mallein v2 Lemma 3.4: exact source cutoff and integrated sibling means
-
-**Proved:** the original siblings-only weight S and the all-family mark B
-satisfy 1+S=exp B at every present finite-weight selected child. The existing
-spinal event is migrated to B≤log(1+exp R), exactly log S≤R, rather than the
-previous stronger cutoff B≤R. Native extended logarithms retain log 0=−∞.
-No second family law, source event or compatibility interface is retained.
-
-`ReproductiveTail.lean` reconstructs the raw weighted (1.9) tail as a joint
-spinal-law probability and proves the siblings-only tail implication for any
-eventually nonnegative scalar prefactor. It retains the non-strict (3.7) tail and strict (1.9) tail, using
-event inclusion rather than equality of tails; exponential normalization supplies a.e. finite weight and unit joint
-mass. Neither finite variance nor a finite cross moment is assumed.
-`BarrierSteps.lean` independently integrates the actual original-law sibling
-continuation means on a measurable event, retaining that event's probability
-and the selected child's lower-position bound. The old all-family specialization
-in Core derives from the same exact sibling estimate.
-
-**Still open:** apply this one-family integral inside the complete first-normal
-subtree/spinal-path disintegration; identify each actual Λ(u) with or below its
-suffix count; sum over the actual ancestral generations and apply uniform
-prefix/suffix rates. The forced entrance still uses p=floor(ε a_n), the actual
-[xp,yp] endpoint interval, and the final terminal window. Neither the full MRCA
-aggregate nor the Lemma 3.4 entrance/probability lower bound is claimed complete.
-Theorem 3.1, Remark 3.2 and §4 remain downstream. The raw/source clock audit is
-unchanged.
-
-
-### Mallein v2 Lemma 3.4: actual finite MRCA integration and count ratio
-
-**Proved:** the actual markedPathCount square under the original additive
-state-tree law is bounded by exp(U) times the spinal diagonal mean plus the
-finite k=0,...,n−1 sum of integrals of the full spinal payoff multiplied by
-actual brother-descendant counts Λ(u) on that same realized tree. The finite
-sum comes from the existing first-exit line partition, not independent
-replacement subtrees or an assumed moment bound. Infinite offspring/counts
-remain allowed. Only measurability, payoff≤1, endpoint≤U, raw probability
-and exponential normalization are needed; the inverse-density budget is
-derived by telescoping and the existing field-to-state law transport.
-
-Research `SpinalSecondMoment.lean` reconstructs this compensation/integration
-proof without importing/calling either completed Core second-moment theorem.
-Private address summands are reindexed to the existing markedPathCount;
-no second count/process/law is retained. Its Cauchy–Schwarz corollary gives
-the squared actual mean divided by this same computed MRCA expression as a
-lower bound for the actual nonzero-count event, with finiteness/positivity
-of that expression explicit. They are not silently assumed source consequences.
-
-**Also proved:** each actual Λ(u), retaining its full ancestral constraints,
-is dominated by the suffix tube count from u. On the first-normal line, the
-existing full-spine-event conditional law then gives the integrated original-law
-tube mean, with no independence premise.
-
-**Still open:** combine those normal-root bounds over generations using the
-exact relative sibling cutoff, then insert the uniform prefix/suffix tube
-estimates to obtain the numerical source bound involving Ψ_(0,A) and Ψ_(a+1,A). This is distinct from the now
-proved finite MRCA-integral bound. The marked entrance retains p=floor(εa_n),
-the actual [xp,yp] interval and the final endpoint window, and is still open.
-Full Lemma 3.4, Theorem 3.1, Remark 3.2 and §4 are not claimed completed.
-
-
-### Lemma 3.4 actual first-normal/MRCA identification
-
-`SpinalSecondMoment.ae_mrcaSum_eq_normalRootSum` now identifies the actual
-finite sum over split generations with the descendant sum rooted at the
-first normal births, under the same canonical biased additive tree law.
-Canonical reproduction supplies ancestral presence simultaneously at all
-addresses. No additional moment, finite-family or independent-event hypothesis
-is used. The deterministic support helper remains private in Research; Core
-owns the general first-normal root sum and canonical ancestral support.
-
-This closes the reindexing bridge to the existing conditional subtree mean
-comparison. It does **not** close its numerical integration with the exact
-sibling cutoff, the two uniform tube probability factors, finite-positive
-numerical probability-ratio denominator, or the marked floor entrance/final
-window. Those obligations and full Lemma 3.4 remain open.
-
-The fixed-root numerical step is now explicit in
-`SpinalSecondMoment.descendantIntegral_le_uniformTubeProbability`: a uniform
-original-spine suffix probability envelope q gives the factor
-exp(upper(n)−y) q at the inherited normal-root state y, in the same integral
-with the complete spinal event. This uses the shared path many-to-one
-endpoint-weight inequality after the actual conditional subtree comparison.
-The remaining numerical generation aggregation and entrance are not assumed.
-
-
-### Lemma 3.4 numerical first-normal-root weights
-
-`SpinalNumerical.normalRoot_expWeightIntegral_le` now proves
-
-    E_hat[1_A Σ_(u first normal, |u|≤n) exp(U−y_u) q_|u|]
-      ≤ P_hat(A) Σ_(k<n) exp(U−L_(k+1)+R) q_(k+1).
-
-`normalRoot_expWeightIntegral_ne_top` derives finiteness of the actual
-root-weight integral from finite q_(k+1), k<n. Canonical family finiteness
-is derived, not an additional hypothesis. Core's corresponding pointwise
-entry works for arbitrary countable child slots and deterministic initial
-position. Research independently reconstructs the source summation rather
-than calling the completed Core numerical entry.
-
-Still open: use normal-subtree conditional integration to identify the actual
-MRCA descendant integrals with this envelope, bound P_hat(A) by q_0 under
-the identified spinal path law, assemble the full finite second-moment
-number and its probability ratio, and prove the marked floor entrance with
-its final window. This checkpoint is not full Lemma 3.4.
+**Still open for full Lemma 3.4:** instantiate the uniform suffix envelopes
+at the original clock and take the finite-sum logarithmic rate; prove the
+actual first-moment lower using the existing joint-marked many-to-one and
+raw/state count-law transport; complete the entrance p=floor(εa_n) with
+its actual [xp,yp] interval (reflected: [−yp,−xp]), original global-n mark
+threshold and final terminal window. The count-positive/barrier-survival
+event link also needs final source assembly. Theorem 3.1/Remark 3.2/§4 and
+printed-clock calibration remain open. Historical checkpoint evidence is
+retained in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`.

@@ -269,7 +269,9 @@
       "category": "literature",
       "declarations": [
         "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.markedCount_mrca_secondMoment",
-        "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.markedCount_probability_ratio",
+        "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.normalDescendantIntegral_le_uniformTubeBounds",
+        "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.markedCount_secondMoment_le_uniformTubeBounds",
+        "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.markedCount_probability_ratio_of_exponentialTubeBounds",
         "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.ae_mrcaSum_eq_normalRootSum",
         "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.descendantIntegral_le_originalTubeMean",
         "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.descendantIntegral_le_uniformTubeProbability"

@@ -2164,3 +2164,74 @@ not certify the full actual-count second-moment bound, probability-ratio
 denominator, floor entrance, Lemma 3.4 lower asymptotic or the full article.
 Frozen thesis/PDF, main, old preflight and the other split repositories were
 not modified.
+
+
+## Complete count-integral transfer and numerical second moment
+
+The previous tree/path integral-identification obligation is now proved.
+The full fixed-normal-root Λ(u) count is measurable from its actual ancestor
+records. Native treeKernel_generations plus pathKernel_eq_generationPathLaw
+transports both sides of the conditional continuation estimate to the same
+canonical biased tree law. No new path law or independence premise is used.
+Tonelli summation over the fixed normal roots then gives the actual descendant
+integral bound in normalDescendantIntegral_le_uniformTubeBounds.
+
+A positive spinal count term satisfies the whole corridor/family event A
+by the explicit path and mark support of F. This bounds the diagonal term
+by P_hat(A). The previously proved actual MRCA/normal-root identity and
+countable integration put the off-diagonal counts under the numerical
+root-weight bound, giving the actual original-law second moment
+
+    E[C²] ≤ exp(V_n) P_hat(A) [1+Σ exp(V_n−L_(k+1)+R) q_(k+1)].
+
+The unmarked scalar spine path-law pushforward identifies the whole tube
+event, so P_hat(A)≤q_0; reproduction constraints are dropped only for this
+upper comparison. Full-event/family independence is never assumed.
+For q_j=exp(b_j), the explicit denominator
+
+    S = exp(V_n) exp(b_0) [1+Σ exp(V_n−L_(k+1)+R) exp(b_(k+1))]
+
+is finite and strictly positive by finite summation of real exponentials.
+The public exponential-envelope theorem returns these derived properties,
+the actual second-moment bound, and (E C)^2/S≤P(C!=0). In particular none
+of these conclusions is inserted as an assumed moment hypothesis. The old
+conditional quotient wrapper has been removed rather than retained as a
+parallel source entry; general arbitrary-denominator use belongs to the
+existing process-free Cauchy–Schwarz theorem. The original source argument
+remains the retained many-to-one/MRCA/normal-subtree/ratio route.
+
+This completes the finite-n numerical second-moment and ratio obligations.
+It does not complete the stable-rate specialization or first-moment lower:
+the suffix-envelope finite-mesh/common-threshold assembly must still be
+instantiated at the original clock, and the boundary entrance must retain
+p=floor(εa_n), actual [xp,yp], the global n mark cutoff and final endpoint
+window. Core markedPathManyToOne and map_relativeMarkedPathCount_law already
+provide the existing actual-count/joint-marked-walk ingredients; they should
+be reused, not replaced by another count or probability model.
+No frozen exposition/PDF, main or registry submission is modified.
+
+### Count-integral/numerical-moment checkpoint verification
+
+Research `.lake/mallein-count-second-moment-final/report.json` records five
+actual exit-0 stages with mathematical sources fixed: full build, 35 fresh
+independent literature modules and registered axiom checks, native result
+interface checks (2 principal and 15 bridge declarations), Mathlib lint-style
+for the changed source module, and 4 tooling tests. Total wall time was
+130.76 seconds. All seven current SpinalSecondMoment declarations were
+audited; the removed conditional quotient is no longer registered or called.
+Only propext, Classical.choice and Quot.sound occur. The source-only
+checkpoint keeps the exact Core pin
+`705e5ad2c5d53ae0533b3ac85da4eda7444a19c0`; Core sources, dependency records
+and its clean checkout were not modified, so the previously accepted full
+Core regression remains the baseline rather than a falsely claimed rerun.
+Only checklist/audit prose was revised after final verification.
+
+The cutoff remains in the count payoff and spinal event. Neither the
+original offspring kernel nor its tilted scalar/joint law is replaced by
+a newly truncated reproduction law. These are AI-assisted formalizations of
+the cited source route; no new mathematical novelty, completed human review
+or external registration is claimed. The actual finite numerical moment and
+derived ratio are proved. The marked entrance/first-moment lower, asymptotic
+suffix-envelope assembly and final barrier-survival link remain source
+assembly obligations; complete Lemma 3.4 is not claimed. Frozen exposition,
+PDFs, main, old preflight and other split repositories remain untouched.
