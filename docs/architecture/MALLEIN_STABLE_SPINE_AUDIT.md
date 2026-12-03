@@ -63,7 +63,7 @@ mathematical bridge is completed.
 | Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction supplies the path limit, stable escape constant and strict local window masses for every 0<α≤2, without sine centering. Full horizontal raw-clock rates cover 0<α≤2. The actual floor-clock ratio and source-clock smallness are derived, and the joint marks/global cutoff are preserved. Horizontal general initial/terminal windows have matching rates and positivity at the true terminal generation; independent Research assembly is checked. The all-n terminal completion is now proved with its original joint final-observation law and zero logarithmic cost. The actual moving-marked finite product is now identified, including the initial grid point and final mark. Continuous-boundary cell/core selection, exact floor partition, energy assembly and the enlarged unmarked upper comparison are now proved with the identified raw-clock coefficient; MovingRate independently reassembles them. The literal printed C* norming comparison remains separately audited. |
 | Theorem 3.1, Remark 3.2 | Near-critical branching survival bounds and regular-variation scaling | Stable branching-barrier assembly open; finite-variance specializations are not the full result. |
 | Lemma 3.3 | Upper branching-barrier estimate | The actual first-crossing prefix reduction and finite many-to-one sum are now proved without stable or moment assumptions, with independent BarrierSteps reassembly. Prefix horizons, the shrinking terminal corridor, Riemann/max optimization and the asymptotic rate remain open. |
-| Lemma 3.4 | Lower branching-barrier estimate | Relative sibling-weight control and conditional original-law child continuation means are now proved and independently reassembled. Full marked entrance/first-moment lower bound, spine MRCA conditioning, stable prefix/suffix rate and final moment ratio remain open. Whole-family-tail finite-variance specializations are not substituted for source (1.9). |
+| Lemma 3.4 | Lower branching-barrier estimate | Relative sibling-weight control and conditional original-law child continuation means are now proved and independently reassembled. The actual relative-mark count/state-tree law identification and its ordinary immigration-subtree conditional law are now proved. Full marked entrance/first-moment lower bound, finite-generation spine MRCA aggregate, stable prefix/suffix rate and final moment ratio remain open. Whole-family-tail finite-variance specializations are not substituted for source (1.9). |
 | Remark 3.5 | Conditional ODE formulation | Not claimed as an unconditional theorem; source itself conditions this observation on an ODE solution. |
 | Lemma 4.1, Corollary 4.2 | Offspring/population/capacity coupling | General selection and actual process-law couplings exist; exact comparison of different reproduction laws needs a source regression. |
 | Lemmas 4.3–4.4, Remark 4.5 | Diameter, all-rank common speed, variational expectations | Existing first-moment left-endpoint speed is not automatically the full source diameter/all-rank/inf-sup assertion. Audit each output and source (1.10). |
@@ -1661,3 +1661,72 @@ unchanged during final verification; this evidence is appended after all
 reports completed. Core and Research keep their separate proof routes, with
 no aliases, new axioms, source-normalization substitution or frozen thesis
 and PDF edits. Main, old preflight and website repositories were untouched.
+
+## Relative marked count: state-law identification
+
+The next minimal bridge is proved without a family-record lift or a second
+branching process. `State.markedPathCount` observes ancestral states and an
+arbitrary fixed-slot measurable offspring-family mark in generation `n`
+information. Its deterministic raw-field representation and complete law
+transport reuse `stateTree` and `State.treeKernel` for an arbitrary measurable
+update. No reproductive moment, finite child count or measurable index-space
+instance is required by this generic observation.
+
+For the additive update `y_i=x+φ(e_i)`, the existing relative score satisfies
+`log(Σ exp(−y_i))+y_j=log(Σ exp(−φ(e_i)))+φ(e_j)` on present finite-weight
+families. The common shift cancels. Finiteness matters because `ENNReal.toReal`
+at infinity is totalized; it is not omitted from the deterministic identity.
+Core's `Additive.map_relativeMarkedPathCount_law` assumes only a.e. finite
+weight under the original offspring law. Coordinate marginals and countable
+addresses give simultaneous finiteness; the original expectation-one condition
+implies this a.e. premise. Neither finite untruncated cross weight nor a
+finite-variance tail equivalence enters this proof.
+
+Research `MarkedCountLaw.relative_count_observation` reassembles this actual
+count identity from the source normalized law, without importing or calling
+Core's completed additive count-law module. Its `relative_count_law` reconstructs
+the distributional equality from the complete state-tree law and that identity,
+rather than calling the new Core transport.
+`MarkedCountLaw.immigration_count_condLExp` then uses the existing single
+normal-subtree conditional-law interface. The integrand is a nonnegative
+stopped-information coefficient times any measurable nonnegative function of
+the marked count. In particular it allows the count and its square, without UI
+or integrability assumptions. This establishes that the conditional subtree
+observable is the required actual count, not merely a total-density immigration
+observable. The source's particular full-spine good event and its
+stopped-information measurability still have to be instantiated, together with
+the actual finite-generation spine MRCA sum. The conditional identity above
+does **not** itself bound that sum.
+
+The relative score and its existing affine/nonnegativity proofs have one owner,
+`Spine/Tilted/RelativeWeight.lean`; quadratic-tail predicates import them.
+The common generation-coordinate measurability proof is also reused by
+ancestral histories. No aliases or duplicate production proofs remain for
+these moved declarations. Independent source verification stays in Research.
+
+Remaining Lemma 3.4 obligations are the actual spine MRCA aggregate, marked
+entrance with the floor error and retained terminal window, the source prefix
+and suffix estimates, and the probability ratio. Theorem 3.1, Remark 3.2 and
+§4 speed assembly remain unproved; no frozen exposition or PDF was edited.
+
+### Verified count-law checkpoint
+
+Core `7c48e60770911fdceb5e3386042f5fffd552eddb` passed
+`.lake/mallein-relative-count-verified/report.json`: every stage returned 0,
+322.88 seconds total, full 12,547-job build, all 197 required regressions
+and their named axiom inventories, 68 tooling tests, import boundaries and
+Mathlib style. Proof sources were fixed throughout this final successful run;
+prior focus runs were superseded by it. The additive transport calls the
+single generic state-count distribution theorem.
+
+Research pins that exact public Core SHA; all external dependency records
+remain unchanged and the dependency checkout is clean.
+`.lake/mallein-relative-count-verified/report.json` records return code 0 for
+all four final Research stages: the 11,248-job build, all 33 freshly elaborated
+literature entries with their named axiom audits, native public-result and
+model-bridge checks, and four tooling tests. All three new source reassembly
+declarations use only propext, Classical.choice and Quot.sound. No proof source
+changed during final Research verification; this evidence was appended only
+after the four completed reports. No new axiom, sorry, compatibility alias,
+finite cross-moment premise or alternate family process was introduced.
+The frozen thesis/PDF, main, old preflight and website repositories were untouched.

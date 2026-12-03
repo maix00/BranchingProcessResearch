@@ -175,3 +175,24 @@ is not the conditional tree decomposition. The existing normal-subtree
 strong-branching law should be applied with actual whole-family observations,
 without replacing relative tail (1.9) by a finite cross moment. Theorem 3.1,
 Remark 3.2, the stable-scale reindexing and §4 selected speed remain open.
+
+### Mallein v2 Lemma 3.4: count-law checkpoint
+
+The actual relative-mark path count is now identified with the **same** count
+observed on the existing additive state tree. Core's distributional bridge
+requires only a.e. finite family exponential weight; the source normalized law
+implies this. The full relative-family observation is independent of the
+quadratic-tail assumption owner. There is no new branching/family law or
+finite cross-moment premise.
+
+`LiteratureProofTest/Mallein2018Stable/MarkedCountLaw.lean` independently
+reconstructs the raw/state-tree count identity, then applies the existing normal
+immigration-subtree conditional law to arbitrary nonnegative functions of that
+count and arbitrary nonnegative stopped-information factors. This covers the
+first and squared count without assuming either integrable.
+
+**Still open:** the actual finite-generation spine MRCA aggregate and the
+marked entrance/terminal-window first-moment estimate, with
+`p=floor(ε a_n)` and actual interval `[xp,yp]`. The count-law checkpoint alone
+is not Lemma 3.4's probability lower bound. Theorem 3.1, Remark 3.2 and §4
+remain downstream.

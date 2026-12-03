@@ -236,6 +236,14 @@
       "declarations": [
         "LiteratureProofTest.Mallein2018Stable.BarrierSurvival.eventually_measure_survival_le_exp_of_critical_scale"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/MarkedCountLaw.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.MarkedCountLaw.relative_count_observation",
+        "LiteratureProofTest.Mallein2018Stable.MarkedCountLaw.relative_count_law",
+        "LiteratureProofTest.Mallein2018Stable.MarkedCountLaw.immigration_count_condLExp"
+      ]
     }
   }
 }
