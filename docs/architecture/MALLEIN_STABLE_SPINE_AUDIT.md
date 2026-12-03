@@ -63,7 +63,7 @@ mathematical bridge is completed.
 | Lemma 2.6 | Small deviations with correlated rare marks | Raw scalar attraction supplies the path limit, stable escape constant and strict local window masses for every 0<α≤2, without sine centering. Full horizontal raw-clock rates cover 0<α≤2. The actual floor-clock ratio and source-clock smallness are derived, and the joint marks/global cutoff are preserved. Horizontal general initial/terminal windows have matching rates and positivity at the true terminal generation; independent Research assembly is checked. The all-n terminal completion is now proved with its original joint final-observation law and zero logarithmic cost. The actual moving-marked finite product is now identified, including the initial grid point and final mark. Continuous-boundary cell/core selection, exact floor partition, energy assembly and the enlarged unmarked upper comparison are now proved with the identified raw-clock coefficient; MovingRate independently reassembles them. The literal printed C* norming comparison remains separately audited. |
 | Theorem 3.1, Remark 3.2 | Near-critical branching survival bounds and regular-variation scaling | Stable branching-barrier assembly open; finite-variance specializations are not the full result. |
 | Lemma 3.3 | Upper branching-barrier estimate | The actual first-crossing prefix reduction and finite many-to-one sum are now proved without stable or moment assumptions, with independent BarrierSteps reassembly. Prefix horizons, the shrinking terminal corridor, Riemann/max optimization and the asymptotic rate remain open. |
-| Lemma 3.4 | Lower branching-barrier estimate | Relative sibling-weight control and conditional original-law child continuation means are now proved and independently reassembled. The actual relative-mark count/state-tree law identification and its ordinary immigration-subtree conditional law are now proved. Full marked entrance/first-moment lower bound, finite-generation spine MRCA aggregate, stable prefix/suffix rate and final moment ratio remain open. Whole-family-tail finite-variance specializations are not substituted for source (1.9). |
+| Lemma 3.4 | Lower branching-barrier estimate | Relative sibling-weight control and conditional original-law child continuation means are now proved and independently reassembled. The actual relative-mark count/state-tree law identification, concrete full-spine event measurability, ordinary immigration-subtree conditional count and cutoff-removal bound, and deterministic count partition are now proved. Full marked entrance/first-moment lower bound, finite-generation spine MRCA aggregate, stable prefix/suffix rate and final moment ratio remain open. Whole-family-tail finite-variance specializations are not substituted for source (1.9). |
 | Remark 3.5 | Conditional ODE formulation | Not claimed as an unconditional theorem; source itself conditions this observation on an ODE solution. |
 | Lemma 4.1, Corollary 4.2 | Offspring/population/capacity coupling | General selection and actual process-law couplings exist; exact comparison of different reproduction laws needs a source regression. |
 | Lemmas 4.3–4.4, Remark 4.5 | Diameter, all-rank common speed, variational expectations | Existing first-moment left-endpoint speed is not automatically the full source diameter/all-rank/inf-sup assertion. Audit each output and source (1.10). |
@@ -1730,3 +1730,96 @@ changed during final Research verification; this evidence was appended only
 after the four completed reports. No new axiom, sorry, compatibility alias,
 finite cross-moment premise or alternate family process was introduced.
 The frozen thesis/PDF, main, old preflight and website repositories were untouched.
+
+## Entire spinal event and ordinary count conditioning
+
+The previously open full-spine event measurability is now proved in the native
+first-normal-line information. For a fixed address, the endpoint's inherited
+state and the complete offspring families of its strict ancestors lie in its
+birth information. Restricting to every prefix being distinguished excludes
+any earlier normal entrance. The existing
+`IsOptionalLine.measurable_censored_no_strict_ancestor` therefore applies;
+no alternative stopped-information object or new optional-line definition is
+introduced. Countable union over depth-n addresses gives the whole spinal
+event without assuming a measurable chosen address or generation-observable
+line. The information results need neither local admissibility nor moments.
+
+Core `State.measurable_ancestralObservations` exposes this joint observation.
+`LocalBias/Tree/Immigration/Observation.lean` owns its fixed-address and
+whole-generation spinal event specializations. Research `SpinalEvent.lean`
+instantiates them with scalar corridor bounds and the relative family mark at
+**every** chosen ancestral child, including the terminal edge. It proves that,
+when distinguished nodes are exactly the realized ray, its existential event
+is precisely the stated scalar and full-family constraints on that ray.
+The budget observes log W+X of (1.9), which dominates the siblings-only log
+weight ξ in the source Lemma 3.4. The qualified count may therefore be smaller
+than the source count; no literal equality of those cutoff events is asserted.
+This is the previously retained relative-mark version, with the same source
+first/second-moment route and no finite-variance tail substitution. It then inserts the concrete
+indicator into the existing normal-subtree conditional count identity, with
+no assumed measurability of the coefficient.
+
+The count split is also proved deterministically. General line reindexing in
+`Combinatorics/UlamHarris/Line/Sum.lean` retains a separate unexited payoff;
+coverage of infinite rays is not assumed. The finite-depth mass support now
+uses its covering version instead of a duplicate append-map argument.
+`Spine/Tree/Observation/Immigration.lean` isolates the actual spinal endpoint
+and first-normal descendant contributions for any present generation-n
+payoff. Only payoff support and the exact distinguished-ray identification
+are required; no additional prefix-presence assumption, finite offspring or
+integrability enters. Research reconstructs the count split using the general
+cut sum and role cases rather than calling Core's completed split theorem.
+
+For ordinary subtree means, `Additive.markedPathCount_statePayoff` identifies
+state-only payoffs with the existing raw-field `pathGeneration`.
+`Additive.lintegral_markedPathCount_le_pathGeneration` drops dominated family
+restrictions before averaging. This comparison uses the canonical complete-tree
+law, not a second process. It needs neither boundary normalization nor a.e.
+finite exponential family weight; even measurability of the smaller payoff
+is unnecessary for the nonnegative integral inequality. Research retains the
+source cutoff-removal proof with a private helper and does not call the
+completed production integral comparison. Its conditional upper bound has the
+actual full-spine indicator and the **original raw offspring law** on the right.
+
+Remaining obligations are substantive: identify/dominate the source's whole-
+ancestry Γ(u) by its ordinary suffix count, connect the finite-generation biased
+density and sum the actual sibling contributions using the relative budget,
+insert the stable prefix/suffix rates, and prove the marked entrance with
+`floor(ε a_n)` and the final endpoint restriction. The source interval at the
+end of forced entrance is `[xp,yp]`; its enlargement and terminal window are
+not silently omitted. The lower probability bound of Lemma 3.4, Theorem 3.1,
+Remark 3.2 and §4 are still open. No result here is advertised as closing them.
+
+### Source reconstruction and final verification
+
+Recovery baseline: Core `7c48e60770911fdceb5e3386042f5fffd552eddb` /
+Research `f8412c61b54f05eb454bc3c50645852536f6b5b5`, before the full-spinal
+conditioning additions. The original count partition and cutoff-removal
+steps are reconstructed directly from Mallein arXiv:1503.03762v2 Lemma 3.4,
+p.11. Production entries are
+`Spine/Tree/Observation/Immigration.tsum_present_eq_normalSubtrees_add_spine`
+and `Spine/Additive/MarkedPaths.lintegral_markedPathCount_le_pathGeneration`.
+Research calls neither completed theorem: it independently uses general cut
+reindexing, role cases, the complete-tree law and the unmarked-count identity.
+The concrete event's measurability is an explicit specialization of the
+existing optional-line censoring result through Core's joint ancestral
+observation theorem. This is not an assumed measurable coefficient.
+
+Core `b5628f417e46bdddbfe2cb527bb556691ccf8b2f` passed
+`.lake/mallein-spinal-conditioning-verified/report.json`, all stages exit 0,
+207.80 seconds total: full 12,553-job build, all 197 required fresh regressions
+and named axiom audits, 68 tooling tests, import boundaries and Mathlib style.
+The proof sources were fixed throughout this final successful run; earlier
+focus elaborations were repaired before it. The Core worktree is clean and
+that exact commit is publicly pinned by Research, with all external package
+records unchanged and a clean dependency checkout.
+
+Research `.lake/mallein-spinal-conditioning-verified/report.json` records exit
+0 for every completed stage: full 11,256-job build, all 34 fresh independent
+literature entries with named axiom audits, native public-result/model-bridge
+checks and four tooling tests. The seven new named source declarations use
+only propext, Classical.choice and Quot.sound. This validation text was added
+after the final four reports completed; no Lean proof source changed during
+the run. Frozen thesis/PDF, main, old preflight and website repositories were
+not modified. No new axiom, sorry, compatibility alias, extra reproductive
+moment or second process/law interface was introduced.

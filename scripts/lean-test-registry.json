@@ -244,6 +244,18 @@
         "LiteratureProofTest.Mallein2018Stable.MarkedCountLaw.relative_count_law",
         "LiteratureProofTest.Mallein2018Stable.MarkedCountLaw.immigration_count_condLExp"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SpinalEvent.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SpinalEvent.spinalCorridorCondition",
+        "LiteratureProofTest.Mallein2018Stable.SpinalEvent.spinalCorridorEvent",
+        "LiteratureProofTest.Mallein2018Stable.SpinalEvent.measurableSet_spinalCorridorEvent",
+        "LiteratureProofTest.Mallein2018Stable.SpinalEvent.spinalCorridorEvent_iff_on_ray",
+        "LiteratureProofTest.Mallein2018Stable.SpinalEvent.immigration_count_on_spinalCorridor_condLExp",
+        "LiteratureProofTest.Mallein2018Stable.SpinalEvent.immigration_count_on_spinalCorridor_condLExp_le",
+        "LiteratureProofTest.Mallein2018Stable.SpinalEvent.spinal_count_decomposition"
+      ]
     }
   }
 }

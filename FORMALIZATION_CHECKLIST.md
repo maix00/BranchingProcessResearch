@@ -47,7 +47,7 @@ Owner paths in this table are relative to `BranchProc/Probability/BranchingRando
 
 | Source result | Hypotheses and conclusion | Status and production entry | Reference route / boundary |
 | --- | --- | --- | --- |
-| Mallein, arXiv:1503.03762v2, complete stable-spine article | **Open.** Full article assumptions (1.9)/(1.10), stable norming and all source constants remain distinguished from the finite-variance extensions | **Proved:** scalar-to-functional attraction for all 0<α≤2 without extra index-one centering or original variance; horizontal/uniform-start/continuous marked full-grid small deviations at the actual clock; the complete raw-clock quantitative Lemma 3.3 upper below | **Remaining:** printed limiting-law clock/inverse calibration, marked actual-tree Lemma 3.4 lower, Theorem 3.1/Remark 3.2 and §4 selected-speed assembly; exact version and source distinctions in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`. |
+| Mallein, arXiv:1503.03762v2, complete stable-spine article | **Open.** Full article assumptions (1.9)/(1.10), stable norming and all source constants remain distinguished from the finite-variance extensions | **Proved:** scalar-to-functional attraction for all 0<α≤2 without extra index-one centering or original variance; horizontal/uniform-start/continuous marked full-grid small deviations at the actual clock; the complete raw-clock quantitative Lemma 3.3 upper below; actual relative-mark count law, full-spine event conditioning and count partition for Lemma 3.4 | **Remaining:** printed limiting-law clock/inverse calibration, marked actual-tree Lemma 3.4 lower, Theorem 3.1/Remark 3.2 and §4 selected-speed assembly; exact version and source distinctions in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`. |
 | Mallein v2 Lemma 3.3, original-clock quantitative form | Original normalized offspring law, scalar spinal attraction, actual reference escape/clock, critical balance; positive w with θ=K w^(−α)−w/(α+1), K=−d C 2^α | **Proved:** `Spine/Barrier/StableUpper.lean` gives P(survival below θa_n j/n)≤exp(a_n(−w+ε)) eventually, every ε>0. No finite cross moment, finite original variance, finite family or nonextinction premise | Independent source route: `LiteratureProofTest/Mallein2018Stable/BarrierSurvival.lean`. Common finite mesh, thresholds and n prefactor are derived. Root equation avoids adding an inverse-function model; printed source-clock equivalence remains a separately stated audit obligation. |
 
 ## Dissertation Chapter 3 estimates (PDF numbering)
@@ -196,3 +196,29 @@ marked entrance/terminal-window first-moment estimate, with
 `p=floor(ε a_n)` and actual interval `[xp,yp]`. The count-law checkpoint alone
 is not Lemma 3.4's probability lower bound. Theorem 3.1, Remark 3.2 and §4
 remain downstream.
+
+### Mallein v2 Lemma 3.4: full-spine conditioning checkpoint
+
+**Proved:** the concrete entire generation-n spinal corridor and relative-family
+cutoff event is observable at the existing first-normal line. Its existential
+address formulation is identified with the actual distinguished ray. No
+coefficient-measurability premise, generation-observable-line restriction or
+reproductive moment is added. The original normal-subtree conditional count
+formula now accepts this concrete event.
+
+General nonnegative node sums are partitioned into first-normal descendant
+sums and the spinal endpoint contribution, under the exact ray identification.
+The existing finite-depth mass proof reuses the same generic line reindexing.
+Dropping family restrictions bounds the ordinary subtree mean by the original
+raw-law BRW path-count mean, without normalization or finite family weight.
+Research `Mallein2018Stable/SpinalEvent.lean` independently reconstructs the
+count partition and cutoff-removal calculation, then supplies the concrete
+full-spine indicator to the established conditional count law.
+
+**Still open:** identify/dominate each source Γ(u) by its suffix path count,
+use finite-generation biased density and the relative sibling budget to sum
+those actual MRCA contributions, apply the uniform prefix/suffix estimates,
+and combine with the marked first-moment entrance and retained terminal
+window. The entrance uses `p=floor(ε a_n)` and `[xp,yp]`, not the unrounded
+interval. These conditional/count statements do not yet prove the complete
+Lemma 3.4 survival lower bound; Theorem 3.1, Remark 3.2 and §4 remain downstream.
