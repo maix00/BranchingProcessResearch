@@ -1453,3 +1453,62 @@ during its final verification; this record was appended after completion.
 The Gaussian inverse-definition diagnosis is the mathematical review above,
 not a new Lean theorem hidden behind those test counts. No frozen thesis,
 PDF, main, old preflight or website was changed.
+
+### Variable horizons needed for §3 (current checkpoint)
+
+The old full-grid uniform-start upper proof handled a fixed index n; it could
+not be substituted directly at `H_n=floor(τ n)` while retaining `a_n` and
+boundaries at `j/n`. The missing small-deviation step is now proved, rather
+than assumed as a target rate or hidden in a time-change premise. Core extracts
+the already proved translation-invariant range estimate once, combines
+independent finite cells with variable lengths, and approximates continuous
+limiting boundaries by uniform outer cells. It needs only `a_n→∞`, eventual
+`H_n>0`, `κ_X(a_n)/H_n→0`, raw scalar attraction and the already identified
+reference escape law/clock. Arbitrary triangular boundary functions need only
+one-sided uniform outer approximation. There is no new mark, moment, derivative,
+zero-boundary-mass, or fixed horizon-ratio assumption.
+
+The finite-grid event itself now accepts arbitrary deterministic boundary
+functions: finite observations are measurable without boundary continuity.
+The previous horizontal upper and fixed-grid uniform upper are special cases
+of the shared range/partition proof, not parallel implementations. The fixed
+uniform upper also no longer takes redundant explicit stable-law and cdf
+hypotheses already supplied by its escape-law argument. Research UniformStart
+preserves the original finite-cover proof from the preceding checkpoint.
+
+The new independent `BarrierPrefix` source assembly explicitly proves uniform
+convergence of the time-restricted curves using compact uniform continuity and
+exactly identifies `((H_n/n)*(j/H_n))=j/n`. Separation is only on the restricted
+interval. This is directly applicable to each fixed `τ<1` of Lemma 3.3 even
+when the full source corridor collapses at time 1. It keeps the actual spatial
+scale at n; no same-old-address or changed random process is involved.
+
+The full Lemmas 3.3–3.4 are still open. For 3.3 the remaining mathematical
+steps are the shrinking-width energy calculation, finite crossing-mesh sum
+and mesh/parameter optimization. For 3.4 they include the boundary-start
+marked entrance and the conditional expectation of actual off-spine counts.
+The existing `LocalBias.Tree.Immigration.condLExp_normalSubtree` gives the
+normal-subtree law with the full stopped information and no moments; it must
+be instantiated and identified with the raw BRW complete-family observations,
+then summed with the proved relative-sibling bound. A total-density immigration
+bound alone does not identify the unweighted, path-and-family-restricted count.
+No extra finite cross moment or global UI is an acceptable replacement.
+Theorem 3.1, Remark 3.2 and §4 remain downstream of these precise obligations.
+The independent printed norming/inverse review does not block these raw-clock
+proofs and is not silently resolved by them.
+
+Checkpoint verification: Core `d052cd8b11f3d061929ad3cbaa10544f5977812b`
+passed `.lake/mallein-variable-prefix-required/report.json` with every step
+exit 0 (210.36 s): 12,533 build jobs, 197 registered required regressions
+and named axiom audits, 68 tooling tests, import boundaries and Mathlib style.
+Research pins that exact public commit, preserves all other manifest package
+records and keeps its Core checkout clean.
+
+The final `.lake/mallein-variable-prefix-research-verified/report.json` records
+exit 0 for the full Research build, all 30 freshly compiled literature entries
+with named axiom audits, the native result build/interface audits and four
+tooling tests. The successful new prefix proof uses only propext,
+Classical.choice and Quot.sound; failed exploratory elaborations were corrected
+before this complete fresh check. Proof sources were not edited during final
+validation. This record is appended after the reports completed. No frozen
+thesis source/PDF, main, old preflight, website or external registry changed.

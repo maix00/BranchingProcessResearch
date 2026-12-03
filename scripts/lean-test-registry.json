@@ -215,6 +215,12 @@
         "LiteratureProofTest.Mallein2018Stable.BarrierSteps.firstMoment_crossing_bound",
         "LiteratureProofTest.Mallein2018Stable.BarrierSteps.siblingMean_of_relativeWeight"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/BarrierPrefix.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.BarrierPrefix.prefix_upper_of_stable_attraction"
+      ]
     }
   }
 }

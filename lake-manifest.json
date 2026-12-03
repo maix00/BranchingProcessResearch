@@ -7,10 +7,10 @@
       "type": "git",
       "subDir": null,
       "scope": "",
-      "rev": "ebc1456c2247a10f5ec88950ff92d6ae0dab8377",
+      "rev": "d052cd8b11f3d061929ad3cbaa10544f5977812b",
       "name": "BranchingProcess",
       "manifestFile": "lake-manifest.json",
-      "inputRev": "ebc1456c2247a10f5ec88950ff92d6ae0dab8377",
+      "inputRev": "d052cd8b11f3d061929ad3cbaa10544f5977812b",
       "inherited": false,
       "configFile": "lakefile.toml"
     },

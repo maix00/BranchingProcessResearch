@@ -146,3 +146,22 @@ See `LiteratureProofTest/Wang2026AsymptoticSpeed/Palomar/README.md` for the prec
 pending adapter boundary; keep that boundary distinct from mathematical theorem
 completion. Fixed Git dependencies and module headers are packaging work, not
 stronger mathematical claims.
+
+### Mallein §3: variable-prefix upper step
+
+`LiteratureProofTest/Mallein2018Stable/BarrierPrefix.lean` identifies the actual
+`j/n`-time prefix, with `H_n/n→τ>0`, the original spatial scale `a_n` and
+both endpoints. Uniform continuity and the shared independent range-block
+upper estimate give the sharp restricted-energy upper cost. Separation is
+needed only on `[0,τ]`, so the terminally collapsing source corridor is not
+incorrectly required to have positive terminal width on `[0,1]`. Core's old
+fixed-horizon and horizontal uppers are derived special cases of the shared
+range/partition proof; Research retains the old finite-cover source route.
+
+**Still open:** evaluating the shrinking-width energy and optimizing the
+first-crossing finite sum for Lemma 3.3; the marked boundary entrance and
+actual biased-tree conditional sibling decomposition for Lemma 3.4; the
+resulting survival exponent, stable-scale reindexing and §4 selected speed.
+The relative-sibling budget already proved in BarrierSteps is not the
+conditional tree decomposition. The printed (1.7) inverse and limiting-law
+clock issues remain independent of this actual-increment-clock progress.

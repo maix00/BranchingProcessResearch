@@ -96,6 +96,11 @@
       "module": "LiteratureProofTest.Mallein2018Stable.BarrierSteps",
       "source_correspondence": "Mallein arXiv:1503.03762v2 Lemma 3.3 pp.8–9 finite first-crossing/many-to-one sum and Lemma 3.4 pp.10–11 conditional sibling continuation means. The finite union and weighted sibling-sum calculations are independently reassembled, sharing deterministic ancestral inclusion, general many-to-one/child estimates and the relative exponential-weight identity. It does not call the corresponding finished Core crossing probability or sibling-mean theorem. The relative mark log(W/w_i) is exactly (1.9), controls the source sibling-only mark and avoids log zero. A subset of the counted paths is retained, along the same source method. No total-family-weight tail, finite cross moment, finite variance or extra reproductive moment is assumed. Pointwise finite family weight is supplied only at the realized family and follows a.s. from original normalization. Full asymptotic Lemmas 3.3–3.4 and Theorem 3.1 remain open; variable prefix/suffix horizons, entrance, full spine MRCA conditional decomposition and energy optimization are not claimed complete.",
       "source_review_status": "partial_source_moment_steps_reassembled"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.BarrierPrefix",
+      "source_correspondence": "Mallein arXiv:1503.03762v2 proof of Lemma 3.3 pp.8–9, actual prefix event at time j/n up to H_n with H_n/n→tau>0. Uniform continuity gives one-sided uniform convergence of the rescaled boundaries; an exact time-grid identity retains the spatial scale a_n and both endpoints. Uses Core variable-boundary finite range-product upper as a shared small-deviation tool, not a completed BRW survival theorem. The independent finite-cover route for source Corollary 2.5 remains in UniformStart. This entry does not close the shrinking-width energy optimization or Lemmas 3.3–3.4. No extra moment, finite cross weight or canonical raw-clock assumption is introduced.",
+      "source_review_status": "source_prefix_reassembly_shared_partition_upper"
     }
   ]
 }
