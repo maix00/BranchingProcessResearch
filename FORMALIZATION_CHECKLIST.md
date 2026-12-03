@@ -47,7 +47,7 @@ Owner paths in this table are relative to `BranchProc/Probability/BranchingRando
 
 | Source result | Hypotheses and conclusion | Status and production entry | Reference route / boundary |
 | --- | --- | --- | --- |
-| Mallein, arXiv:1503.03762v2, complete stable-spine article | **Open.** Full article assumptions (1.9)/(1.10), stable norming and all source constants remain distinguished from the finite-variance extensions | **Proved:** scalar-to-functional attraction for all 0<α≤2 without extra index-one centering or original variance; horizontal/uniform-start/continuous marked full-grid small deviations at the actual clock; the complete raw-clock quantitative Lemma 3.3 upper below; actual relative-mark count law, full-spine conditioning, complete tree/generation integral transfer, numerical actual-count second moment and derived finite-positive Cauchy–Schwarz denominator for Lemma 3.4 | **Remaining:** printed limiting-law clock/inverse calibration, marked actual-tree Lemma 3.4 lower, Theorem 3.1/Remark 3.2 and §4 selected-speed assembly; exact version and source distinctions in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`. |
+| Mallein, arXiv:1503.03762v2, complete stable-spine article | **Open.** Full article assumptions (1.9)/(1.10), stable norming and all source constants remain distinguished from the finite-variance extensions | **Proved:** scalar-to-functional attraction for all 0<α≤2 without extra index-one centering or original variance; horizontal/uniform-start/continuous marked full-grid small deviations at the actual clock; the complete raw-clock quantitative Lemma 3.3 upper below; actual relative-mark count law, full-spine conditioning, complete tree/generation integral transfer, numerical actual-count second moment, derived finite-positive Cauchy–Schwarz denominator and finite-n marked entrance/first-moment product for Lemma 3.4 | **Remaining:** printed limiting-law clock/inverse calibration, marked actual-tree Lemma 3.4 lower, Theorem 3.1/Remark 3.2 and §4 selected-speed assembly; exact version and source distinctions in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`. |
 | Mallein v2 Lemma 3.3, original-clock quantitative form | Original normalized offspring law, scalar spinal attraction, actual reference escape/clock, critical balance; positive w with θ=K w^(−α)−w/(α+1), K=−d C 2^α | **Proved:** `Spine/Barrier/StableUpper.lean` gives P(survival below θa_n j/n)≤exp(a_n(−w+ε)) eventually, every ε>0. No finite cross moment, finite original variance, finite family or nonextinction premise | Independent source route: `LiteratureProofTest/Mallein2018Stable/BarrierSurvival.lean`. Common finite mesh, thresholds and n prefactor are derived. Root equation avoids adding an inverse-function model; printed source-clock equivalence remains a separately stated audit obligation. |
 
 ## Dissertation Chapter 3 estimates (PDF numbering)
@@ -169,8 +169,9 @@ original increment moment is added. The exponential API handles zero
 survival probability correctly. The raw-clock constant and implicit positive
 root remain explicit; source printed-clock/inverse identification is separate.
 
-**Next:** Lemma 3.4's actual marked first-moment lower and boundary entrance,
-followed by the original-clock finite-suffix-envelope rate assembly. The
+**Next:** apply the original-clock uniform marked endpoint lower rate to
+Lemma 3.4's now-proved actual finite-n entrance/first-moment product, and
+assemble the finite-suffix-upper mesh with a common threshold. The
 actual conditional normal-subtree integration, numerical second moment and
 finite-positive Cauchy–Schwarz denominator are now proved below. Theorem 3.1,
 Remark 3.2, printed-clock calibration and §4 selected speed remain open.
@@ -221,12 +222,25 @@ existing process-free Cauchy–Schwarz theorem supplies that general use.
 `SpinalNumerical.lean` independently retains the source root-weight summation
 without calling Core's completed numerical bound.
 
-**Still open for full Lemma 3.4:** instantiate the uniform suffix envelopes
-at the original clock and take the finite-sum logarithmic rate; prove the
-actual first-moment lower using the existing joint-marked many-to-one and
-raw/state count-law transport; complete the entrance p=floor(εa_n) with
-its actual [xp,yp] interval (reflected: [−yp,−xp]), original global-n mark
-threshold and final terminal window. The count-positive/barrier-survival
-event link also needs final source assembly. Theorem 3.1/Remark 3.2/§4 and
+**Actual finite-n first-moment entrance:** `SpinalFirstMoment.lean` extracts
+exp(endpoint) from the original joint marked-walk identity for the same
+actual tree count. Native killed marked-step kernel composition gives the
+forced-prefix mass times the uniform remaining-horizon endpoint mass.
+The final window is retained throughout. The prefix p=floor(εa_n) keeps
+its actual [xp,yp] interval (reflected: [−yp,−xp]); explicit floor estimates
+put the drifted entrance into a fixed scaled compact interval. Its positive
+box mass r contributes precisely ε log r after logarithmic normalization.
+Core's general `Additive.lintegral_relativeMarkedPathCount` identifies the
+actual first moment with the original joint marked-walk integral and is
+proved from existing count-law transport and markedPathManyToOne, without
+a new law or count. No finite family or cross moment is required.
+
+**Still open for full Lemma 3.4:** derive a positive entrance box from the
+stable-attraction hypotheses, instantiate the marked endpoint lower rate on
+the actual remaining horizon with the original global cutoff, and obtain
+the common finite-mesh suffix upper envelopes and finite-sum logarithmic
+rate. The finite product theorem has a uniform suffix-probability input; it
+is not a proof that the required stable asymptotic input holds. The
+count-positive/barrier-survival event link also needs final source assembly. Theorem 3.1/Remark 3.2/§4 and
 printed-clock calibration remain open. Historical checkpoint evidence is
 retained in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`.

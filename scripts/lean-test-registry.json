@@ -283,6 +283,17 @@
         "LiteratureProofTest.Mallein2018Stable.SpinalNumerical.normalRoot_expWeightIntegral_le",
         "LiteratureProofTest.Mallein2018Stable.SpinalNumerical.normalRoot_expWeightIntegral_ne_top"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SpinalFirstMoment.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.markedCount_firstMoment_lower",
+        "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.corridor_endpoint_firstMoment_lower",
+        "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.entrance_endpoint_lower",
+        "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.floor_entrance_window",
+        "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.floor_entrance_firstMoment_lower",
+        "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.floor_entrance_log_cost"
+      ]
     }
   }
 }

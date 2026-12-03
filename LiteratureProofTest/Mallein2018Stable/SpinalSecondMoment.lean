@@ -78,8 +78,10 @@ The whole spinal event is bounded through the already identified scalar
 spinal path law; it is not a new probability measure. Exponential tube
 envelopes give denominator positivity and finiteness, so the old conditional
 quotient wrapper has been removed rather than retained as a parallel entry.
-The marked entrance with floor error/final window and the complete stable
-survival lower asymptotic are still open.
+SpinalFirstMoment proves the actual finite marked entrance/first-moment
+product with floor error and final window. Its uniform marked suffix lower
+rate, the common suffix-upper mesh and the full stable survival lower
+asymptotic are still open.
 -/
 @[expose] public section
 namespace LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment

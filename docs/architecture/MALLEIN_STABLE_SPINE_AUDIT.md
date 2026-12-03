@@ -2235,3 +2235,95 @@ derived ratio are proved. The marked entrance/first-moment lower, asymptotic
 suffix-envelope assembly and final barrier-survival link remain source
 assembly obligations; complete Lemma 3.4 is not claimed. Frozen exposition,
 PDFs, main, old preflight and other split repositories remain untouched.
+
+## Actual first moment and exact floor entrance
+
+Core `9708e3f5e53203e48e80f14a42332aea47eea76d` adds the general
+`Additive.lintegral_relativeMarkedPathCount` in the existing marked-count
+observation owner. For arbitrary countable slots, measurable raw marks,
+potential φ, initial position x and measurable nonnegative payoff F,
+boundary normalization gives
+
+    E[C_F] = E_joint[exp(Σ X_j) F(finitePrefix(x,X),B)].
+
+The proof uses the existing complete count pushforward and
+markedPathManyToOne, with boundary normalization supplying a.e. finite
+realized family weight. There is no additional moment, finite family,
+injective mark projection or independent mark/displacement premise.
+The actual count and the original joint law are unchanged. No new law or
+compatibility interface is introduced.
+
+`SpinalFirstMoment.lean` independently extracts the endpoint lower weight
+from this general identity and proves the deterministic-prefix Markov step
+of Mallein v2 Lemma 3.4, p.10. The same native killed marked-step kernel is
+used on the prefix and suffix. Chapman–Kolmogorov, the IID box probability
+and explicit path containment give
+
+    P(tube through p+r, terminal target)
+      >= ν{X in [−y,−x], B<=A}^p * q,
+
+where q bounds the actual same-law suffix endpoint probability uniformly
+on [−(y+drift)p,−(x+drift)p]. One global mark threshold is used in both
+parts. No strong Markov or event/family independence is assumed.
+
+For p=floor(εa), the checked bounds εa/2<=p<=εa (when εa>=2) give a
+fixed scaled compact enclosure of that exact drifted interval, with explicit
+conditions on drift and width. These conditions are finite-n geometry,
+not new stable-law hypotheses; drift=θa_n/n tends to zero under the source
+scale, while the small entrance parameter is chosen before n tends to
+infinity. For positive box mass r the actual prefix mass r^p is positive
+and log(r^p)/a_n tends to ε log r by Mathlib's floor ratio limit.
+The combined theorem is an inequality for the same actual original-tree
+marked count, not a new count or an assumed first-moment estimate.
+
+Source details retained or repaired locally:
+
+* the original, unreflected prefix endpoint lies in [xp,yp], not pointwise
+  [xεa_n,yεa_n]; the reflected version and proved compact enclosure retain
+  the floor error;
+* the final window used to extract exp(endpoint) is kept in the suffix
+  event, although the subsequent Markov display on source p.10 omits it;
+* exact sibling cutoff log S<=R is represented as B<=log(1+exp R), as
+  established in the prior cutoff audit; B and log S are not equated;
+* no threshold is changed from the original global n to n−p.
+
+This proves the finite-n first-moment/entrance product. The source lower
+asymptotic is not yet closed. The remaining steps are: derive a positive
+entrance box from the two-sided stable-attraction assumptions; instantiate
+the uniform marked endpoint lower rate for the remaining horizon with the
+same global cutoff; build the common finite suffix-upper mesh; take the
+finite-sum logarithmic rate and identify count positivity with the actual
+barrier-survival event. The public finite-product theorem states its
+uniform actual suffix-probability bound explicitly; that input is not
+claimed to follow merely from compilation. The next proof can use the
+existing arbitrary-length marked horizontal endpoint bounds and finite
+moving-cell kernel product, with fixed cells chosen before n tends to
+infinity. It must not substitute a fixed-n moving-corridor rate directly
+at n−floor(εa_n) while changing the original scale or cutoff.
+
+These are AI-assisted formalizations of the cited source route, without
+claims of new mathematical novelty, completed human review or external
+registration. Frozen thesis/PDFs, main, old preflight and the other split
+repositories are not modified.
+
+### First-moment/entrance checkpoint verification
+
+Core `.lake/mallein-first-moment-final/report.json` records all five actual
+exit codes 0 (210.36 seconds): 12,559-job full build, 197 fresh required
+regressions and registered axiom audits, 68 tooling tests, import boundaries
+and Mathlib style. The general first-moment declaration is registered in
+SpinalWeightTail and its public source was fixed throughout that run.
+The verified Core commit is `9708e3f5e53203e48e80f14a42332aea47eea76d`.
+
+Research pins that public SHA; the dependency checkout is clean, and the
+only changed package record is BranchingProcess. Research's corresponding
+`.lake/mallein-first-moment-final/report.json` has all five actual exits 0
+(139.77 seconds): full build, 36 fresh independent literature modules with
+registered axiom audits, native interface checks (2 principal and 15 bridge
+declarations), Mathlib style for SpinalFirstMoment and 4 tooling tests.
+All six new source declarations pass their exact axiom inventories with
+only propext, Classical.choice and Quot.sound. Proof sources and the Core
+pin were fixed throughout final verification; only this verification prose
+was added afterward. `git diff --check` passes. No sorry/new axiom or
+assumed stable-asymptotic conclusion is introduced. This evidence certifies
+the stated finite-n estimates, not completion of Lemma 3.4 or the article.
