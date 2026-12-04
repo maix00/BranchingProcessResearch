@@ -26,6 +26,10 @@ import Mathlib.Tactic
   the same derived clock bound gives κ_N(log N+1)/floor(N^η)→0,
   for the expected endpoint error.
 
+* `LiteratureProofTest.Mallein2018Stable.Lemmas.Selection.tendsto_clock_restart_square_error`:
+  the original square-moment restart error, multiplied by the stable clock,
+  tends to zero under the stretched-exponential failure bound.
+
 B. Mallein, *N-branching random walk with α-stable spine*,
 arXiv:1503.03762v2, Lemma 4.7 pp.16–17. This retains an independent
 slope margin d and polynomial time exponent η. Native logarithm/power
@@ -173,5 +177,58 @@ theorem tendsto_clock_log_div_polynomial_floor {κ : ℕ → ℝ}
         (div_le_div_of_nonneg_left (by positivity) (by positivity) hn').trans
           (div_le_div_of_nonneg_right (mul_le_mul hb (by linarith) (by linarith) (by positivity)) (by positivity))
       _ = _ := by field_simp; ring
+
+/-- The original extreme-square failure budget vanishes at the stable clock.
+The only clock growth input is the already derived logarithmic-square bound. -/
+theorem tendsto_clock_restart_square_error {κ : ℕ → ℝ}
+    (hκ : Tendsto κ atTop atTop) {C lam δ I : ℝ}
+    (hC : 0 < C) (hlam : 0 < lam) (hδ : 0 < δ)
+    (hbound : ∀ᶠ N : ℕ in atTop, κ N ≤ C*Real.log (N : ℝ)^2) :
+    Tendsto (fun N : ℕ => κ N *
+      Real.sqrt ((⌊lam*(Real.log (N : ℝ)*κ N)⌋₊ : ℝ)^2*N*I) *
+        Real.exp (-(N : ℝ)^δ/2)) atTop (𝓝 0) := by
+  have hpower : Tendsto (fun N : ℕ => (N : ℝ)^6 * Real.exp (-(N : ℝ)^δ/2))
+      atTop (𝓝 0) := by
+    have hh := (tendsto_rpow_mul_exp_neg_mul_atTop_nhds_zero (6/δ) (1/2)
+      (by norm_num)).comp ((tendsto_rpow_atTop hδ).comp tendsto_natCast_atTop_atTop)
+    apply hh.congr'
+    filter_upwards [eventually_ge_atTop (0 : ℕ)] with N hN
+    simp only [Function.comp_def]
+    rw [← Real.rpow_mul (Nat.cast_nonneg N)]
+    have he : δ*(6/δ)=(6 : ℝ) := by field_simp
+    rw [he,Real.rpow_ofNat]
+    congr 2
+    ring
+  have hmajor : Tendsto (fun N : ℕ => lam*C^2*Real.sqrt I *
+      ((N : ℝ)^6 * Real.exp (-(N : ℝ)^δ/2))) atTop (𝓝 0) := by
+    simpa using hpower.const_mul (lam*C^2*Real.sqrt I)
+  apply squeeze_zero' ?_ ?_ hmajor
+  · filter_upwards [hκ.eventually_ge_atTop 0] with N hk
+    positivity
+  · filter_upwards [hbound,hκ.eventually_ge_atTop 0,eventually_ge_atTop (1 : ℕ)]
+      with N hb hk hn
+    have hN : (1 : ℝ) ≤ N := by exact_mod_cast hn
+    have hL : 0 ≤ Real.log (N : ℝ) := Real.log_nonneg hN
+    have hLN : Real.log (N : ℝ) ≤ N := Real.log_le_self (Nat.cast_nonneg _)
+    have hkN : κ N ≤ C*(N : ℝ)^2 := hb.trans (by gcongr)
+    let H := ⌊lam*(Real.log (N : ℝ)*κ N)⌋₊
+    have hH : (H : ℝ) ≤ lam*C*(N : ℝ)^3 := by
+      calc
+        _ ≤ lam*(Real.log (N : ℝ)*κ N) := Nat.floor_le (by positivity)
+        _ ≤ lam*((N : ℝ)*(C*(N : ℝ)^2)) := by gcongr
+        _ = _ := by ring
+    have hsN : Real.sqrt (N : ℝ) ≤ N := by
+      apply (Real.sqrt_le_iff).mpr
+      exact ⟨by positivity,by nlinarith⟩
+    have hs : Real.sqrt ((H : ℝ)^2*N*I) =
+        (H : ℝ)*Real.sqrt (N : ℝ)*Real.sqrt I := by
+      rw [Real.sqrt_mul (by positivity : 0 ≤ (H : ℝ)^2*N),
+        Real.sqrt_mul (sq_nonneg _),Real.sqrt_sq_eq_abs,abs_of_nonneg (Nat.cast_nonneg H)]
+    change κ N * Real.sqrt ((H : ℝ)^2*N*I) * _ ≤ _
+    rw [hs]
+    calc
+      _ ≤ (C*(N : ℝ)^2)*((lam*C*(N : ℝ)^3)*(N : ℝ)*Real.sqrt I)*
+          Real.exp (-(N : ℝ)^δ/2) := by gcongr
+      _ = _ := by ring
 
 end LiteratureProofTest.Mallein2018Stable.Lemmas.Selection

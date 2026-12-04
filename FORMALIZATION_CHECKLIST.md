@@ -401,3 +401,34 @@ large-fixed-lambda exp(-N^delta) failure bound, kappa(log N)=O(log² N) and
 H=O(log³ N), show the kappa-normalized square error tends to zero, and
 identify the source velocity orientation. Printed norming and arbitrary-lambda
 claims remain separately audited. First-moment weakening has not been claimed.
+
+### Mallein v2 §4.4: stable original-square-moment lower speed
+
+`SelectedLowerSpeed.exists_speeds_with_upper_rawClock_rate` closes the
+restart lower-speed direction at the certified original increment clock.
+For the reflected left-selected model, it derives actual original-field
+endpoint speeds (every deterministic full-capacity initial population) and
+for every c>K the eventual inequality kappa_X(log N)*v_N<c.
+Reflection gives the source right-selected lower bound. K>0 comes with
+the explicit identity K=-b*C*2^alpha, the derived clock ratio
+kappa_X(B_n)/n -> b>0 and the stable path escape-rate certificate.
+No absolute-root norming equivalence is an input.
+
+The proof fixes epsilon from c-K, then takes one fixed lambda=lambda0+1
+above the growth threshold. The already derived logarithmic-square clock
+bound implies the horizon is logarithmic-cubic. The new internal scale lemma
+uses native exponential-versus-power asymptotics to prove the entire
+clock-normalized square-moment failure error tends to zero. Source moment
+(1.10), not a cross moment or finite stable variance, supplies the constant
+E[Xi_0²]. The true failure is tau>H, including tau=H in success. Existing
+rank-batch law and deterministic origin-to-initial-state speed transfer
+identify the conclusion on the actual field; no fresh artificial endpoint
+model is introduced. General stable indices 0<alpha<=2 remain covered.
+
+This supersedes the earlier open stable-assembly items, not the independently
+audited printed-clock/small-root issues. The opposite speed direction is
+already proved in SelectedSpeed. Combining both directions under one common
+certificate and calibrating the exact printed normalization remain distinct
+from this source lower direction. Fixed-N L1 existence was already proved
+by the existing selection entry and is not reproved by the restart argument.
+First-moment weakening of this lower direction is still unproved.

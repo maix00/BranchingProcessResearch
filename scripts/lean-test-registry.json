@@ -496,6 +496,12 @@
         "LiteratureProofTest.Mallein2018Stable.SelectedCycleSpeed.speed_le_cycle_mean",
         "LiteratureProofTest.Mallein2018Stable.SelectedCycleSpeed.exists_speed_le"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedLowerSpeed.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedLowerSpeed.exists_speeds_with_upper_rawClock_rate"
+      ]
     }
   }
 }

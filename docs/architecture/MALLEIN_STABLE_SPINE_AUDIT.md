@@ -3725,3 +3725,67 @@ evidence, exact reproduction scripts, dependency pins/caches and all active
 or isolated upgrade worktrees are retained. No global prune, dependency
 upgrade, thesis/PDF edit, main update or Palomar registration occurred.
 No Lean source changed after the final verification.
+
+## Original square-moment stable lower-speed direction
+
+SelectedLowerSpeed now closes the raw-clock asymptotic assembly left open
+at the preceding checkpoint. Write kappa_N=kappa_X(log N),
+H_N=floor(lambda log N kappa_N) and I=E[Xi_0²]. The internal scale lemma
+proves kappa_N sqrt(H_N² N I) exp(-N^delta/2)->0 using only the derived
+kappa_N<=C(log N)², divergence, delta>0 and fixed lambda>0. The bound by
+an elementary polynomial times exp(-N^delta/2) is deliberately coarse;
+it does not import the source's stronger square-root-in-time assertion.
+
+Given final c>K, epsilon=(c-K)/(4K)>0 gives (1+2epsilon)K<c.
+Choose the actual growth bound's delta,lambda0 and fix lambda=lambda0+1.
+The whole-slice no-crossing bound transfers exactly to P(tau>H_N), its square
+root is <=exp(-N^delta/2), and the cycle mean-ratio inequality gives
+kappa_N v_N <= (1+2epsilon)K+o(1). The principal term cancels the mean cycle
+time, so an arbitrary-lambda source assertion is unnecessary. The velocity
+is first constructed for the existing canonical batch run; rank-batch HasLaw
+and a.e. legality transfer its a.s. limit to the original field, with the
+existing origin-to-arbitrary-initial-state and rank-zero endpoint identities.
+The statement includes every deterministic full-capacity initial vector.
+
+Orientation and normalization: X=-ell reflects original right selection to
+this library's minimum selection. HasBoundaryNormalization says
+E sum exp(-X)=1, exactly source E sum exp(ell)=1. The tilted law and raw clock
+are those of X. The theorem concludes eventual kappa_N v_N<c for every c>K;
+source velocity is -v_N, so it has the corresponding eventual lower bound.
+K=-b C 2^alpha is accompanied by kappa_X(B_n)/n->b>0 and the actual stable
+path escape-rate specification C<0; those witnesses are derived, not assumed.
+The absolute-root print norming and its small-root ambiguity are not smuggled
+into the hypotheses or claimed resolved. No cross moment, original increment
+variance, extra alpha=1 centering, or first-moment replacement is introduced.
+Source (1.10) is the reflected extreme-child square moment on the lawful
+ordered representation. The already proved opposite direction still needs
+its certificate explicitly identified with this one before presenting a
+single common-constant full limit. Source printed normalization remains a
+separate calibration task.
+
+Lower-speed checkpoint verification pins unchanged public Core
+`2079106d5e4763033c525ffa618b36ef65839850`. No dependency or toolchain changed,
+and no local-path override was used. The final report
+`.lake/mallein-lower-speed-final/report.json` records every exit zero:
+11,380-job complete build (23.57 s), 59 fresh literature modules and 181 named
+reviewed-axiom checks (404.63 s), original result-interface checks (11.82 s),
+changed-module styles (2.96 s), and four tooling tests (0.13 s); total wall
+443.11 s. Core itself is unchanged, so the preceding full 205-regression
+acceptance is retained rather than repeated without a new Core concern.
+No Lean source changed after this completed validation.
+
+Four owned inactive compile/style logs were archived and SHA256 checked before
+removing the scratch paths. Net saving including archive and cleanup metadata
+is 71 bytes. Final reports, reproduction script, dependency caches, active
+worktrees and the isolated upstream candidate remain. No thesis/PDF, main,
+old preflight, other repository or Palomar registration changed.
+
+Next mathematical review is the first-moment lower-speed question. This proof
+uses (1.10) precisely to integrate the reset displacement in L2 and apply
+Cauchy–Schwarz on true failure. L1 of the extreme alone does not supply that
+L2 input; the square condition cannot simply be deleted. A genuinely weaker
+route needs a separately proved bound for E[|D|;tau>H], compatible with the
+actual paired-field construction and its information, before any first-moment
+speed extension can be stated. No such extension is certified at this checkpoint.
+The additional IID-prefix/partition upstream candidates are outside this
+mathematical slice and are not grounds for broad renaming or rebuilding.
