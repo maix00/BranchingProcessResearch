@@ -493,3 +493,12 @@ single-path failure estimate applies to a different endpoint/event and cannot
 be substituted into Mallein's all-N reset without a new comparison/information
 proof. A leave-one-original-root conditioning estimate is a candidate source-
 faithful next bridge, not a proved first-moment speed theorem.
+
+- **Mallein first-moment investigation — conditional read law:** Core PR #24
+  (`6323d811`) supplies observed-event sampling on arbitrary inspected coordinate
+  sets, with freshness only on the event. The fixed-generation proof and its
+  existing production callers reuse that general theorem; Core's 206-test
+  acceptance passed. Actual installed-parent address identification, joint
+  cycle/batch transport and rootwise bad-cost summation remain open. The public
+  full-speed theorem still retains (1.10); see the final section of
+  `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md` for the precise target.

@@ -4080,3 +4080,71 @@ inactive compile/style logs were archived and SHA256 verified before removing
 their old paths. Net saving including archive and cleanup metadata is
 192,787 bytes. Final proof/compiler evidence, exact reproduction script,
 required caches, active worktrees, isolated upgrade records and user data remain.
+
+## Observed-event sampling and the remaining cycle-cost bridge (2026-12-04)
+
+Core PR #24, merged as `6323d8115e452424d9f164d5f2e4bab7edbdc5ae`,
+proves `map_countableChoice_restrict_of_indep`. If a countably ranged index
+is chosen using a sigma-algebra G, the indices used on A in G have common
+observation law nu and are individually independent of G, then
+
+    (P restricted to A).map(selected observation) = P(A) * nu.
+
+The abstract theorem needs no moments, standard-Borel hypothesis, mutual
+independence of the observation family, or probability/finite-measure
+assumption beyond its explicit independence premises. The BRW field version
+`stepFieldLaw_predictableAddress_map_restrict` derives independence from the
+actual product coordinate geometry. Freshness is required only on A, not
+outside it. The old fixed-generation entry now derives from this theorem;
+its separate long partition proof was removed. Both existing endpoint
+first-moment/predictable-lineage production callers rebuilt. A regression
+conditions on a complete other-root event, deliberately chooses an inspected
+coordinate outside that event, and obtains the exact nonnegative cost integral
+using native Mathlib measure transport. Full Core CI passed all 206 tests.
+
+For the next source instantiation, keep the existing coupled field V in
+`SelectedLower.measure_noCrossing_le`. By
+`restartedRealPositionTrajectoryField` and
+`restartedRealPositionNSelectedBRWField`, this is the consistently assembled
+rank-installed field. Its definition is valid at every generation; capacity
+limits the comparison through overflow, not the definition of its reads.
+No extra process, time reindexing, or independence of the actual cycle failure
+from its own steps is justified or needed by the sampling theorem.
+
+For a source root r and generation k, the inspected coordinate set can be
+
+    {(s,u) : length(u) < k or s != r}.
+
+It contains the complete other-root fields and the current global past.
+A fresh source read at depth at least k is outside this set when its source
+root is r. Apply the restricted sampling law on the intersection of the
+other-root failures, the selected-parent event, and this source-root event.
+This gives the one-read mean factor; selected parents and source-root choices
+may remain dependent on the inspected information.
+
+The unfinished work is concrete: identify each actual selected-parent read
+with the existing `rankInstalledBlockChoice` evaluation, instantiate its
+past-measurable fibers and freshness, and transport the cycle mark through
+the existing selected-parent batch map with the required pointwise trajectory
+identification. A marginal field/trajectory law alone does not prove this
+joint assertion. Then sum the conditional read costs over the actual finite
+selected populations and source roots. If the N independent original-root
+failures have probability at most q_N, the proposed bound is
+
+    E[abs(cycle displacement); actual failure]
+      <= 2 * H * N^2 * E_mu[abs(value' step 0)] * q_N^(N-1).
+
+This displayed bound is a remaining target, not a theorem in the current
+library. Ordinary-root and fallback-root terms respectively retain N-1 and
+N other-root failure factors. Their event inclusions must use the existing
+absorbed-growth witnesses at the actual deadline. The original (1.10) speed
+theorem remains the proved public result; no first-moment full-speed
+extension is claimed.
+
+CI maintenance in this checkpoint keeps the same fixed Mathlib/toolchain
+revisions. The old main run skipped dependency-artifact download because no
+unexpired `mathlib-build` artifact was available, hence rebuilt Mathlib.
+Research now falls back to Mathlib's native `lake exe cache get`; full proof
+checks still run after cache restoration. Feature branches use the complete
+PR gate, with main-push and manual checks retained, avoiding duplicate
+feature-push/PR builds of the same tree.
