@@ -328,8 +328,11 @@ selected generation-j path has displacement ≤M*j.
 `Growth.exists_growth_deadline_and_margin` proves survival plus growth fits
 the exact deadline for sufficiently large fixed lambda, with strict vertical
 slack at every growth generation. It needs only divergence of the clock.
-Still open: selected surviving-root/subtree law and probability product,
-all-time actual finite-capacity comparison through overflow, independent-root
+The actual selected surviving-root/fresh-growth probability product is now
+proved in `GrowthContinuation.lean`. Core's `Law/Causal/Restarted/Threshold.lean`
+proves the strict full actual N-slice comparison through first overflow for
+finite causal auxiliary populations. Still open: identification with the existing
+guarded finite-slice line-killed population, the all-time probability assembly, independent-root
 amplification and restart lower speed. The arbitrary-lambda source assertion
 and printed normalization remain separately audited. No lower-speed
 completion or first-moment replacement for its squared-moment step is claimed.

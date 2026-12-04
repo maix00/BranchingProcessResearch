@@ -381,6 +381,12 @@
         "LiteratureProofTest.Mallein2018Stable.Growth.exists_bounded_supercritical_growth",
         "LiteratureProofTest.Mallein2018Stable.Growth.exists_growth_deadline_and_margin"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/GrowthContinuation.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.GrowthContinuation.exists_survival_growth_probability"
+      ]
     }
   }
 }

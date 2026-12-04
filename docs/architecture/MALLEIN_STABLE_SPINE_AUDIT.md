@@ -3225,3 +3225,115 @@ build, but final verification uses only the pinned public Core dependency
 without a development LEAN_PATH override. Other dependency metadata is
 unchanged. No sorry, new axioms, frozen thesis/PDF or main changes. Only this
 factual paragraph was added after verification.
+
+
+## Fresh survival/growth continuation and strict finite-capacity comparison
+
+`Spine/Path/Continuation.lean` now proves a general original-law product lower
+bound. A measurable history set C at deterministic generation m determines
+a countable family of qualifying surviving addresses. Choose the first one
+in a countable enumeration of generation-m addresses, using native
+`Measurable.find`. Off the survival event a fixed generation-m address is
+used; if that generation has no addresses the event is empty and the result
+is trivial. The existing `selectedSubtreeStepField_event_factorization` gives
+the exact product for this chosen root and any measurable descendant-field
+event A. The choice tests only the surviving prefix/history, never future
+growth success. Generation-m information includes the chosen particle's
+state but excludes its own reproduction at depth m, so the subtree event
+starts with the correct unobserved root reproduction. Inclusion in the event
+allowing any qualifying root gives
+P(hasPathHistoryIn(C))*P(A)≤P(exists qualifying root with subtree in A).
+No nonextinction, finite population, normalization, moments or independence
+of overlapping trials is assumed. No second subtree law is defined.
+
+The required path observation is now centralized. The general measurable
+additive update `displaceWith_measurable` accepts arbitrary child slots and
+measurable marks, with an additive state monoid (commutativity unnecessary).
+The old same-space displacement theorem specializes it. Complete histories
+are generation measurable even for longer addresses because the observation
+uses only their first m edges. The two previously duplicated private
+displacement/history measurability proofs in MRCA Prefix/ActualContribution
+are removed, and their callers use these common entries.
+
+`GrowthContinuation.exists_survival_growth_probability` applies this actual
+branching property to the original bounded-selector event Z_q>N, using the
+already proved p>0 and q=floor(gamma log N). Its conclusion keeps the actual
+original-tree root u, its weak-line ancestral history, and more than N actual
+selected subtree addresses. For every growth generation j≤q and retained v,
+u++v survives in the original tree and
+V(u++v)<(1+2*epsilon)*nu*(m+j). This follows from
+V(u)≤(1+epsilon)*nu*m, V_subtree(v)≤M*j and
+M*q<epsilon*nu*m. The prefix and descendant displacement decomposition is
+the established `pathPotential_append`; the selected paths' true survival
+comes from the existing selectedAlong predicate, now with its elementary
+survival implication exposed at the step-selection owner. No extra family
+second moment is imposed on the original law.
+
+The actual finite-capacity step is also strengthened at its existing owner.
+`Law/Causal/Restarted/Threshold.lean` uses the same installed trajectory V
+whose full original path law is already proved in Overflow. Up to and
+including first overflow, if N auxiliary particles have positions strictly
+below a, then the actual installed slice has exactly N particles and every
+one is strictly below a, with exactly N actual selected particles. Take an N-element subset of those particles and
+use the existing simultaneous coupled-successor injection. Its N distinct
+images exhaust the selected slice, whose capacity is at most N. Position
+domination then gives the strict result at ties as well. This is stronger
+than merely finding one selected particle below the auxiliary minimum.
+The statement requires finite causal auxiliary slices and the existing
+explicit admissibility/initial-domination hypotheses, but no normalization,
+nonempty offspring, moments or even N>0. It introduces neither a new
+particle process nor a new coupling law.
+
+This does not yet close the unrestricted source Lemma 4.8. The installed
+comparison takes a pointwise finite causal auxiliary population. The existing
+`ofRestartedRealPositionSets` already provides a total finite-slice tube
+process: only parents with infinite exponential weight are discarded, and
+the original finite-weight hypothesis makes that guard almost surely inactive
+at all countably many coordinates. Prefer this existing construction and
+`mem_ofRestartedRealPositionSets_of_path` to
+rebuilding finiteness or adding a raw-law hypothesis. Finite ancestral
+restriction/exhaustion remains an alternative existing tool, not a necessary
+new interface. The selected surviving root is only an event witness; it must
+not be used to retrospectively prune the comparison population. The latter
+must be the whole adapted line-killed population. Identifying the grafted
+path family with its actual guarded-population membership, the all-time
+crossing event, independent-root amplification, large-fixed-lambda stable-
+clock probability assembly and renewal lower speed remain explicit obligations. The true restart failure remains {tau>m}, not
+{min(m,tau)=m}. No claim about replacing the source squared moment by a
+first moment, or about arbitrary lambda, is made at this checkpoint.
+
+
+The next assembly has existing owners; do not duplicate them.
+`mem_ofRestartedRealPositionSets_of_path` identifies genuine constrained
+paths with the guarded population when all ancestral exponential weights
+are finite. `HasBoundaryNormalization.ae_totalPotentialWeight_ne_top` and
+countable coordinate marginals remove that guard almost surely. Use
+`measure_finiteRootEventAvoidance_le_exp` in
+`Genealogy/RootIndexed/Law/IndependentEventCount.lean` for independent roots,
+not a new trial law. For s=(1+epsilon)K, r=(K/s)^(1/alpha)<1, choose
+eta=(1-r)/4. The established barrier lower bound is eventually
+rho_N≥N^(-r-eta); the positive constant p is eventually at least N^(-eta).
+Once the actual one-root event is identified, these bounds give
+N*p*rho_N≥N^((1-r)/2) and the desired stretched-exponential root failure
+via the existing event-avoidance theorem. This paragraph specifies the
+remaining composition, not an implemented amplified-probability theorem.
+The sufficiently large fixed deadline multiplier is supplied by Growth;
+no arbitrary-lambda conclusion follows merely from these interfaces.
+
+
+Continuation/threshold checkpoint validation: public Core
+`49490550cc054e2c0e0514199c483f14b8eeba1f` is pinned exactly in Research.
+Core `.lake/mallein-continuation-threshold-final/report.json` records exit 0
+for the full 12,579-job build, all 203 fresh required regressions and named
+axiom audits, all 68 tooling tests, import boundaries and Mathlib style.
+The new whole-slice threshold result and the general path/continuation
+interfaces have explicit named axiom audits. The old MRCA callers compile
+using the common measurability entries after deletion of their duplicate
+private proofs. Research `.lake/mallein-survival-growth-final/report.json`
+records exit 0 for the 11,350-job full build, all 50 fresh literature
+modules / 111 named declaration axiom audits, existing original-model
+result-interface checks, GrowthContinuation style and four tooling tests.
+Final validation uses only the fixed public Core dependency, with no local
+LEAN_PATH override; other dependency metadata is unchanged. No sorry or
+new axiom is introduced. Frozen thesis/PDF and main are untouched. Only
+this factual verification paragraph was added after the checks.
