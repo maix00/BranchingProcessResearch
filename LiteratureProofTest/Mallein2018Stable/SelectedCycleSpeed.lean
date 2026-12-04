@@ -5,6 +5,7 @@ Authors: WANG Yiyang
 -/
 module
 public import LiteratureProofTest.Mallein2018Stable.SelectedCycleMoment
+public import LiteratureProofTest.Mallein2018Stable.SelectedCycleFirstMoment
 public import BranchProc.Probability.Sequence.IID.Blocks.SpeedComparison
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.Kingman.Limit
 
@@ -21,7 +22,7 @@ A={tau>H}; this is not the event {T=H}.
 ## Public declarations
 
 * `speed_le_cycle_mean`: every actual almost sure speed is bounded by the
-  stopped-cycle displacement/duration ratio.
+  stopped-cycle displacement/duration ratio, using only the extreme first moment.
 * `exists_speed_le`: the original extreme-child square moment derives existence
   of an actual almost sure speed and its finite-horizon failure budget.
 
@@ -40,7 +41,7 @@ variable {N : ℕ}
 theorem speed_le_cycle_mean (hN : 0 < N) (μ : Measure (Step ℕ ℝ))
     [IsProbabilityMeasure μ] (hb : HasBoundaryNormalization realPotential μ)
     (hn : μ nonemptySupport=1) (ho : μ (orderedBySteps realPotential)=1)
-    (hs : Integrable (fun ξ : Step ℕ ℝ => (value' ξ 0)^2) μ)
+    (hslot : Integrable (fun ξ : Step ℕ ℝ => |value' ξ 0|) μ)
     (H : ℕ) (hH : 0 < H) (c v : ℝ)
     (hv : ∀ᵐ rows ∂generationEnvironmentLaw μ N,
       Tendsto (fun n : ℕ => (n : ℝ)⁻¹ * SelectedCycleLaw.run n rows ⟨0,hN⟩)
@@ -71,7 +72,7 @@ theorem speed_le_cycle_mean (hN : 0 < N) (μ : Measure (Step ℕ ℝ))
   have htint : Integrable (fun rows => (T 0 rows : ℝ)) P :=
     SelectedCycleLaw.duration_integrable hN H c P
   have hdint : Integrable (D 0) P :=
-    (SelectedCycleMoment.displacement_memLp hN μ hb hn ho hs H c).integrable (by norm_num)
+    SelectedCycleFirstMoment.displacement_integrable hN μ hb hn ho hslot H c
   have hmean : 0 < ∫ rows, (T 0 rows : ℝ) ∂P := by
     have h := SelectedCycleLaw.one_le_mean_duration hN H hH c P
     change 0 < ∫ rows, (SelectedCycleLaw.duration hN H c rows : ℝ) ∂P
@@ -127,7 +128,7 @@ theorem exists_speed_le (hN : 0 < N) (μ : Measure (Step ℕ ℝ))
     filter_upwards [hw] with rows hr
     simpa only [repairedInfiniteSelectionSubadditiveArray,SelectedCycleLaw.run,
       Nat.zero_add,mul_neg,neg_neg] using hr.neg
-  exact ⟨-w,hv,(speed_le_cycle_mean hN μ hb hn ho hs H hH c (-w) hv).trans
+  exact ⟨-w,hv,(speed_le_cycle_mean hN μ hb hn ho hslot H hH c (-w) hv).trans
     (SelectedCycleMoment.cycle_mean_ratio_le hN μ hb hn ho hs H hH c hc)⟩
 
 #print axioms speed_le_cycle_mean

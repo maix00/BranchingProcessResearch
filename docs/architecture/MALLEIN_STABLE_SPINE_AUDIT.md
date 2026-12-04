@@ -3818,7 +3818,7 @@ initial full population. The order squeeze therefore yields
     kappa_X(log N) (-v_N) -> -K.
 
 Here v_N is the library's minimum-selected velocity. The original source
-maximum-selected velocity nu_N=-v_N has the negative limiting constant; this
+maximum-selected actual velocity v_N^src=-v_N^min has the negative limiting constant; this
 sign is part of the theorem's second limit, not an informal renaming of K.
 All stable indices 0<alpha<=2 and the original square moment remain supported.
 No cross moment, original finite stable variance, additional index-one
@@ -3828,7 +3828,7 @@ centering, assumed matching constant or assumed matching velocity is added.
 
 Let r_N denote the multiplier in the literal printed formulation. From the
 proved raw-clock limit, a separately proved ratio
-r_N/kappa_X(log N)->r>0 would give r_N*nu_N -> -r*K. To print the source
+r_N/kappa_X(log N)->r>0 would give r_N*v_N^src -> -r*K. To print the source
 constant C_*, one must additionally identify its actual normalization with
 C_*=r*K. When r_N=kappa_X(log N) this reduces to r=1 and C_*=K; neither is
 silently inferred from similar notation. The source (1.6) uses a truncated
@@ -3899,3 +3899,184 @@ registration changed. The next mathematical extension to review is the
 first-moment restart question, separately from this closed original-(1.10)
 raw-clock theorem. The pending piFinset candidate remains a later coherent
 Core maintenance slice, not part of the source speed proof.
+
+## Complete raw-clock statement audit against v2 and first-moment boundary
+
+Rechecked the primary v2 PDF, especially Theorem 1.1 and (1.3)–(1.10),
+Lemma 4.4 pp.14–15, and the actual array/cycle construction pp.18–19:
+https://arxiv.org/pdf/1503.03762v2 . The mathematical argument follows that
+version; published-normalization differences remain separately identified above.
+
+### Correct original symbols and observables
+
+The source actual velocity is v_N in (1.1). Its nu_N in sections 4.2–4.4 is
+a positive comparison slope scale, not a name for the actual negative speed.
+The earlier README and common-limit audit accidentally called the actual
+reflected velocity nu_N; those descriptions are corrected. The Lean theorem
+only uses `speed` and `-speed`, so its mathematical statement and sign never
+depended on that mistaken name.
+
+Use u_N for the formal minimum-selection speed. Reflect original child
+positions ell to x=-ell: the formal minimum endpoint is the negative of the
+source maximum x_n^N(1). Hence actual source v_N=-u_N and the proved limit is
+kappa_X(log N)*v_N -> -K, while kappa_X(log N)*u_N -> K>0. The source
+minimum x_n^N(N) corresponds to the other formal extreme, not this rank-zero
+observable. Reflection preserves the absolute truncated second moment and the
+absolute corridor/range events, so it does not reverse or alter the positive
+escape-rate constant. It reverses position and velocity.
+
+### Exact quantifiers: fixed N is not joint scaling
+
+For every N>0 and every deterministic vector of N initial positions, the
+formal actual field has
+
+    M_n/n -> u_N almost surely,
+    E|M_n/n-u_N| -> 0 as n -> infinity.
+
+The second limit is eLpNorm(...,1)->0 under the probability field law; it is
+ordinary L1 convergence. The later deterministic limit is
+
+    kappa_X(log N)*u_N -> K as N -> infinity.
+
+There is no uniform rate in N in the fixed-N statement and no joint statement
+for M_(H_N) with N changing, no path-uniform convergence, no random initial
+cloud in this entry, and no all-rank convergence asserted. Such diagonal or
+uniform conclusions do not follow by exchanging the two limits. The actual
+source maximum endpoint and deterministic full-capacity initial clouds are
+covered after reflection. Source Lemma 4.4 additionally proves a common speed
+for every rank, the other extreme and variational formulas, using Lemma 4.3.
+Those separate all-rank/diameter/inf-sup reproductions remain open; they are
+not certified by the rank-zero main entry. Theorem 1.1's printed L* multiplier
+and constant retain their separate calibration obligation.
+
+### Explicit hypothesis correspondence
+
+| Formal input | Source condition / role |
+|---|---|
+| StepLaw with raw probability law, measurable potential, ordering valid a.e. | Indexed measurable representation of child points and their real increments; raw slots need not already be sorted. Dynamics are additive scalar increments after projection, not arbitrary nonlinear state updates. Multiplicities remain. |
+| hne: no empty family a.s. | (1.3) nonextinction of each reproduction, preserving full N capacity. |
+| hsuper: extended expected child count >1 | (1.3) supercriticality; infinite mean is allowed. |
+| hb: E sum exp(-phi)=1 | (1.4) under ell=-phi. Also gives finite total exponential weight a.e., legal one-sided ordering and control of the negative part of the formal minimum child. |
+| hDOA with zero centering and some norming B_n | The explicit uncentered sum convergence following (1.5); no nonzero centering sequence or hidden finite mean is supplied. Raw tilted real law is identified after sorting. |
+| IsAlphaStable alpha and 0<cdf(limit,0)<1 | 0<alpha<=2 and the source two-sided positivity after reflection. Source P(Y>=0) becomes formal P(-Y<=0), so this orientation comparison does not require an atom-free boundary assumption. |
+| htail | (1.9) at the actual original-increment clock: log W+phi_i>R becomes log W>R+ell_i, with weight exp(ell_i). The tail integral is <=E W=1, hence its toReal is not silently discarding an infinite integral. |
+| hs: E[(ordered extreme)^2]<infinity | Exactly (1.10), since formal min phi=-source max ell. No cross weight moment or original finite spinal variance is added. |
+| horder N | Choice of tie-breaking order for addresses. This is a representation choice, not an additional distributional or atomlessness hypothesis. |
+
+The first moment for fixed-N a.s./L1 existence is derived from hs. The clock
+ratio b, stable process law, C and K=-b*C*2^alpha are conclusions, not inputs.
+Index one has no additional sine-centering hypothesis. Sorting/projection
+transports offspring mean, extremal moment, tilt and source tail; the public
+signature does not assume that an arbitrary raw law is globally sortable on
+null exceptional configurations. The supplied StepLaw has one a.e. legal
+domain, per the existing library interface.
+
+### What is actually weakened in this checkpoint
+
+SelectedCycleFirstMoment derives integrability of the same original clipped
+cycle reset displacement D from E|Xi_0|<infinity and the existing lawful-row
+envelope. It adds no new process. SelectedCycleSpeed.speed_le_cycle_mean
+now takes that first moment instead of a square moment; all existing callers
+are migrated to the same theorem. The original (1.10) main theorem is kept.
+For a raw law, the existing integrable_sortedPotentialImage_firstSlot_abs
+obtains this input from boundary normalization plus the one-sided
+HasLeftmostFirstMoment. If Z=max ell in source orientation, the proposed
+additional first moment is E[Z^-]<infinity: E[Z^+] is already controlled by
+the exponential normalization. Thus which side of the first moment is meant
+is explicit.
+
+The actual-cycle truncation theorem proves, for every real cutoff b and any
+set A of environments,
+
+    E[|D|;A] <= H*b*P(A) + H*N*E[(|Xi_0|-b)_+].
+
+No independence of A or second moment is assumed (even measurability of A
+is unnecessary for this restricted-integral statement). It is an actual
+same-cycle cost bound, not a hypothesis that a desired error already vanishes.
+It reveals exactly what a naive truncation argument would still have to prove.
+
+### Why the marginal L1 bound does not finish the speed extension
+
+At A={tau>H}, P(A)<=exp(-N^delta), multiplying the above bound by the
+clock would require nonnegative cutoffs making both
+
+    kappa*H*b_N*exp(-N^delta) -> 0,
+    kappa*H*N*E[(Z-b_N)_+] -> 0,  Z=|Xi_0|.
+
+Mere L1 gives no uniform rate for the second tail. For example a nonnegative
+integrable random variable may have survival function
+1/(x log x (log log x)^2) for x>=exp(e), with remaining mass placed at zero;
+then E[(Z-b)_+]=1/log log b above that cutoff. A vanishing first displayed
+term with kappa*H->infinity forces b_N<=exp(N^delta) eventually. The second
+term is then at least kappa*H*N/log(N^delta), which diverges at
+H of order (log N)*kappa and kappa->infinity. This is an obstruction to this
+marginal-tail bound, not a counterexample to a first-moment N-BRW theorem,
+and is not presented as an admissible BRW example or as a Lean-proved speed
+counterexample. Original (1.10) still supplies the proved Cauchy–Schwarz route.
+
+### Wang restart comparison: the mechanisms are different
+
+| Item | Mallein section 4.4 | Wang restart failure-cost route |
+|---|---|---|
+| Initial configuration | N roots at one location in each cycle | A selected single-root path and truncated growth trials, then a successful polynomial-size root cloud |
+| Reset observation | Maximum of the reflected N-selected slice at T=min(tau,H) | Successful trial root/entry position and its translated continuation at the terminal horizon |
+| Bad event information | True whole-cycle failure {tau>H}, measurable at H | An entrance/deadline event measurable at T_N=O(log N), well before the terminal horizon |
+| Cost control | Full-H extremal envelope over N parent rows per generation | Truncate the selected-path costs before the deadline; fresh continuation costs after the deadline factor with its bad event |
+| Proved moment budget | Current global bound uses source (1.10); present checkpoint adds integrability and marginal truncation | FirstMomentFailure proves T_N E[(X-b)_+] plus a probability-weighted continuation cost; its cost lemma itself needs no spine variance/cross moment, although historical continuation applications have their own assumptions |
+
+Wang's useful order of limits relies on T_N/log N bounded: first let N grow
+at fixed b, then let b grow using integrability. Mallein's all-N reset maximum
+and its H-measurable failure event are not the same objects, and substituting
+the Wang endpoint or declaring independence of post-deadline costs would be
+an unproved change of model/observation. The full historical Wang theorem
+also carries finite-spine-variance/cross-weight continuation assumptions;
+those are not automatically Mallein's general stable (1.9). No equality of
+the mechanisms or of their full hypotheses is assumed.
+
+### Candidate source-faithful next bridge, not yet formalized
+
+The original Mallein coupling already contains N independent ordinary-root
+trials. For each fixed N and horizon, let F_i be failure of root i and q=P(F_i). On the actual selected
+no-crossing event all F_i occur. Conditional on all other complete root trees,
+a finite predictable set of generation-t reads in root i still has mean cost
+E[Z] times its number of reads. With at most N such reads, integrating against
+intersection(F_j,j!=i) would give an upper bound N E[Z] q^(N-1). Filler-root
+reads have the analogous q^N bound. Summing over root labels and H generations
+would retain a polynomial prefactor against the stretched-exponential product.
+
+To turn that observation into a theorem, the *actual installed coupling's*
+read addresses must be identified, assigned to their original/filler root,
+and shown measurable with respect to that root's past plus all other roots'
+complete information. The current unconditional trajectory-field law alone
+is insufficient for this conditional factorization. Existing ordinary/strong
+branching and finite predictable-batch results should be reused for that
+precise enlarged-information bridge, not a new assumed independence premise.
+This instantiation and the resulting uniform bad-cost bound are still open;
+no first-moment full speed improvement is claimed by this checkpoint.
+
+The Wang comparison above concerns the current library's first-moment
+development of the thesis restart construction, including later proof review;
+it does not attribute every later first-moment appendix argument to the
+original May manuscript. The construction, later moment extension, and
+source-specific continuation assumptions are distinguished rather than
+asserted to be the same human proof or the same stable model.
+
+First-moment audit checkpoint verification uses unchanged public Core
+`2079106d5e4763033c525ffa618b36ef65839850`. The complete report
+`.lake/mallein-first-moment-audit-final/report.json` records every exit zero:
+11,386-job complete build (4.85 s), 61 fresh literature modules
+and 184 named reviewed-axiom checks (488.70 s), original
+result-interface checks (9.03 s), all four changed-module
+style checks (2.66 s), and four tooling tests
+(0.13 s). Total wall time is 505.37 s.
+The original-(1.10) full raw-clock theorem and all migrated cycle-mean callers
+are rechecked. The new public facts are cycle integrability and the actual
+marginal-tail cost bound, not an assumed uniform failure expectation or a
+first-moment full speed formula. No Lean source changed after verification.
+
+Core source, all dependency pins/toolchain, frozen thesis/PDF, main and the
+old preflight remain untouched; there is no Palomar registration. Four owned
+inactive compile/style logs were archived and SHA256 verified before removing
+their old paths. Net saving including archive and cleanup metadata is
+192,787 bytes. Final proof/compiler evidence, exact reproduction script,
+required caches, active worktrees, isolated upgrade records and user data remain.

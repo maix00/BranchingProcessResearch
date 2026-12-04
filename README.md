@@ -16,10 +16,11 @@ The Mallein stable-spine reproduction proves marked moving-corridor rates
 for all 0<α≤2, the actual-BRW two-sided barrier bounds corresponding to
 Theorem 3.1, and the two-sided selected-speed limit at the original increment
 clock. Under the original extreme-child square moment (1.10) and weighted
-tail assumptions, the actual speeds satisfy κ_X(log N)v_N→K>0 for minimum
-selection; the source maximum-selection velocity ν_N=-v_N satisfies
-κ_X(log N)ν_N→-K. The same actual endpoint speeds have fixed-N a.s./L¹
-convergence from every deterministic full-capacity initial population.
+tail assumptions, the minimum-selected endpoint speed u_N satisfies
+κ_X(log N)u_N→K>0. The source maximum-selected actual velocity is v_N=-u_N,
+so κ_X(log N)v_N→-K. Mallein's ν_N is the positive comparison scale, not
+that actual velocity. Fixed N and every deterministic full-capacity initial
+population have a.s./L¹ convergence of the selected minimum divided by time.
 Both sides share the derived clock/escape certificate K=-b C 2^α.
 The upper-speed direction alone is proved under the leftmost first moment.
 

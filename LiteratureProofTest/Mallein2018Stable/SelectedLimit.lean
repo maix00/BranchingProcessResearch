@@ -18,7 +18,9 @@ import LiteratureProofTest.Mallein2018Stable.Lemmas.Selection.Law
   lower directions under the original extreme square moment (1.10). Actual
   endpoint speeds have fixed-N a.s./L1 convergence for every deterministic
   full-capacity initial vector, and κ_X(log N)v_N tends to one certified K>0.
-  The reflected source sign gives κ_X(log N)(-v_N) -> -K.
+  The reflected source sign gives κ_X(log N)(-v_N) -> -K. Here v_N
+  denotes this header's minimum-selected speed; the paper denotes its actual
+  maximum-selected speed by v_N and reserves ν_N for a positive comparison scale.
 
 B. Mallein, *N-branching random walk with α-stable spine*,
 arXiv:1503.03762v2 Theorem 1.1, §4.3–4.4. The two clock constants agree by
@@ -28,6 +30,8 @@ Actual fixed-N speeds agree by uniqueness on the same original field law.
 K=-b*C*2^α retains the actual clock and escape-rate certificates. No printed
 limiting-law/absolute-root calibration is assumed or asserted by this raw-clock
 statement, and no first-moment weakening of (1.10) is claimed.
+Fixed-N L1 convergence concerns the minimum endpoint divided by n as n -> infinity.
+It is not a joint N/n scaling limit or an all-rank assertion from source Lemma 4.4.
 -/
 @[expose] public section
 namespace LiteratureProofTest.Mallein2018Stable.SelectedLimit

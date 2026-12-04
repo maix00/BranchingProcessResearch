@@ -459,3 +459,37 @@ For a printed multiplier r_N, sufficient separate calibration would identify
 r_N/kappa_X(log N)->r>0 and the printed escape constant as r*K. These are
 source-normalization obligations, not added hypotheses of this public theorem.
 First-moment weakening of the source restart direction is still unproved.
+
+### Audit of Theorem 1.1 correspondence and first-moment investigation
+
+The source actual velocity is v_N (1.1); nu_N in sections 4.2–4.4 is its
+positive comparison scale. Earlier README/audit descriptions using nu_N for
+-speed were incorrect and are corrected. Write u_N for the formal minimum-
+selected speed, so source actual v_N=-u_N. The formal statement and its two
+limit signs did not change.
+
+For each fixed N>0 and deterministic full-capacity initial vector, the entry
+proves a.s. and L1 convergence of M_n/n as n->infinity. Separately it proves
+the deterministic N->infinity limit kappa_X(log N)*u_N->K. It does not prove
+a joint H_N,N endpoint L1 limit, a path-uniform limit, or all N particle ranks.
+Source Lemma 4.4's common all-rank speed and diameter/variational statements
+remain separate source-reproduction items. Literal printed normalization is
+still separately open. The complete explicit hypothesis table and the restart
+comparison are recorded in the audit below.
+
+`SelectedCycleFirstMoment.displacement_integrable` now proves actual cycle
+integrability from the first absolute extreme moment. For a raw StepLaw,
+existing boundary normalization plus HasLeftmostFirstMoment derive that
+hypothesis; the one-sided source assumption would be E[(-max L)_+]<infinity.
+`SelectedCycleSpeed.speed_le_cycle_mean` is weakened to this first moment,
+and all original-square-moment callers are migrated without an alias or second
+speed-comparison proof. The original main theorem still retains source (1.10).
+
+`event_integral_abs_displacement_le` proves the actual same-cycle bound
+E[|D|;A] <= H*b*P(A)+H*N*E[(|Xi_0|-b)_+] for every real b and event A,
+without event independence or a square moment. This bound alone does not give
+the needed uniform asymptotic under arbitrary L1 tails. Wang's earlier-deadline
+single-path failure estimate applies to a different endpoint/event and cannot
+be substituted into Mallein's all-N reset without a new comparison/information
+proof. A leave-one-original-root conditioning estimate is a candidate source-
+faithful next bridge, not a proved first-moment speed theorem.

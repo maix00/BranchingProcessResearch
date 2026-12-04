@@ -69,6 +69,9 @@ theorem exists_speeds_with_upper_rawClock_rate
   let _ := tiltedPotentialLaw_isProbability realPotential μ hb
   obtain ⟨K,hK,hcert,hprob⟩ := SelectedLower.exists_stretchedExponential_noCrossing_bound
     μ hb hne hsuper hDOA hStable hcdf htail horder
+  have hslot : Integrable (fun ξ : Step ℕ ℝ => |value' ξ 0|) μ := by
+    have htwo := (memLp_two_iff_integrable_sq (value'_measurable 0).aestronglyMeasurable).mpr hs
+    exact (htwo.integrable (by norm_num)).abs
   have hex (N : ℕ) : ∃ v : ℝ, ∀ hN : 0 < N,
       ∀ᵐ rows ∂generationEnvironmentLaw μ N,
         Tendsto (fun n : ℕ => (n : ℝ)⁻¹ * SelectedCycleLaw.run n rows ⟨0,hN⟩)
@@ -140,7 +143,7 @@ theorem exists_speeds_with_upper_rawClock_rate
     let slope := (1+2*ε)*(K/κ N)
     have hmean := SelectedCycleMoment.cycle_mean_ratio_le hN μ hb hne ho hs (H N) hH slope
       (by dsimp [slope]; positivity)
-    have hv := SelectedCycleSpeed.speed_le_cycle_mean hN μ hb hne ho hs (H N) hH slope
+    have hv := SelectedCycleSpeed.speed_le_cycle_mean hN μ hb hne ho hslot (H N) hH slope
       (speed N) (hspeed N hN)
     have hp' : (generationEnvironmentLaw μ N).real (SelectedFailure.failure hN (H N) slope) ≤
         Real.exp (-(N : ℝ)^δ) := by
