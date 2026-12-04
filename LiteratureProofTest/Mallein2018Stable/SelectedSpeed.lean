@@ -8,6 +8,7 @@ public import LiteratureProofTest.Mallein2018Stable.SelectedUpper
 public import LiteratureProofTest.Mallein2018Stable.SelectedMean
 public import BranchProc.Probability.BranchingRandomWalk.Step.Ordering.Spine
 import LiteratureProofTest.Mallein2018Stable.Lemmas.Selection.Scales
+import LiteratureProofTest.Mallein2018Stable.Lemmas.Selection.Law
 
 /-!
 # One side of the stable selected-speed asymptotic
@@ -85,22 +86,8 @@ theorem exists_speeds_with_lower_rawClock_rate
       (∫⁻ ξ, ∑' i, realizedPotentialWeight realPotential (-1) ξ i *
         (if R < relativeSpinalWeight realPotential (ξ,i) then 1 else 0) ∂μ) =
       ∫⁻ ξ, ∑' i, realizedPotentialWeight L.potential (-1) ξ i *
-        (if R < relativeSpinalWeight L.potential (ξ,i) then 1 else 0) ∂L.raw := by
-    let f : ℝ × ℝ≥0∞ → ℝ≥0∞ := fun p => if R < Real.log p.2.toReal+p.1 then 1 else 0
-    have hf : Measurable f := measurable_const.ite
-      (measurableSet_lt measurable_const
-        ((ENNReal.measurable_toReal.comp measurable_snd).log.add measurable_fst)) measurable_const
-    have he := congrArg (fun ν : Measure (ℝ × ℝ≥0∞) => ∫⁻ p, f p ∂ν)
-      (L.tiltedMarkedPotentialLaw_totalWeight_sortedPotentialImage (-1))
-    rw [lintegral_tiltedMarkedPotentialLaw
-      (mark := fun p : Step ℕ ℝ × ℕ => totalPotentialWeight realPotential (-1) p.1)
-      realPotential (-1) L.sortedPotentialImage
-      ((totalPotentialWeight_measurable realPotential (-1)).comp measurable_fst) hf,
-      lintegral_tiltedMarkedPotentialLaw
-      (mark := fun p : Step ℕ E × ℕ => totalPotentialWeight L.potential (-1) p.1)
-      L.potential (-1) L.raw
-      ((totalPotentialWeight_measurable L.potential (-1)).comp measurable_fst) hf] at he
-    simpa only [f,relativeSpinalWeight,logTotalPotentialWeight] using he
+        (if R < relativeSpinalWeight L.potential (ξ,i) then 1 else 0) ∂L.raw :=
+    Lemmas.Selection.relativeSpinalWeight_tail_integral_sortedPotentialImage L R
   have htailμ : Tendsto (fun R => stableScaleTime α (tiltedPotentialLaw realPotential (-1) μ) R *
       (∫⁻ ξ, ∑' i, realizedPotentialWeight realPotential (-1) ξ i *
         (if R < relativeSpinalWeight realPotential (ξ,i) then 1 else 0) ∂μ).toReal)

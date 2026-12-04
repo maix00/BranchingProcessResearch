@@ -45,7 +45,8 @@ facts are proved, rather than assuming d=1. An exact identification with
 the literal printed limiting-Y norming convention remains a separate
 source-interpretation obligation; the continuous raw-clock result does
 not assert it. No silent change of original law or limiting constant is
-made, and no claim about the article's main speed theorem follows yet.
+made. The complete actual-speed raw-clock analogue is now proved in
+SelectedLimit; exact reproduction of the printed normalization remains open.
 
 ## Numbered inventory
 
@@ -69,7 +70,7 @@ mathematical bridge is completed.
 | Lemmas 4.3–4.4, Remark 4.5 | Diameter, all-rank common speed, variational expectations | Existing first-moment left-endpoint speed is not automatically the full source diameter/all-rank/inf-sup assertion. Audit each output and source (1.10). |
 | Lemma 4.6 | Deterministic path good-time argument | Exact deterministic inequality and regression pending. |
 | Lemmas 4.7–4.8 | Selection estimates used for speed bounds | Depend on the stable branching barrier; not proved by the finite-variance endpoint theorem. |
-| Theorem 1.1 | Full stable-spine selected speed asymptotic | **Open**. No complete article coverage or general stable restart extension is claimed. |
+| Theorem 1.1 | Full stable-spine selected speed asymptotic | **Raw-clock analogue proved** in SelectedLimit under original (1.10), with a common derived K and actual fixed-N a.s./L1 velocities. Exact printed limiting-Y L* calibration remains open; complete article coverage and first-moment weakening are not claimed. |
 
 ## Completed local step: rare observations, retained transitions and returns
 
@@ -3789,3 +3790,112 @@ actual paired-field construction and its information, before any first-moment
 speed extension can be stated. No such extension is certified at this checkpoint.
 The additional IID-prefix/partition upstream candidates are outside this
 mathematical slice and are not grounds for broad renaming or rebuilding.
+
+## Common coefficient, actual velocity and two-sided limit
+
+SelectedLimit now closes the common-certificate assembly. Both directions
+use nu=tiltedPotentialLaw(L.potential,-1,L.raw) and the same B_n, alpha and
+stable limiting law. Their b witnesses are limits of the same real sequence
+kappa_nu(B_n)/n, so native limit uniqueness gives equality. The stable path
+probability measures coincide by IsStableClockProcessLaw.unitInterval_measure_eq.
+Consequently the two small-range escape specifications have the same
+probabilities at every radius and native limit uniqueness identifies C.
+Thus K=-b C 2^alpha is exactly common; no numerical inequality or unproved
+normalization convention replaces this equality.
+
+The lower direction is applied to L.sortedPotentialImage; raw sorting is not
+assumed. The original raw offspring mean, extreme square moment and tilt are
+transported to that law. The source relative-weight tail integral proof is
+shared with SelectedSpeed in the internal Lemmas/Selection/Law owner, without
+another marked law or repeated integral argument. The first moment needed by
+the established fixed-N a.s./L1 speed theorem is derived from source (1.10).
+On the same full-capacity actual-field law, the two a.s. endpoint limits at
+zero initial position have equal velocities by native uniqueness. The common
+speed retains the old theorem's a.s./L1 convergence for every deterministic
+initial full population. The order squeeze therefore yields
+
+    kappa_X(log N) v_N -> K > 0,
+    kappa_X(log N) (-v_N) -> -K.
+
+Here v_N is the library's minimum-selected velocity. The original source
+maximum-selected velocity nu_N=-v_N has the negative limiting constant; this
+sign is part of the theorem's second limit, not an informal renaming of K.
+All stable indices 0<alpha<=2 and the original square moment remain supported.
+No cross moment, original finite stable variance, additional index-one
+centering, assumed matching constant or assumed matching velocity is added.
+
+### Printed form: sufficient calibration and actual missing step
+
+Let r_N denote the multiplier in the literal printed formulation. From the
+proved raw-clock limit, a separately proved ratio
+r_N/kappa_X(log N)->r>0 would give r_N*nu_N -> -r*K. To print the source
+constant C_*, one must additionally identify its actual normalization with
+C_*=r*K. When r_N=kappa_X(log N) this reduces to r=1 and C_*=K; neither is
+silently inferred from similar notation. The source (1.6) uses a truncated
+moment of the limiting stable Y, whereas kappa_X uses the original tilted
+increment X. Their ratio/calibration and (1.7)'s inverse/small-root convention
+remain separate, previously documented obligations. No conditional printed
+statement or assumed ratio is added to the public theorem. Independent source
+normalization review can now address this exact residual without redoing
+the two-sided probability or speed proof. Complete article coverage and a
+first-moment replacement of (1.10) are still not claimed.
+
+### Independent normalization review: guardrails and calibrated route
+
+Independent review of v2 (1.6), (1.7), (3.3)–(3.6) and (1.11) confirms the
+source uses the limiting Y in its printed L*, whereas the general increment
+slowly-varying correction tracks X. This is a normalization obligation, not
+by itself a counterexample to the source theorem. In the Gaussian example a
+printed limiting variance tau² can be self-consistent with tau⁴=sigma_X²;
+a mismatch against a separately chosen standard normal is not a universal
+contradiction and is not used here.
+
+Truncated second moments of X may jump or vanish near zero. Regular variation
+does not supply eventual strict monotonicity. An infimum over all exact roots
+need not select a diverging inverse branch: for Gaussian limiting Y,
+V_Y(x) is of order x³ at zero and kappa_Y(x)=x²/V_Y(x) is of order 1/x
+there. Neither continuity, existence of exact roots, nor a diverging root
+selected by the printed global infimum is assumed by our theorem.
+
+A sufficient calibrated route uses the actual positive tail clock kappa_X,
+a diverging asymptotic inverse a_n with n/(a_n*kappa_X(a_n))->1, the stable
+limit calibrated to that actual clock, and the positive escape constant for
+an interval of radius 1/2 (full width one). For c>0, time change Y_(ct) multiplies
+that constant by c; spatial scaling cY multiplies it by c^alpha. Thus the
+actual b and the halfwidth-one C in our certificate yield precisely
+K=-b*C*2^alpha. This identifies what a source-specific calibration must prove;
+we do not silently set b=1, reuse a near-zero root, or claim that such an
+inverse has already been constructed from the literal print convention.
+
+For m=lambda*(log N)*kappa_X(log N), a correctly calibrated diverging inverse
+would have a_m asymptotic to lambda^(1/(alpha+1))*log N. Consequently the
+ratio of C_* a_m/m to C_*/kappa_X(log N) tends to
+lambda^(-alpha/(alpha+1)), not one for arbitrary fixed lambda. This supports
+the already proved sufficiently-large-fixed-lambda use of the source (3.5)
+route. It does not establish the literal blanket arbitrary-lambda assertion,
+nor prove that assertion false. The raw-clock theorem and its proof need none
+of these unverified print identifications. No additional normalization theorem
+or assumed calibration is added to the Lean statement in this checkpoint.
+
+Common-limit checkpoint validation uses unchanged public Core
+`2079106d5e4763033c525ffa618b36ef65839850`, with no dependency, toolchain,
+local-path override or Core source change. The complete Research report
+`.lake/mallein-speed-limit-final/report.json` records all exits zero:
+11,384-job complete build (8.11 s), 60 fresh literature modules and 182
+named reviewed-axiom checks (340.48 s), actual result-interface checks
+(11.54 s), all three changed-module style checks (3.58 s), and four tooling
+tests (0.20 s); total wall time 363.90 s.
+The latest Core 205-test acceptance remains valid for its unchanged pinned
+tree. Source review limitations are exactly the printed-calibration and
+remaining article obligations above, not missing common-K or common-speed
+inputs. No Lean source changed after the completed final verification.
+
+Three owned inactive compile/style logs were SHA256 verified inside an archive
+before their scratch paths were removed. Net saving after archive and cleanup
+metadata is 76,075 bytes. Final compiler evidence, full reproduction script,
+dependency pins/caches, active worktrees, isolated upgrade evidence and user
+data remain. No thesis/PDF, main, old preflight, other repository or Palomar
+registration changed. The next mathematical extension to review is the
+first-moment restart question, separately from this closed original-(1.10)
+raw-clock theorem. The pending piFinset candidate remains a later coherent
+Core maintenance slice, not part of the source speed proof.

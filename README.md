@@ -12,29 +12,21 @@ python3 scripts/check.py --output-dir .lake/research-checks
 python3 scripts/check-result-interface.py
 ```
 
-The Mallein stable-spine reproduction includes marked moving-corridor rates
-for all 0<α≤2 and the actual-BRW two-sided barrier bounds corresponding to
-Theorem 3.1 at the explicit original increment clock. The positive entrance
-box, exact floor prefix, global mark cutoff, actual moments and Remark 3.2
-large-time actual-BRW probability bounds are proved, including exact
-capacity-clock polynomial bounds. Critical-scale existence is derived.
-The actual fixed-N a.s./L¹ speeds and the raw-clock upper-speed direction
-(right selection), with explicit clock/escape constant, are proved for all
-0<α≤2 under the weighted tail and leftmost first moment. A bounded
-supercritical growth subfamily and its strict deadline budget are
-also proved, together with the actual ordinary survival/fresh-growth product
-and the absorbed population terminal non-overflow bound exp(-N*p*rho_m)
-from N independent original roots.
-Core's existing coupled trajectory now supports a strict full-slice comparison
-through first overflow for finite causal auxiliary populations. The actual all-time no-crossing bound exp(-N^delta) is proved for every
-sufficiently large fixed deadline multiplier at the raw stable clock. The
-original restart now gives an actual finite-N speed budget under the source
-extreme-child square moment, with exact failure-law transfer and joint cycle
-IID. Its stable-scale error now vanishes and the original-square-moment
-lower-speed direction is proved for actual field endpoints at the certified
-raw clock. Common-certificate full-limit assembly and printed-clock
-calibration remain distinct remaining tasks; see [the status index](FORMALIZATION_CHECKLIST.md) and
-[source audit](docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md).
+The Mallein stable-spine reproduction proves marked moving-corridor rates
+for all 0<α≤2, the actual-BRW two-sided barrier bounds corresponding to
+Theorem 3.1, and the two-sided selected-speed limit at the original increment
+clock. Under the original extreme-child square moment (1.10) and weighted
+tail assumptions, the actual speeds satisfy κ_X(log N)v_N→K>0 for minimum
+selection; the source maximum-selection velocity ν_N=-v_N satisfies
+κ_X(log N)ν_N→-K. The same actual endpoint speeds have fixed-N a.s./L¹
+convergence from every deterministic full-capacity initial population.
+Both sides share the derived clock/escape certificate K=-b C 2^α.
+The upper-speed direction alone is proved under the leftmost first moment.
+
+Printed limiting-law clock calibration and a first-moment version of the
+full limit remain open. Exact assumptions, source-number correspondence and
+remaining article obligations are in the [status index](FORMALIZATION_CHECKLIST.md)
+and [source audit](docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md).
 
 The N-BRW leftmost-position L¹ limit and speed asymptotic share one independent
 Challenge/Solution/Comparator interface in `Results/NBranchingRandomWalk/`.

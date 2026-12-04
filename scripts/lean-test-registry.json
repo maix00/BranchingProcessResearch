@@ -502,6 +502,12 @@
       "declarations": [
         "LiteratureProofTest.Mallein2018Stable.SelectedLowerSpeed.exists_speeds_with_upper_rawClock_rate"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedLimit.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedLimit.exists_speeds_with_rawClock_limit"
+      ]
     }
   }
 }

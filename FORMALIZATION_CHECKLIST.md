@@ -432,3 +432,30 @@ certificate and calibrating the exact printed normalization remain distinct
 from this source lower direction. Fixed-N L1 existence was already proved
 by the existing selection entry and is not reproved by the restart argument.
 First-moment weakening of this lower direction is still unproved.
+
+### Mallein v2 Theorem 1.1: one common raw-clock speed limit
+
+`SelectedLimit.exists_speeds_with_rawClock_limit` now identifies the two
+one-sided constants and velocities, and proves the complete raw-clock limit
+kappa_X(log N)*v_N -> K>0 and its source-sign form
+kappa_X(log N)*(-v_N) -> -K. Its raw StepLaw hypothesis is the actual
+ordered-extreme square moment (1.10); sortedness of the raw law is not an
+assumption. Sorting/projection preserves the offspring mean, boundary
+identity, tilted law and source (1.9) tail, and transports the square moment.
+The first moment used for fixed-N a.s./L1 existence is derived from it.
+The result includes those original-field convergences for every deterministic
+full-capacity initial vector.
+
+Clock-limit uniqueness gives the same b. Existing unit-interval stable path-law
+uniqueness gives the same law, hence escape-limit uniqueness gives the same C
+and K=-b*C*2^alpha. A.s. uniqueness on the same actual field gives the same
+v_N for both bounds. Neither constant matching nor speed matching is an input.
+The common source-(1.9) integral transport is extracted to the internal
+Lemmas/Selection/Law module and reused by the old and new entries.
+
+Still open is the literal printed limiting-Y L* convention, including (1.7)
+inverse/small-root calibration. No printed form is exported without that proof.
+For a printed multiplier r_N, sufficient separate calibration would identify
+r_N/kappa_X(log N)->r>0 and the printed escape constant as r*K. These are
+source-normalization obligations, not added hypotheses of this public theorem.
+First-moment weakening of the source restart direction is still unproved.
