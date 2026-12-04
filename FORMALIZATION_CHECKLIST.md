@@ -335,7 +335,10 @@ finite causal auxiliary populations. The existing guarded finite-slice line-kill
 actual surviving/growth path family, with strict positions at every positive
 generation. `Absorbed.exists_capacity_failure_bound` proves the independent-root
 terminal non-overflow bound exp(-N*p*rho_m), using only a.e. finite original
-exponential weight to remove the guard. Still open: transfer to the actual
-N-selected all-time event, stable-scale probability assembly and restart lower speed. The arbitrary-lambda source assertion
+exponential weight to remove the guard. `SelectedLower.lean` now transfers the original full-path no-crossing event
+through the same product-law installed trajectory and derives exp(-N^delta)
+for every sufficiently large fixed lambda at the original stable clock.
+First overflow is compared in its own generation with strict whole-slice
+inequalities, including ties. Still open: the subsequent restart lower speed. The arbitrary-lambda source assertion
 and printed normalization remain separately audited. No lower-speed
 completion or first-moment replacement for its squared-moment step is claimed.

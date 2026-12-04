@@ -26,9 +26,9 @@ also proved, together with the actual ordinary survival/fresh-growth product
 and the absorbed population terminal non-overflow bound exp(-N*p*rho_m)
 from N independent original roots.
 Core's existing coupled trajectory now supports a strict full-slice comparison
-through first overflow for finite causal auxiliary populations. The opposite
-speed bound still requires the unrestricted all-time probability assembly
-and restart; printed-clock/tail-prefactor calibration remains open; see [the status index](FORMALIZATION_CHECKLIST.md) and
+through first overflow for finite causal auxiliary populations. The actual all-time no-crossing bound exp(-N^delta) is proved for every
+sufficiently large fixed deadline multiplier at the raw stable clock. The
+opposite speed bound still requires the source restart argument; printed-clock/tail-prefactor calibration remains open; see [the status index](FORMALIZATION_CHECKLIST.md) and
 [source audit](docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md).
 
 The N-BRW leftmost-position L¹ limit and speed asymptotic share one independent

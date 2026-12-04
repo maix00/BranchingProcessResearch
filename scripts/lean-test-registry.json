@@ -399,6 +399,16 @@
         "LiteratureProofTest.Mallein2018Stable.Absorbed.position_lt_of_mem",
         "LiteratureProofTest.Mallein2018Stable.Absorbed.exists_capacity_failure_bound"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedLower.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedLower.noCrossing",
+        "LiteratureProofTest.Mallein2018Stable.SelectedLower.measurableSet_noCrossing",
+        "LiteratureProofTest.Mallein2018Stable.SelectedLower.measure_noCrossing_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedLower.exists_growth_failure_bound",
+        "LiteratureProofTest.Mallein2018Stable.SelectedLower.exists_stretchedExponential_noCrossing_bound"
+      ]
     }
   }
 }

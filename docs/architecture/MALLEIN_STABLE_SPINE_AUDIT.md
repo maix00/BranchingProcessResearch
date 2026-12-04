@@ -3390,3 +3390,67 @@ zero: the 11,354-job build (20.92 s), 51 fresh literature modules and
 measurements, not clean-build benchmarks. Final compilation uses the public
 fixed Core checkout without a local LEAN_PATH override. No other dependency
 revision changes; no sorry/new axiom, frozen thesis/PDF or main edit.
+
+
+## Lemma 4.8 actual full-path comparison and raw-clock assembly
+
+`SelectedLower.lean` closes the actual selected-trajectory event and the
+speed-sufficient large-fixed-lambda probability estimate. It uses the existing
+rank-installed coupled field V with exactly the original full product path
+law; it adds no selected population recursion or alternative probability law.
+The existing absorbed process is pulled back to the left copy. Both initial
+slices consist of exactly N roots at zero. At the first absorbed overflow,
+there are more than N actual retained particles strictly below c*j. The
+established strict whole-slice comparison applies through that generation,
+so every actual N-selected particle is strictly below c*j. This contradicts
+the measurable no-crossing event (at every j<=H some selected particle is
+at or above c*j). The first overflow cannot occur at generation zero. The
+argument handles ties and requires only a.e. finite original exponential
+weight; left local finiteness is derived, not separately assumed.
+
+After exact path-law transfer, terminal non-overflow and the preceding
+independent-root bound give exp(-N*p*rho_m). No moment condition is used in
+this finite-time comparison/amplification. The definition also treats N=0;
+no-crossing is then empty at time zero. Source applications use positive N.
+The canonical decidable equality induced by the specified node order is used
+consistently; no alternative selection on a different equality instance is
+silently substituted.
+
+For the stable assembly, keep the same certified clock kappa and
+K=-b*C*2^alpha>0. Given epsilon>0 take s=(1+epsilon)K and
+r=(K/s)^(1/alpha)<1. Set eta=(1-r)/4 and delta=1-r-2eta>0.
+The existing ordinary survival theorem gives rho_m>=N^(-r-eta), uniformly
+beyond one N threshold at m=floor((lambda/2)log(N)kappa(log(N))).
+The positive growth constant p is eventually at least N^(-eta).
+Consequently N*p*rho_m>=N^delta. The established growth-deadline theorem
+supplies one lambda0>0 so that every fixed lambda>lambda0 admits the exact
+q=floor(gamma log N), m+q<=floor(lambda log(N)kappa(log(N))) and strict
+M*q<epsilon*(K/kappa(log(N)))*m. The comparison therefore proves
+
+    P(no strict full-slice crossing by that deadline)
+      <= exp(-N^delta)
+
+below the line (1+2epsilon)K*j/kappa(log(N)). All eventual bounds use one
+common N threshold. No second/cross/family moment is added; the hypotheses
+are the source normalization, nonempty/supercritical offspring, stable
+attraction, two-sided limit and weighted tail. This is the sufficiently large
+fixed-lambda version needed for velocity, not a proof of the source's literal
+arbitrary-lambda claim. The printed normalization questions remain separate.
+
+The subsequent renewal/restart speed lower bound is not yet proved. Its
+true failure remains {tau>m}, while tau=m is success; the original squared
+one-step extreme moment and its bad-event expectation penalty must next be
+connected to an actual selected-process restart. No first-moment weakening
+or full article completion is claimed here.
+
+
+Validation: Research remains pinned to public Core
+`a8ed86b239a5562700d5cd4fcdbb0dc910f9f979`; the isolated 4.36.0 upgrade is
+not part of this mathematical checkpoint. `.lake/mallein-selected-lower-final/report.json`
+records every step exiting zero: 11,358-job complete build (14.87 s),
+52 fresh literature modules / 123 named axiom audits,
+original-model result-interface checks, changed-module Mathlib style and four
+tooling tests. The complete check wall time was 348.93 s.
+Final checks use the exact public Core checkout and no LEAN_PATH override.
+No new axiom/sorry, original moment strengthening, frozen thesis/PDF or main
+edit is introduced. Only this factual paragraph follows the checks.
