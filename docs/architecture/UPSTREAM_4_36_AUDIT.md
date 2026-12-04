@@ -33,3 +33,10 @@ is an isolated upgrade candidate, not a main merge or completion of Mallein
 Lemma 4.8. The actual N-selected all-time event, stable-clock assembly and
 restart lower speed remain the next mathematical obligations. Frozen thesis,
 PDFs and the accepted mathematical branch are untouched.
+
+A subsequent idle, explicitly warmed alternating performance recheck is
+recorded in Core audit commit `07184e00653427873265eca377dfee3ceaeb034d`
+([exact report](https://github.com/maix00/BranchingProcess/blob/07184e00653427873265eca377dfee3ceaeb034d/docs/development/UPSTREAM_4_36_AUDIT.md)).
+This is a documentation-only Core follow-up; the verified library dependency
+remains pinned to `5e2c3de49bcf400ff6cd6a59de32814a6c348b09`.
+No mathematical source or dependency changed after the complete checks.
