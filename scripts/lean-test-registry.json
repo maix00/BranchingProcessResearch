@@ -331,6 +331,12 @@
         "LiteratureProofTest.Mallein2018Stable.RemarkScale.polynomial_slack",
         "LiteratureProofTest.Mallein2018Stable.RemarkScale.gaussian_unit_clock_forces_unit_variance"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/BarrierTimeChange.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.BarrierTimeChange.exists_eventually_largeTime_survival_bounds"
+      ]
     }
   }
 }

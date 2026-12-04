@@ -2680,3 +2680,101 @@ requirements. This realization is also an analytical audit, not yet a new
 formalized example or a counterexample to the correctly normalized speed law.
 
 Research final report `.lake/mallein-remark-scale-final/report.json`: full build (11,314 jobs), 41 fresh source modules with 100 registered declaration axiom audits, native result-interface checks, changed-module Mathlib style and four tooling tests all exit 0. Only the standard reviewed axioms are used. Proofs were fixed during final verification; this factual record and analytical source audit are documentation, not additional Lean-verified claims.
+
+## 2026-12-04: actual probability assembly for raw-clock Remark 3.2
+
+`BarrierTimeChange.exists_eventually_largeTime_survival_bounds` now closes
+the actual-BRW large-time probability step. The hypotheses are the original
+raw marked offspring probability law, exponential normalization, zero-center
+attraction of the actual tilted increment law to a two-sided alpha-stable
+limit, and the explicitly increment-clock weighted tail. No positive-box,
+variance, cross moment, finite-family, norming-ratio or probability-envelope
+hypothesis is added. All 0<alpha<=2 are covered by the existing attraction API.
+
+It returns one common tuple d>0,P,C with the actual clock/escape properties;
+write K=-d*C*2^alpha>0. For every s>0 and epsilon>0 there is h0>0 such that
+for every fixed h>h0, every a_n→infinity with a_n*kappa_X(a_n)/n→1, and
+every integer H_n with H_n/n→h, eventually
+
+    exp((-(K/s)^(1/alpha)-epsilon)*a_n)
+      <= P(original BRW path up to H_n stays below (s*a_n/n)*j)
+      <= exp((-(K/s)^(1/alpha)+epsilon)*a_n).
+
+The h0 choice is independent of the sequence a and the integer horizon
+approximation; the eventual n threshold may depend on these objects and h.
+This is the quantified original-clock form of source (3.6), including the
+original terminal generation. Taking s=K gives exponent -1. Taking s=(1-d)K
+or s=(1+d)K gives the distinct exponents needed by §4. The no-atoms and extra
+centering issues at index one are not reintroduced. H_n=floor(h*n) is a
+special case of the already proved general horizon-ratio hypothesis.
+
+### Proof correspondence and finite parameters
+
+The existing source Lemma 3.3 upper and Lemma 3.4 lower are used under the
+same d,P,C, with the original physical offspringFieldLaw and its actual
+hasPathHistoryIn event. No replacement scalar event, tree law or new coupling
+is defined. The critical-scale ratio gives b=h^(1/(alpha+1)); the effective
+slope at generation H_n tends to s*h/b. Strict fixed slopes lo<s*h/b<up
+therefore sandwich the actual event. This step is proved as set inclusion
+for all ancestral indices j, rather than treating close slopes as equal.
+
+Both original estimates are evaluated at H_n by an actual composition with
+H_n→infinity. Exponent products a_(H_n)/a_n are then bounded at one common
+threshold, retaining the integer rounding and all root-to-terminal constraints.
+
+Here is the explicit choice on the same source critical-width curve. Set
+r=(K/s)^(1/alpha), e=min(epsilon,r), gamma=r-e/2 and L=r+e/2. For b as above,
+
+    w=gamma/b,
+    lo=K*(L/b)^(-alpha),
+    up=K*w^(-alpha)-w/(alpha+1).
+
+The upper curve is exactly the same shrinking-width root equation used in
+Lemma 3.3. Since D=K/gamma^alpha-s>0, one may take
+
+    h0=gamma/((alpha+1)*D)+1.
+
+Then lo<s*h/b<up, the lower normalized cost is
+b*(K/lo)^(1/alpha)=L, and the upper normalized width is b*w=gamma.
+Applying the source estimates with an arbitrarily small inner error and
+reserving the remaining e/2 for the a_(H_n)/a_n comparison gives the displayed
+bounds. This is an explicit parameter choice in the original upper/lower
+curve argument, not an alternate probabilistic proof. It removes the need
+to assert continuity of an unspecified inverse/root selection.
+
+This source module proves the actual probability assembly, rather than only
+the deterministic scale lemmas from the preceding checkpoint. It does not
+separately expose the exact finite-theta coefficient in printed (3.5), and
+it does not declare literal (1.6)/(1.7) or its tail-prefactor calibration fixed.
+The correctness boundaries of the exact-root formula and printed Y/X pair
+remain those audited above.
+
+### §4 continuation boundary
+
+The new theorem provides actual ordinary-BRW block probabilities for slopes
+on either side of K. The next selected-process step must still identify the
+actual raw N-selection law, use the existing causal population comparison,
+and perform the N*generation candidate union bound. The corrected independent
+slope/polynomial slack of Lemma 4.7 remains required. The countably indexed
+raw offspring and locally sorted StepLaw already share their actual trajectory
+law in Core; no new tree-address permutation is needed.
+
+Fixed-N speed exists in the Core under normalization, nonempty offspring,
+supercriticality and leftmost positive first moment; it does not require a
+finite spinal variance. The source (1.10) gives the needed physical first
+moment after reflection. However, an independent source §4.4 reproduction
+must still follow its Kingman/diameter and initial-cloud comparison, or clearly
+state which primitive Core results are shared. Calling a completed finite-
+variance logarithmic speed theorem would neither reproduce that proof nor
+cover all stable indices. This checkpoint does not make that substitution.
+
+A further deterministic obligation for capacity-indexed §4 rates is choosing
+an actual asymptotic large inverse of x*kappa_X(x), or giving a direct
+arbitrary-spatial-scale version. The above theorem takes any genuinely
+critical sequence and proves its probability statement; no existence of the
+literal exact-root infimum is assumed or certified. That inverse-existence
+bridge, capacity-clock reindexing, fixed-N source reproduction and selected
+speed assembly remain explicit implementation tasks, not additional model
+hypotheses inserted to claim completion.
+
+Verification of the critical-sequence-relative actual probability checkpoint: `.lake/mallein-barrier-timechange-final/report.json` records build (11,316 jobs), 42 fresh source modules with 101 registered declaration axiom audits, native result checks, changed-module Mathlib style and four tooling tests all exit 0. An initial style pass exposed a pre-existing line break before a semicolon in RemarkScale; it was corrected, freshly compiled and the full final run passed. Proofs were fixed during final verification.

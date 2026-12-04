@@ -51,8 +51,7 @@ theorem inverse_width_asymptotic {I : Type*} {l : Filter I}
   filter_upwards [hw,hc] with i hi hc
   rw [Real.rpow_neg hi.le] at hc
   rw [hc,Real.rpow_add hi,Real.rpow_one]
-  field_simp
-  ; ring
+  field_simp; ring
 
 /-- Time changes, including floor(t*n), act on the actual critical scale.
 There is no new regular-variation assumption on the chosen sequence a. -/
