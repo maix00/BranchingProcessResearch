@@ -6,6 +6,7 @@ Authors: WANG Yiyang
 module
 public import LiteratureProofTest.Mallein2018Stable.BarrierBounds
 public import LiteratureProofTest.Mallein2018Stable.RemarkScale
+import Mathlib.Order.Filter.AtTopBot.Ring
 
 /-!
 # Actual barrier probabilities at a changed time
@@ -13,11 +14,11 @@ public import LiteratureProofTest.Mallein2018Stable.RemarkScale
 ## Public declarations
 
 * `LiteratureProofTest.Mallein2018Stable.BarrierTimeChange.exists_eventually_largeTime_survival_bounds`:
-  for every s>0, the actual raw BRW probability at H_n/n→h is ultimately
-  between exp((−(K/s)^(1/α)−ε)a_n) and exp((−(K/s)^(1/α)+ε)a_n),
-  for every sufficiently large fixed h. Here a_n κ_X(a_n)/n→1 and
-  K=−d C 2^α uses one actual clock/escape tuple. No norming or time change
-  of the random BRW itself is introduced.
+  for every s>0, arbitrary spatial scale L_n→∞, slopes v_n κ_X(L_n)→s,
+  and H_n/(L_n κ_X(L_n))→h with h sufficiently large, the actual raw BRW
+  probability is ultimately between exp((−(K/s)^(1/α)−ε)L_n) and
+  exp((−(K/s)^(1/α)+ε)L_n), K=−d C 2^α. The auxiliary critical sequence
+  is constructed from the original attraction, not supplied as a hypothesis.
 
 The original BRW event, rather than a scalar walk or replacement tree, is
 compared with the fixed-slope estimates at the actual integer horizon.
@@ -52,26 +53,26 @@ private theorem slope_mono {E : Type*} [MeasurableSpace E]
 
 private theorem changed_time_bounds {E : Type*} [MeasurableSpace E]
     (φ : Potential E) (μ : Measure (Step ℕ E))
-    {a : ℕ → ℝ} {H : ℕ → ℕ} {h b s lo up u w : ℝ}
-    (ha : Tendsto a atTop atTop) (hHtop : Tendsto H atTop atTop)
-    (hb : 0 < b) (hRatio : Tendsto (fun n => a (H n)/a n) atTop (𝓝 b))
-    (hH : Tendsto (fun n => (H n : ℝ)/n) atTop (𝓝 h))
-    (hlo : lo < s*h/b) (hup : s*h/b < up)
+    {reference scale slope : ℕ → ℝ} {H : ℕ → ℕ} {b c lo up u w : ℝ}
+    (ha : Tendsto scale atTop atTop) (href : Tendsto reference atTop atTop) (hHtop : Tendsto H atTop atTop)
+    (hb : 0 < b) (hRatio : Tendsto (fun n => reference (H n)/scale n) atTop (𝓝 b))
+    (hcoeff : Tendsto (fun n => slope n*(H n : ℝ)/reference (H n)) atTop (𝓝 c))
+    (hlo : lo < c) (hup : c < up)
     (hLower : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop,
-      ENNReal.ofReal (Real.exp (-(u+ε)*a n)) ≤
+      ENNReal.ofReal (Real.exp (-(u+ε)*reference n)) ≤
         offspringFieldLaw μ (hasPathHistoryIn φ n 0
-          {p | ∀ j : Fin (n+1), p j ≤ (lo*a n/n)*j}))
+          {p | ∀ j : Fin (n+1), p j ≤ (lo*reference n/n)*j}))
     (hUpper : ∀ ε : ℝ, 0 < ε → ∀ᶠ n in atTop,
       offspringFieldLaw μ (hasPathHistoryIn φ n 0
-          {p | ∀ j : Fin (n+1), p j ≤ (up*a n/n)*j}) ≤
-        ENNReal.ofReal (Real.exp ((-w+ε)*a n)))
+          {p | ∀ j : Fin (n+1), p j ≤ (up*reference n/n)*j}) ≤
+        ENNReal.ofReal (Real.exp ((-w+ε)*reference n)))
     {ε : ℝ} (hε : 0 < ε) : ∀ᶠ n in atTop,
-      ENNReal.ofReal (Real.exp ((-u*b-ε)*a n)) ≤
+      ENNReal.ofReal (Real.exp ((-u*b-ε)*scale n)) ≤
         offspringFieldLaw μ (hasPathHistoryIn φ (H n) 0
-          {p | ∀ j : Fin (H n+1), p j ≤ (s*a n/n)*j}) ∧
+          {p | ∀ j : Fin (H n+1), p j ≤ slope n*j}) ∧
       offspringFieldLaw μ (hasPathHistoryIn φ (H n) 0
-          {p | ∀ j : Fin (H n+1), p j ≤ (s*a n/n)*j}) ≤
-        ENNReal.ofReal (Real.exp ((-w*b+ε)*a n)) := by
+          {p | ∀ j : Fin (H n+1), p j ≤ slope n*j}) ≤
+        ENNReal.ofReal (Real.exp ((-w*b+ε)*scale n)) := by
   let ζ := ε/(2*(b+1))
   have hζ : 0 < ζ := by dsimp [ζ]; positivity
   have hζb : ζ*b < ε := by
@@ -80,31 +81,29 @@ private theorem changed_time_bounds {E : Type*} [MeasurableSpace E]
     rw [div_mul_eq_mul_div]
     apply (div_lt_iff₀ hd).2
     nlinarith
-  have hcoeff := (hH.const_mul s).div hRatio hb.ne'
-  have hlowExp : Tendsto (fun n => (-(u+ζ))*(a (H n)/a n)) atTop
+  have hlowExp : Tendsto (fun n => (-(u+ζ))*(reference (H n)/scale n)) atTop
       (𝓝 ((-(u+ζ))*b)) := hRatio.const_mul (-(u+ζ))
-  have hupExp : Tendsto (fun n => (-w+ζ)*(a (H n)/a n)) atTop
+  have hupExp : Tendsto (fun n => (-w+ζ)*(reference (H n)/scale n)) atTop
       (𝓝 ((-w+ζ)*b)) := hRatio.const_mul (-w+ζ)
   filter_upwards [hHtop.eventually (hLower ζ hζ),
     hHtop.eventually (hUpper ζ hζ),
     hcoeff.eventually (lt_mem_nhds hlo),hcoeff.eventually (gt_mem_nhds hup),
     hlowExp.eventually (lt_mem_nhds (show -u*b-ε < (-(u+ζ))*b by nlinarith)),
     hupExp.eventually (gt_mem_nhds (show (-w+ζ)*b < -w*b+ε by nlinarith)),
-    ha.eventually_gt_atTop 0,(ha.comp hHtop).eventually_gt_atTop 0,
-    hHtop.eventually_gt_atTop 0,eventually_gt_atTop (0 : ℕ)]
-    with n hL hU hcL hcU heL heU han haH hHn hn
-  change 0 < a (H n) at haH
-  change lo < s*((H n : ℝ)/n)/(a (H n)/a n) at hcL
-  change s*((H n : ℝ)/n)/(a (H n)/a n) < up at hcU
+    ha.eventually_gt_atTop 0,(href.comp hHtop).eventually_gt_atTop 0,
+    hHtop.eventually_gt_atTop 0]
+    with n hL hU hcL hcU heL heU han haH hHn
+  change 0 < reference (H n) at haH
+  change lo < slope n*(H n : ℝ)/reference (H n) at hcL
+  change slope n*(H n : ℝ)/reference (H n) < up at hcU
   have hHpos : (0 : ℝ)<H n := by exact_mod_cast hHn
-  have hnpos : (0 : ℝ)<n := by exact_mod_cast hn
-  have hform : (s*((H n : ℝ)/n)/(a (H n)/a n))*(a (H n)/(H n))=s*a n/n := by
-    field_simp [haH.ne',han.ne',hHpos.ne',hnpos.ne']
-  have hsL : lo*a (H n)/(H n) ≤ s*a n/n := by
+  have hform : (slope n*(H n : ℝ)/reference (H n))*(reference (H n)/(H n))=slope n := by
+    field_simp
+  have hsL : lo*reference (H n)/(H n) ≤ slope n := by
     have h := mul_le_mul_of_nonneg_right hcL.le (div_nonneg haH.le hHpos.le)
     rw [hform] at h
     simpa only [mul_div_assoc] using h
-  have hsU : s*a n/n ≤ up*a (H n)/(H n) := by
+  have hsU : slope n ≤ up*reference (H n)/(H n) := by
     have h := mul_le_mul_of_nonneg_right hcU.le (div_nonneg haH.le hHpos.le)
     rw [hform] at h
     simpa only [mul_div_assoc] using h
@@ -212,7 +211,7 @@ private theorem slope_parameters {α K s e : ℝ} (hα : 0 < α) (hK : 0 < K) (h
 
 /-- Original-increment-clock, actual-BRW quantitative form of Mallein v2
 Remark 3.2 (3.6). The outer large-time threshold is independent of the
-chosen critical sequence and of the integer horizon approximation. -/
+spatial/slope sequences and integer horizon approximation. -/
 theorem exists_eventually_largeTime_survival_bounds
     {E : Type*} [MeasurableSpace E]
     (φ : Potential E) (μ : Measure (Step ℕ E)) [IsProbabilityMeasure μ]
@@ -231,15 +230,17 @@ theorem exists_eventually_largeTime_survival_bounds
         ∃ C : ℝ, HasStableProcessEscapeRate α limit (P : Measure _) C ∧
           ∀ s : ℝ, 0 < s → ∀ ε : ℝ, 0 < ε → ∃ h₀ : ℝ, 0 < h₀ ∧ ∀ h : ℝ, h₀ < h →
             ∀ (scale : ℕ → ℝ), Tendsto scale atTop atTop →
-              Tendsto (fun n => scale n*stableScaleTime α (tiltedPotentialLaw φ (-1) μ)
-                (scale n)/n) atTop (𝓝 1) →
-              ∀ H : ℕ → ℕ, Tendsto (fun n => (H n : ℝ)/n) atTop (𝓝 h) →
-                ∀ᶠ n in atTop,
+              ∀ speed : ℕ → ℝ,
+                Tendsto (fun n => speed n*stableScaleTime α (tiltedPotentialLaw φ (-1) μ)
+                  (scale n)) atTop (𝓝 s) →
+              ∀ H : ℕ → ℕ, Tendsto (fun n => (H n : ℝ)/
+                (scale n*stableScaleTime α (tiltedPotentialLaw φ (-1) μ) (scale n)))
+                  atTop (𝓝 h) → ∀ᶠ n in atTop,
                   ENNReal.ofReal (Real.exp ((-(((-d*C*2^α)/s)^(1/α))-ε)*scale n)) ≤
                     offspringFieldLaw μ (hasPathHistoryIn φ (H n) 0
-                      {p | ∀ j : Fin (H n+1), p j ≤ (s*scale n/n)*j}) ∧
+                      {p | ∀ j : Fin (H n+1), p j ≤ speed n*j}) ∧
                   offspringFieldLaw μ (hasPathHistoryIn φ (H n) 0
-                      {p | ∀ j : Fin (H n+1), p j ≤ (s*scale n/n)*j}) ≤
+                      {p | ∀ j : Fin (H n+1), p j ≤ speed n*j}) ≤
                     ENNReal.ofReal (Real.exp ((-(((-d*C*2^α)/s)^(1/α))+ε)*scale n)) := by
   let := tiltedPotentialLaw_isProbability φ μ hb
   obtain ⟨d,hd,hclock,P,hP,C,hEscape,hLower⟩ :=
@@ -251,6 +252,9 @@ theorem exists_eventually_largeTime_survival_bounds
     simpa only [K,neg_mul,mul_neg] using h
   have hslow := hDOA.isSlowlyVarying_stableSlowVariation_of_strictStable
     (hDOA.isStrictlyAlphaStable_of_zeroCenter hStable)
+  obtain ⟨reference,hReference,hCritical⟩ :=
+    StableScaleTime.exists_criticalScale_of_stableSlowVariation
+      hStable.alpha_pos hStable.alpha_le_two hslow
   refine ⟨d,hd,hclock,P,hP,C,hEscape,?_⟩
   intro s hs ε hε
   let r := (K/s)^(1/α)
@@ -261,31 +265,56 @@ theorem exists_eventually_largeTime_survival_bounds
   have heε : e ≤ ε := min_le_left _ _
   obtain ⟨h₀,hh₀,hParams⟩ := slope_parameters hStable.alpha_pos hK hs he he₁
   refine ⟨h₀,hh₀,?_⟩
-  intro h hh scale hscale hbalance H hH
+  intro h hh scale hscale speed hSpeed H hH
   have hhpos : 0 < h := hh₀.trans hh
   let b := h^(1/(α+1))
   have hbpos : 0 < b := Real.rpow_pos_of_pos hhpos _
   obtain ⟨lo,up,w,hlo,hup,hw,hloθ,hθup,hroot,hlcoef,hwcoef⟩ := hParams h hh
-  have hRatio := RemarkScale.critical_time_scale_ratio hStable.alpha_pos
-    hStable.alpha_le_two hhpos hslow hscale hbalance hH
-  have hHprod := hH.pos_mul_atTop hhpos tendsto_natCast_atTop_atTop
+  let κ := stableScaleTime α (tiltedPotentialLaw φ (-1) μ)
+  have hκ := (stableScaleTime_tendsto_atTop_of_stableSlowVariation
+    hStable.alpha_pos hStable.alpha_le_two hslow).comp hscale
+  have hTime : Tendsto (fun n => scale n*κ (scale n)) atTop atTop :=
+    hscale.atTop_mul_atTop₀ hκ
+  have hHprod := hH.pos_mul_atTop hhpos hTime
   have hHtop : Tendsto H atTop atTop := tendsto_natCast_atTop_iff.mp (hHprod.congr' (by
-    filter_upwards [eventually_gt_atTop (0 : ℕ)] with n hn
-    change (H n : ℝ)/n*n=(H n : ℝ)
-    exact div_mul_cancel₀ _ (by exact_mod_cast hn.ne')))
-  have hL := hLower lo hlo scale hscale hbalance
+    filter_upwards [hTime.eventually_gt_atTop 0] with n hn
+    exact div_mul_cancel₀ _ hn.ne'))
+  have hClockRatio : Tendsto (fun n =>
+      reference (H n)*κ (reference (H n))/(scale n*κ (scale n))) atTop (𝓝 h) := by
+    have hr := (hCritical.comp hHtop).mul hH
+    simp only [one_mul] at hr
+    apply hr.congr'
+    filter_upwards [hHtop.eventually_gt_atTop 0] with n hn
+    change (reference (H n)*κ (reference (H n))/(H n))*
+      ((H n : ℝ)/(scale n*κ (scale n)))=_
+    field_simp
+  have hRatio := StableScaleTime.tendsto_scale_div_of_criticalClock_ratio
+    hStable.alpha_pos hStable.alpha_le_two hhpos hslow hscale
+    (hReference.comp hHtop) hClockRatio
+  have hCoeff : Tendsto (fun n => speed n*(H n : ℝ)/reference (H n)) atTop
+      (𝓝 (s*h/b)) := by
+    have hc := (hSpeed.mul hH).div hRatio hbpos.ne'
+    apply hc.congr'
+    filter_upwards [hscale.eventually_gt_atTop 0,hκ.eventually_gt_atTop 0,
+      (hReference.comp hHtop).eventually_gt_atTop 0] with n hn hk hR
+    change 0 < κ (scale n) at hk
+    change 0 < reference (H n) at hR
+    change (speed n*κ (scale n)*((H n : ℝ)/(scale n*κ (scale n)))) /
+      (reference (H n)/scale n)=_
+    field_simp [hk.ne',hn.ne',hR.ne']
+  have hL := hLower lo hlo reference hReference hCritical
   have hU := BarrierSurvival.eventually_measure_survival_le_exp_of_critical_scale
-    φ μ hb hDOA hEscape hd hclock hup.le hw hroot scale hscale hbalance
+    φ μ hb hDOA hEscape hd hclock hup.le hw hroot reference hReference hCritical
   have hU' (ζ : ℝ) (hζ : 0 < ζ) : ∀ᶠ n in atTop,
       offspringFieldLaw μ (hasPathHistoryIn φ n 0
-          {p | ∀ j : Fin (n+1), p j ≤ (up*scale n/n)*j}) ≤
-        ENNReal.ofReal (Real.exp ((-w+ζ)*scale n)) := by
+          {p | ∀ j : Fin (n+1), p j ≤ (up*reference n/n)*j}) ≤
+        ENNReal.ofReal (Real.exp ((-w+ζ)*reference n)) := by
     have hh := hU ζ hζ
     have hform (n : ℕ) (j : Fin (n+1)) :
-        (up*scale n/n)*(j : ℝ)=scale n*(up*((j : ℝ)/n)) := by ring
+        (up*reference n/n)*(j : ℝ)=reference n*(up*((j : ℝ)/n)) := by ring
     simp_rw [hform]
     simpa only [mul_comm] using hh
-  have hbound := changed_time_bounds φ μ hscale hHtop hbpos hRatio hH
+  have hbound := changed_time_bounds φ μ hscale hReference hHtop hbpos hRatio hCoeff
     hloθ hθup hL hU' (show 0 < e/2 by positivity)
   filter_upwards [hbound,hscale.eventually_gt_atTop 0] with n hn han
   constructor

@@ -56,7 +56,12 @@ are now proved in `LiteratureProofTest/Mallein2018Stable/RemarkScale.lean`.
 The actual large-time changed-barrier probability statement is now proved in
 `BarrierTimeChange.lean`, in quantitative raw-clock form of (3.6), for any
 fixed positive slope and every H_n/n→h with sufficiently large fixed h.
-The exact finite-theta (3.5) coefficient is not separately exposed.
+The exact finite-theta (3.5) coefficient is not separately exposed. The same
+probability entry now accepts arbitrary L_n→∞, v_n*kappa_X(L_n)→s and
+H_n/(L_n*kappa_X(L_n))→h. Its auxiliary critical sequence is constructed
+from slow variation by Core's existing discrete inverse. `BarrierCapacity.lean`
+proves the actual one-root polynomial N rates at exact floor capacity-clock
+horizons; the selected-process coupling/union and speed are still open.
 The same module proves the corrected independent polynomial slack for
 Lemma 4.7 and a Gaussian clock-variance compatibility check. The source
 clock/tail-prefactor calibration and the §4.8 growth-time/vertical-margin

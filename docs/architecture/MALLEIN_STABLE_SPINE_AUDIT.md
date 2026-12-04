@@ -2778,3 +2778,134 @@ speed assembly remain explicit implementation tasks, not additional model
 hypotheses inserted to claim completion.
 
 Verification of the critical-sequence-relative actual probability checkpoint: `.lake/mallein-barrier-timechange-final/report.json` records build (11,316 jobs), 42 fresh source modules with 101 registered declaration axiom audits, native result checks, changed-module Mathlib style and four tooling tests all exit 0. An initial style pass exposed a pre-existing line break before a semicolon in RemarkScale; it was corrected, freshly compiled and the full final run passed. Proofs were fixed during final verification.
+
+## 2026-12-04: constructed critical scales and capacity-clock probabilities
+
+### Core large-inverse construction, with no duplicate inverse interface
+
+Verified public Core `4ab1ebd6b0cfab08816720a6368b5cf36e3f20f1` now supplies
+`Asymptotics.tendsto_apply_inverseScale_floor_div`. If a real sequence f_k
+tends to infinity and f_(k+1)/f_k→1, the existing integer inverse gives
+
+    g_n=inverseScale (k ↦ floor(f_k)) (n+1),
+    g_n→infinity,  f_(g_n)/n→1.
+
+There is no new inverse definition, monotonicity premise or exact-root
+assumption. Native first-threshold bounds give f_(g_n)>=n and
+f_(g_n-1)<n; adjacent-ratio convergence bounds the overshoot. The integer
+rounding is retained, and the inverse divergence reuses its existing proof.
+
+`StableScaleTime.exists_criticalScale_of_stableSlowVariation` applies this
+to f_k=k*kappa_X(k). Compact-uniform regular variation of the monotone
+truncated second moment V, and Mathlib's uniform-limit composition theorem,
+give V(k+1)/V(k)→1. The identity k*kappa_X(k)=k^3/V(k) yields the adjacent
+ratio. The resulting real sequence a_n=g_n satisfies a_n→infinity and
+ a_n*kappa_X(a_n)/n→1. No critical sequence is assumed as extra model input.
+
+The divergence theorem for kappa_X is weakened in place from finite to
+locally finite measures; its proof already uses only local truncated moments,
+regular variation and monotonicity of V. The existence theorem has the same
+local finiteness, slow variation and 0<alpha<=2 hypotheses. Stable attraction
+supplies them in the probabilistic application. No extra increment moment,
+monotone-clock or regular-variation assumption on a chosen sequence is added.
+
+Core `.lake/mallein-critical-inverse-final/report.json` records all five stages
+exit 0: 12,565 build jobs, all 199 fresh required tests with named axiom audits,
+68 tooling tests, import boundaries and Mathlib style. The full run also
+checks downstream callers of the weakened measure hypothesis.
+
+### One actual probability proof generalized in place
+
+`BarrierTimeChange.exists_eventually_largeTime_survival_bounds` is generalized
+in place; the earlier critical-sequence-specific proof is not retained as a
+parallel implementation. Its common clock/escape tuple still comes from the
+same original attraction and weighted tail. For every s,error>0 there is
+h0>0 such that every fixed h>h0, arbitrary L_n→infinity, deterministic slopes
+v_n with v_n*kappa_X(L_n)→s, and integer H_n with
+ H_n/(L_n*kappa_X(L_n))→h have the actual probability bounds
+
+    exp((-(K/s)^(1/alpha)-error)*L_n)
+      <= P(original BRW survives up to H_n below v_n*j)
+      <= exp((-(K/s)^(1/alpha)+error)*L_n),
+    K=-d*C*2^alpha>0.
+
+The auxiliary critical sequence is now constructed inside the proof. Its
+values at H_n are compared directly with L_n by the existing critical-clock
+inversion. Thus there is no index-collision interpolation, inserted process,
+new probability space or approximation of the physical tree law. The same
+private slope/event inclusion and exponent comparison are generalized to
+separate the internal critical sequence from the actual outer spatial scale.
+
+The preceding original-clock Remark 3.2 form follows by setting L_n=a_n,
+v_n=s*a_n/n and H_n/n→h: critical balance gives both changed-clock limits.
+Hence the actual probability assembly is no longer conditional on an
+unconstructed critical-scale witness. This does not identify that witness
+with the defective literal exact-root infimum, nor identify printed Y/X
+norming and tail factors.
+
+### Actual ordinary-BRW input for §4 at the capacity logarithm
+
+`BarrierCapacity.exists_eventually_capacityClock_survival_bounds` uses only
+the preceding general result, logarithmic divergence, native floor-length
+ratios and exp/log identities. At L_N=log N it retains exactly
+
+    m_N=floor(h*log N*kappa_X(log N)),
+    v_N=s/kappa_X(log N),
+    N^(-(K/s)^(1/alpha)-error) <= rho(m_N,v_N)
+      <= N^(-(K/s)^(1/alpha)+error),
+
+for each sufficiently large fixed h. This is an actual single-root BRW
+probability under the original offspringFieldLaw, not a supplied envelope or
+a spinal-walk event. It has no supplied inverse, finite original variance,
+finite cross moment or finite-family assumption. The reflection convention
+is the library's left-side upper barrier, corresponding to the source's
+right-side lower barrier.
+
+For 0<d<1, s=(1-d)K gives r=(1-d)^(-1/alpha)>1. Choose
+eta=(r-1)/4 and error=2*eta; the proved upper becomes N^(-1-2*eta).
+This is the actual ordinary-BRW bound needed by the corrected Lemma 4.7
+union argument, with a separate polynomial horizon exponent eta. The
+same-epsilon source inference is not revived. For s=(1+d)K, r<1;
+choosing error=(1-r)/2 gives the lower N^(-1+(1-r)/2), supplying a
+positive polynomial amplification margin for §4.4. No weaker or stronger
+selected-process conclusion is claimed by this one-root calculation.
+
+### Remaining selected-process work
+
+The N-selection candidate union/coupling, bounded-step path lemma and its
+actual conditional fresh descendants still have to be connected to this
+ordinary-BRW input. The source fixed-N Kingman/L1 proof and the selected-speed
+asymptotic are not completed by these probability bounds. The forced-growth
+vertical margin, arbitrary-lambda claim and genuine failure event {tau>m}
+remain exactly the independent §4.8/§4.4 audit items above. The required
+L2 failure budget is m*sqrt(N E[M^2]), not an assumed sqrt(Nm) estimate.
+The printed-clock/tail-factor problem remains separately recorded; no
+unproved equivalence has been used to close it.
+
+No frozen thesis/PDF, main or other split repository is modified. Research
+pins the exact public Core revision above. Final Research validation follows.
+
+Additional fixed-N signature check: the full-capacity public entry
+`Frontier.AsymptoticSpeed.selectedPopulationEndpointTrajectory_ae_hasAsymptoticSpeed_and_L1_of_stepLaw`
+requires N>0, the actual StepLaw, normalization, nonempty offspring and
+HasLeftmostFirstMoment, and returns a common speed for every deterministic
+full initial cloud. It does **not** require supercriticality, a spinal
+variance or a reproductive-tail condition. Supercriticality appears in the
+separate small-initial-population capacity-hit route, not that full-capacity
+entry. The native Kingman L1 primitive is
+`repairedInfiniteSelection_tendsto_constant_L1_of_leftmostMoment`; the actual
+trajectory-law and initial-cloud transport must be retained when using it.
+This signature audit is not yet an independent source Lemma 4.4 proof.
+
+For the later upper expectation calculation, once Z is the actual integrable
+selected endpoint and A={Z>=-a} with a>=0, the exact pointwise inequality is
+
+    Z <= -a + a*1_A + Z^+,
+    E[Z] <= -a*(1-P(A)) + E[Z^+].
+
+The source (2.4) estimate E[Z^+]<=log N+1 then controls the expectation at a
+polynomial horizon without a new moment bound. The a*P(A) correction is
+retained. Its endpoint/selected-process instantiation remains part of the
+§4 proof work; this audit does not substitute an unproved event probability.
+
+Final spatial/capacity verification `.lake/mallein-spatial-capacity-final/report.json`: normal pinned-Core build (11,320 jobs), all 43 fresh source modules with 102 registered declaration axiom audits, native result-interface checks, changed-module Mathlib style and four tooling tests each exit 0. It uses exactly public Core `4ab1ebd6b0cfab08816720a6368b5cf36e3f20f1` without development LEAN_PATH overrides. Temporary development compiles were not counted as final evidence. Proofs were fixed during verification; only factual documentation was appended afterward.

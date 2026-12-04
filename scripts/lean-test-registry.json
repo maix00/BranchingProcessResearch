@@ -337,6 +337,12 @@
       "declarations": [
         "LiteratureProofTest.Mallein2018Stable.BarrierTimeChange.exists_eventually_largeTime_survival_bounds"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/BarrierCapacity.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.BarrierCapacity.exists_eventually_capacityClock_survival_bounds"
+      ]
     }
   }
 }
