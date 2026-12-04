@@ -176,6 +176,12 @@
       "recovery_revision": "34c9d4b2be3f1d15db3cad39da4aa45f68a8dc3f",
       "source_correspondence": "Mallein arXiv:1503.03762v2 section 4, pp.12,16–18: actual single-root ordinary-BRW survival probabilities at the logarithmic capacity and exact floor time. Calls the preceding actual raw-clock probability theorem at L_N=log N, speed s/kappa_X(log N), and H_N=floor(h*log N*kappa_X(log N)), deriving every divergence/ratio and rewriting exponential logarithms as real powers. For each s,error>0 every sufficiently large fixed h has the two-sided polynomial rate N^(-(K/s)^(1/alpha) plus/minus error). This supplies both sides of the section 4 block input without assumed norming inverses, moment envelopes or branch probabilities. The finite-family, raw variance and cross-moment assumptions are absent. This is the ordinary BRW input, not a proof of selected-process Lemma 4.7/4.8 or speed. Printed-clock/tail calibration, independent slack, growth margin and actual failure-event corrections remain separately audited.",
       "source_review_status": "source_section_4_actual_ordinary_brw_capacity_clock_polynomial_rates"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.SelectedTrials",
+      "recovery_revision": "3d1c0f8d2fdca05f7bf619af4133e461e99d6e4d",
+      "source_correspondence": "Mallein arXiv:1503.03762v2 proof of Lemma 4.7 pp.16–17, actual selected-particle candidate union step. Uses the original full-child candidate selection process, not an unordered first-N-slot truncation. The shared Core fresh-subtree factorization gives the general bound P(A) times expected random population cardinality, then the existing capacity bound and a finite union over T starting generations yield T N P(A). Empty/non-full roots, infinite candidate families and overlapping trials are allowed; no independent-trials, boundary, spine, moment or ordering-domain premise is added to this probability estimate. This reconstructs the source union argument using a stronger primitive, not a call to a completed selected-speed target. Core separately proves source Lemma 4.6 by failed-window induction and selected-ancestor membership via the existing deterministic population theorem. The actual endpoint-event inclusion, large-step estimate and asymptotic speed assembly remain open; printed-clock calibration is not assumed resolved.",
+      "source_review_status": "source_section_4_7_actual_selected_candidate_union_partial"
     }
   ]
 }

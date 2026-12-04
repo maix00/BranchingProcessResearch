@@ -343,6 +343,12 @@
       "declarations": [
         "LiteratureProofTest.Mallein2018Stable.BarrierCapacity.exists_eventually_capacityClock_survival_bounds"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedTrials.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedTrials.measure_candidate_trials_le"
+      ]
     }
   }
 }

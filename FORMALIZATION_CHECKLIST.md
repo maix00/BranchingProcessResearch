@@ -275,3 +275,13 @@ The raw-clock Theorem 3.1 quantitative bounds are assembled in
 `BarrierBounds.lean` with the derived positive root and a common threshold.
 The complete article is not claimed. Historical checkpoint
 evidence is retained in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`.
+
+
+§4 candidate-union step: `Mallein2018Stable/SelectedTrials.lean` now uses the
+actual full-candidate N-selection population and proves T N times the original
+single-subtree event probability. Overlapping trials need no independence.
+Core's finite-prefix failed-window induction proves source Lemma 4.6 with
+arbitrary initial position. Actual endpoint/ancestral event comparison and
+large-step control still have to be combined before claiming Lemma 4.7 or a
+selected-speed asymptotic. All stable-clock and source-normalization caveats
+above remain in force.
