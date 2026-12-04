@@ -1,5 +1,10 @@
 name: Research proofs
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    # Feature branches use the complete pull-request gate, as in Core.
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
   actions: read
