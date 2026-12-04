@@ -348,3 +348,17 @@ successive-cycle mark law and reset domination, the squared-moment bad-event
 budget, and the final restart lower speed. The arbitrary-lambda source assertion
 and printed normalization remain separately audited. No lower-speed
 completion or first-moment replacement for its squared-moment step is claimed.
+
+### Mallein v2 §4.4: successive same-row reset comparison
+
+`SelectedCycles.lean` now proves coordinatewise domination at all cycle
+boundaries for the existing actual ranked selection run, and explicitly
+transfers it to the original root-indexed selected population. Translation
+identifies the reset increment with the maximum zero-initial shifted run;
+its absolute value is bounded by the existing sum of leftmost-child envelopes,
+and strict crossing bounds the actual increment by slope times duration.
+The deterministic cycle construction is source-specific Research support,
+with no new Core model, moment or independence premise. Still required:
+actual bounded stopped row-shift mark IID identification, integrated original
+square-moment failure estimate, and the final lower-speed assembly. Source
+arbitrary lambda and printed norming remain independently audited.

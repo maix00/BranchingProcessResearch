@@ -428,6 +428,20 @@
         "LiteratureProofTest.Mallein2018Stable.SelectedRestart.boundedTime_integrable",
         "LiteratureProofTest.Mallein2018Stable.SelectedRestart.one_le_mean_boundedTime"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedCycles.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycles.selectedPopulationRankPosition_le_cycleState",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycles.cycleState",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycles.cycleState_zero",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycles.cycleState_time_succ",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycles.cycleState_position_succ",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycles.run_le_cycleState",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycles.cycleState_increment",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycles.abs_cycleState_increment_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycles.cycleState_increment_lt_of_crossing"
+      ]
     }
   }
 }

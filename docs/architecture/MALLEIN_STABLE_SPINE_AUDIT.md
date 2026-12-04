@@ -3518,3 +3518,53 @@ cache was removed: the mathematics and unresolved release candidate remain
 active, and downstream artifact paths still reference them. No global prune,
 container deletion, user-data deletion or other-session cleanup was performed.
 Details are in the two checkpoint `cleanup.json` files.
+
+## Same-row successive reset comparison
+
+`SelectedCycles.lean` follows Mallein arXiv:1503.03762v2 §4.4's iid row
+construction, reflected to left selection. It uses the existing full
+countable-offspring ranked transition and run. For chosen durations d(s),
+S_0=B_0=0 and
+
+    S_{k+1}=S_k+d(S_k),
+    B_{k+1}=max_i R(shift(S_k,rows), B_k*1, d(S_k))_i.
+
+The actual unreset run satisfies R(rows,0,S_k)_i<=B_k for every coordinate.
+Its proof uses only the existing run split and initial-state monotonicity.
+The existing complete ranked-batch identity explicitly transports the bound
+to the original tree's selectedPopulationRankPosition on that same field;
+this is not a same-old-address assertion or a supplied trajectory law.
+
+Translation covariance identifies B_{k+1}-B_k with the maximum endpoint of
+the zero-initial shifted run. For ordered batches with a leftmost child,
+its absolute value is at most the sum of the existing per-row leftmost-child
+absolute envelopes. Whole-slice strict crossing gives the actual reset
+increment < c*d(S_k), including crossing exactly at the deadline. There is
+no new transition, no new run implementation and no additional moment in
+these deterministic conclusions. The source-specific cycle recursion lives
+in Research, not in generic Process.Restart or Core Lemmas.
+
+This closes the deterministic reset-domination obligation recorded above.
+The durations in this module are arbitrary functions of the fixed environment's
+starting generation: their stochastic stopping-time properties are not
+implicitly assumed or inferred. Remaining before the lower-speed theorem:
+transport the first-cycle stopping mark to the existing canonical iid row
+law, derive joint duration/displacement mark independence after successive
+bounded stopped shifts, and integrate the original squared-envelope budget.
+Only stopped marks, not whole shifted future fields, may be claimed iid.
+No completion of the lower-speed result, literal arbitrary-lambda assertion
+or printed norming calibration is claimed.
+
+Same-row checkpoint validation retains public Core
+`249b5d08addbd34ed6120b30db2da6af3f7ac692` and the unchanged pinned rc2
+closure. `.lake/mallein-selected-cycles-final/report.json` records all five
+steps exiting zero: 11,362-job complete build (7.19 s), fresh literature
+and named axiom checks (195.63 s), original-model result-interface check,
+changed-module Mathlib style and four tooling tests. Total wall time was
+209.80 s. The exact commands and final fresh compiler/axiom evidence remain
+in that ignored folder; there is no LEAN_PATH override. The inactive duplicate
+1265-byte draft compile log was removed after success (817-byte net saving
+after cleanup metadata). Active worktrees, upgrade candidate, dependency
+caches and all final audit evidence remain. No frozen thesis/PDF, main,
+Core source or dependency pin changed at this checkpoint. Only this factual
+verification paragraph follows the executed checks.
