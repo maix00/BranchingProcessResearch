@@ -2475,3 +2475,208 @@ hypotheses. Both the scale and the tail-prefactor transfer must be checked
 before claiming that reproduction complete.
 
 Final two-sided-bound verification: `.lake/mallein-barrier-bounds-final/report.json` records build (11,312 jobs), 40 fresh source modules with 96 registered declaration axiom audits, native result-interface checks, changed-module Mathlib style and four tooling tests, all exit 0. Proof files were fixed during verification; only this factual documentation was appended afterward. Core remains the same verified public `1b178a0be080f62e2cd7ee2cf4ed568ccb2b9d6f`.
+
+## 2026-12-04: Remark 3.2 scale steps and §4 parameter audit
+
+### Proved deterministic steps, not an assumed inverse asymptotic
+
+Core `736011a6f6cffd2a0b92801e8a977c18b170ab8e` adds the general theorem
+`Asymptotics.tendsto_powerBalance_root`: for any filter, positive alpha,beta,
+A>=0 and eventually positive w, theta→infinity and
+
+    theta*w^alpha + A*w^beta = K
+
+imply w→0 and theta^(1/alpha)*w→K^(1/alpha). No continuous root choice,
+ordering of exponents or positivity premise on K is required. The source
+root equation is the instance beta=alpha+1, A=1/(alpha+1).
+
+`StableScaleTime.tendsto_scale_div_of_criticalClock_ratio` reuses the existing
+sequential regular-variation inversion of the monotone truncated second
+moment V. Since x*kappa_X(x)=x^3/V(x) and V has index 2-alpha, a ratio r>0
+of critical clocks yields a ratio r^(1/(alpha+1)) of spatial scales. Neither
+monotonicity of kappa_X nor regular variation of a chosen sequence is added.
+Local finiteness of the measure, slow variation and 0<alpha<=2 are explicit.
+
+Research `RemarkScale.critical_time_scale_ratio` derives the clock-value
+ratio from the actual two critical balances and H_n/n→t>0, rather than
+assuming the desired inverse limit. It gives
+
+    a_(H_n)/a_n → t^(1/(alpha+1)),
+
+including H_n=floor(t*n) by the existing floor-time lemma.
+`inverse_width_asymptotic` gives the other deterministic step in Remark 3.2.
+These are necessary ingredients for (3.5)–(3.6), not a claim that the actual
+changed-barrier events and the double h/n probability limits are assembled.
+That source probability assembly remains the next precise obligation.
+
+### Printed (1.6), (1.7), and genuine clock compatibility
+
+The official journal PDF (2017, Teor. Veroyatnost. i Primenen. 62(2),
+pp.365–392, p.367, DOI:10.4213/tvp5117), checked on 2026-12-04, still prints
+Y in (1.6) and the infimum over all positive exact solutions in (1.7), as
+does arXiv v2. It is not an extraction error confined to the preprint.
+Primary journal PDF:
+https://www.mathnet.ru/links/e5241b72f8ee5b6cf72b3064b1765038/tvp5117.pdf .
+Author-hosted revision dated 2015-09-15:
+https://www.math.univ-toulouse.fr/~bmallein/publications/brwalphaspine.pdf .
+
+The formal audit theorem `gaussian_unit_clock_forces_unit_variance` uses
+native attraction compatibility: attraction to N(0,v), v>0, gives
+kappa_X(B_n)/n→1/v. Thus also asserting unit raw clock forces v=1.
+This is a proved obstruction to silently resetting the clock while keeping
+an arbitrary Gaussian limit. It is not, by itself, a complete BRW counterexample
+to the literal theorem or a proof that every possible normalization repair fails.
+
+A valid calibrated pair already exists in Core: the normalization-rescaling
+compatibility theorem rescales the limiting stable law together with its
+norming sequence. If a separately specified source clock kappa_s satisfies
+kappa_s/kappa_X→r>0, raw rates convert with factor r*d; the literal coefficient
+for the unscaled limit requires r*d=1. The weighted-tail zero limits transfer
+under positive finite comparable clock factors (native Theta/limit tools).
+Neither the printed-Y definition nor slow variation alone supplies this
+comparison. We do not replace Y by X, select a large inverse branch, or alter
+the source tail condition and then call that an established equivalent
+formulation. The small exact-root issue and literal source calibration remain
+open as recorded above. No frozen exposition is edited.
+
+### Lemma 4.7: separate slope and polynomial slack
+
+Research `RemarkScale.polynomial_slack` proves the required choice from the
+source root equation. For fixed 0<d<1, the normalized coefficient tends to
+
+    L=(1-d)^(-1/alpha)>1.
+
+One may choose eta=(L-1)/4, so 0<2*eta<L-1 and the coefficient is ultimately
+above 1+2*eta. This lets a fixed sufficiently large block parameter provide
+N^(-1-2*eta), and a time horizon floor(N^eta) gives O(N^(-eta)) after the
+source N*time union bound. The physical barrier and bounded-step event
+comparisons still need to be connected; no completed Lemma 4.7 is claimed.
+This is a repair to the intermediate parameter inference, not a verbatim
+reproduction of its same-epsilon choice. A checked example alpha=1,d=1/4
+gives L=4/3<3/2=1+2*d, illustrating why that limiting argument cannot establish
+the same-slack assertion. It is not a counterexample to every possible
+version of the final N-BRW probability statement.
+
+The expectation step can use source (2.4) directly:
+
+    E[Z^+] <= integral_0^infinity min(1,N*exp(-y)) dy = log N+1,
+
+for N>=1. This estimate has no time prefactor or new moment hypothesis;
+its actual-endpoint instantiation and speed argument remain to be formalized.
+
+### Lemma 4.8: growth time and vertical margin
+
+Let q_N=floor(gamma*log N), m_N~lambda*T_N,
+T_N=log N*kappa_s(log N), nu_N=C_*/kappa_s(log N).
+The source forced growth after the surviving path costs at most R*q_N in
+height. To remain above the steeper line, the explicit required inequality is
+
+    R*q_N <= epsilon*nu_N*m_N + (1+2*epsilon)*nu_N*q_N.
+
+After division by log N its two sides tend to R*gamma and epsilon*C_*lambda.
+The strict margin R*gamma<epsilon*C_*lambda makes the comparison valid
+ultimately. Merely observing q_N/T_N→0 does not prove it. Choosing a large
+fixed lambda suffices for this source construction; the stated arbitrary
+lambda>0 claim does not follow from these estimates without further argument.
+There is also the difference between m_N and m_N+q_N. A reserved time margin
+must be included when returning to a specified final horizon. We record a
+proof gap for that general assertion, not an unproved claim that the lemma
+itself is false. No alternate growth construction is silently substituted.
+
+### §4.4: the actual failure event and a sufficient second-moment budget
+
+For T=min(m,tau), {T=m} includes successful entrance tau=m. Use
+A={tau>m}; on its complement tau<=m and the successful endpoint estimate
+holds, including tau=m. The Lemma 4.8 all-times failure probability controls
+A, not the larger event {T=m}. This distinction must be reflected in the
+future renewal construction.
+
+For M the original one-step maximal displacement, native Cauchy–Schwarz
+and the L2 triangle inequality give the sufficient failure estimate
+
+    |E[sum_(k<=m) min_(j<=N) M_(k,j) * 1_A]|
+      <= m*sqrt(N*E[M^2])*sqrt(P(A)).
+
+Indeed each minimum has square at most the sum of the N squared values;
+the triangle inequality costs m. No independence or centering is needed for
+this bound. The stronger printed sqrt(N*m) budget is not assumed. Exponentially
+small P(A) suffices despite the weaker polynomial prefactor. This estimate's
+actual selected-process coupling/renewal instance is still an implementation
+obligation; the audit alone does not certify that theorem.
+
+### Verification
+
+Core full report `.lake/mallein-remark-scale-final/report.json`: all five
+stages exit 0, 12,563 build jobs, 199 fresh required Lean regressions with
+named axiom audits, 68 tooling tests, import boundaries and Mathlib style.
+Research pins that exact public Core SHA; other dependency records are
+unchanged. Research final verification is recorded below after completion.
+Frozen thesis/PDF, main and other split repositories remain untouched.
+
+### A direct analytical obstruction to the literal exact-root infimum
+
+This is a source audit argument, not yet a new Lean counterexample declaration.
+Take X=Y standard Gaussian (alpha=2), so ordinary zero-centered attraction is
+uncontroversial (sums divided by sqrt(n) have the same standard Gaussian law).
+Let phi be its positive continuous density, c=phi(0),
+V(x)=integral_(-x)^x y^2*phi(y)dy and kappa(x)=x^2/V(x). For 0<x<=1,
+
+    0<V(x)<=2*c*x^3/3,   kappa(x)>=3/(2*c*x).
+
+Thus kappa is continuous on (0,1], kappa(x)→infinity as x decreases to zero,
+and kappa(1)<infinity. For every integer n>kappa(1), the intermediate-value
+theorem gives a root of kappa(x)=n in (0,1). The nonempty exact-root set is
+bounded below by zero, so its infimum, the literal printed b_n, lies in [0,1].
+It cannot tend to infinity and hence cannot normalize nondegenerate Gaussian
+sums to the asserted limit. This example satisfies the stable-limit and
+two-sided-sign conditions; it is not the previously disallowed use of an
+unrelated nonstable limit. It refutes the printed universal normalization
+claim, not by itself the full N-BRW theorem after a suitable normalization repair.
+
+Consequently selecting an asymptotic large inverse is a necessary repair to
+that formula, not a proved equivalence with its literal all-positive-root
+infimum. Replacing the variable Y by X in (1.6) alone does not repair this
+small-root problem: X=Y in the example. Core's actual attraction/asymptotic
+clock formulation avoids the defect without silently asserting that literal
+(1.7) has been reproduced. The additional Y/X and limiting-law calibration
+questions remain distinguished from this specific exact-root obstruction.
+
+### Why arbitrary lambda is not supplied by the displayed growth argument
+
+There is a useful quantitative check on the preceding vertical-margin audit.
+By normalization, if m_R=E[# {ell>=-R}], then
+
+    m_R <= exp(R)*E[sum exp(ell)] = exp(R),
+
+so log(m_R)<=R. For a fixed gamma, a uniform positive probability of having
+more than N descendants at floor(gamma*log N) generations requires
+ gamma*log(m_R)>=1: otherwise Markov's inequality bounds that probability
+by N^(gamma*log(m_R)-1), which tends to zero. Thus R*gamma>=1 for this
+particular forced-growth argument. The vertical margin epsilon*C_*lambda
+cannot be made arbitrarily small while keeping that argument unchanged.
+This confirms the distinction between a sufficiently large fixed lambda
+(which suffices for the later speed proof) and the unproved arbitrary-lambda
+source assertion. It does not rule out a different proof of that assertion.
+
+The Gaussian increment example can also be realized by a nonempty normalized
+BRW, so it need not be dismissed as an incompatible reproduction model.
+Let the number K of children be 1 or 2, independently of their displacements,
+with P(K=2)=exp(1/2)-1, and let each original displacement be N(-1,1).
+Then E[K]=exp(1/2)>1, K>=1, and
+
+    E[sum exp(ell)] = exp(1/2)*exp(-1+1/2)=1.
+
+Exponential tilting of N(-1,1) has law N(0,1), so the actual spinal
+increment X has precisely the standard Gaussian law Y used above. There are
+at most two children and all Gaussian exponential-polynomial moments are
+finite; in particular the maximal original displacement has finite second
+moment and the squared relative spinal log weight is integrable. The latter
+implies the quadratic weighted-tail condition, while the Gaussian printed
+prefactor is asymptotic to x^2. Thus the nonempty/supercritical, normalization,
+stable-sign and stated moment/tail requirements are compatible with this
+example under the ordinary attraction meaning. The obstruction is specifically
+the claimed exact-root normalizer equivalence, not failure of those model
+requirements. This realization is also an analytical audit, not yet a new
+formalized example or a counterexample to the correctly normalized speed law.
+
+Research final report `.lake/mallein-remark-scale-final/report.json`: full build (11,314 jobs), 41 fresh source modules with 100 registered declaration axiom audits, native result-interface checks, changed-module Mathlib style and four tooling tests all exit 0. Only the standard reviewed axioms are used. Proofs were fixed during final verification; this factual record and analytical source audit are documentation, not additional Lean-verified claims.

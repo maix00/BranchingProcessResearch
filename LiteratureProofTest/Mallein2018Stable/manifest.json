@@ -158,6 +158,12 @@
       "recovery_revision": "5ad32abc82e71408cd2942ee00e36b43aaeed2e8",
       "source_correspondence": "Mallein arXiv:1503.03762v2 Theorem 3.1 p.8, quantitative two-sided form at the original increment clock. Reuses the source Lemma 3.3 and Lemma 3.4 entries with one identical clock and escape tuple; derives the positive root theta=K*w^(-alpha)-w/(alpha+1) by the native intermediate-value theorem for (theta+w/(alpha+1))*w^alpha. Both exponential bounds hold ultimately at a common n threshold, for every positive error. No target root, moment or probability estimate is assumed. This is the actual physical raw BRW event, not a spinal event. Printed limiting-law clock calibration and Remark 3.2/section 4 remain unclosed; no identification with the printed source constant is asserted.",
       "source_review_status": "source_theorem_3_1_quantitative_bounds_raw_clock"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.RemarkScale",
+      "recovery_revision": "6e780f7388b1078623ac819b5746bdc8c4a783e8",
+      "source_correspondence": "Mallein arXiv:1503.03762v2 Remark 3.2 p.8 and Lemma 4.7 p.16. The original inverse-width equation yields theta^(1/alpha)*w(theta)->K^(1/alpha) using the shared general power-balance theorem, without continuity of selected roots. Critical-clock inversion through the monotone truncated second moment gives a_(H_n)/a_n->t^(1/(alpha+1)) for any H_n/n->t>0, including the source floors, without assuming regular variation of the sequence. The source Lemma 4.7 inference using the same epsilon is repaired by independent slope slack d and polynomial slack eta, 0<2*eta<(1-d)^(-1/alpha)-1. A checked alpha=1,d=1/4 calculation shows why the same-slack limit cannot establish that inference. This module proves deterministic scale/parameter steps, not the actual time-changed barrier probability, the full Remark 3.2 or Lemma 4.7 N-BRW bound. A native Gaussian clock identity proves that raw unit clock and attraction to N(0,v) imply v=1; original source printed (1.6)/(1.7) and tail-prefactor calibration remain separately audited, not assumed equivalent.",
+      "source_review_status": "source_remark_scale_inversion_and_corrected_lemma_4_7_slack_partial"
     }
   ]
 }

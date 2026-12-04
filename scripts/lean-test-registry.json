@@ -322,6 +322,15 @@
       "declarations": [
         "LiteratureProofTest.Mallein2018Stable.BarrierBounds.exists_eventually_survival_bounds"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/RemarkScale.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.RemarkScale.inverse_width_asymptotic",
+        "LiteratureProofTest.Mallein2018Stable.RemarkScale.critical_time_scale_ratio",
+        "LiteratureProofTest.Mallein2018Stable.RemarkScale.polynomial_slack",
+        "LiteratureProofTest.Mallein2018Stable.RemarkScale.gaussian_unit_clock_forces_unit_variance"
+      ]
     }
   }
 }

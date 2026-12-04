@@ -51,6 +51,16 @@ Owner paths in this table are relative to `BranchProc/Probability/BranchingRando
 | Mallein v2 Lemma 3.3, original-clock quantitative form | Original normalized offspring law, scalar spinal attraction, actual reference escape/clock, critical balance; positive w with θ=K w^(−α)−w/(α+1), K=−d C 2^α | **Proved:** `Spine/Barrier/StableUpper.lean` gives P(survival below θa_n j/n)≤exp(a_n(−w+ε)) eventually, every ε>0. No finite cross moment, finite original variance, finite family or nonextinction premise | Independent source route: `LiteratureProofTest/Mallein2018Stable/BarrierSurvival.lean`. Common finite mesh, thresholds and n prefactor are derived. Root equation avoids adding an inverse-function model; printed source-clock equivalence remains a separately stated audit obligation. |
 | Mallein v2 Theorem 3.1, original-clock quantitative bounds | Original normalized raw offspring, zero-centered two-sided stable attraction, original weighted tail with explicit kappa_X prefactor, a_n→∞ and a_n*kappa_X(a_n)/n→1; K=-d*C*2^alpha>0 | **Proved:** `LiteratureProofTest/Mallein2018Stable/BarrierBounds.lean` derives w>0 with theta=K*w^(-alpha)-w/(alpha+1), and the actual survival probability lies between exp(-((K/theta)^(1/alpha)+epsilon)*a_n) and exp((-w+epsilon)*a_n) ultimately | One identical clock/escape tuple for the two original-proof bounds; no supplied root, suffix rate or moment envelope. Printed limiting-law clock calibration and Remark 3.2 remain separate. |
 
+Remark 3.2's deterministic scale conversion and inverse-width asymptotic
+are now proved in `LiteratureProofTest/Mallein2018Stable/RemarkScale.lean`.
+The actual changed-barrier probability assembly (3.5)–(3.6) is still open.
+The same module proves the corrected independent polynomial slack for
+Lemma 4.7 and a Gaussian clock-variance compatibility check. The source
+clock/tail-prefactor calibration and the §4.8 growth-time/vertical-margin
+issues are explicitly audited; none is hidden as an additional hypothesis.
+The all-positive exact-root infimum in printed (1.7) has a Gaussian small-root
+obstruction, recorded analytically (not yet a Lean counterexample theorem).
+
 ## Dissertation Chapter 3 estimates (PDF numbering)
 
 The existing source-number mapping and hypothesis boundaries are retained here.
