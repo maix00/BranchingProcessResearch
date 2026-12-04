@@ -385,7 +385,19 @@
     "LiteratureProofTest/Mallein2018Stable/GrowthContinuation.lean": {
       "category": "literature",
       "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.GrowthContinuation.hasSurvivingGrowth",
+        "LiteratureProofTest.Mallein2018Stable.GrowthContinuation.measurableSet_hasSurvivingGrowth",
         "LiteratureProofTest.Mallein2018Stable.GrowthContinuation.exists_survival_growth_probability"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/Absorbed.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.Absorbed.population",
+        "LiteratureProofTest.Mallein2018Stable.Absorbed.population_finiteSlices",
+        "LiteratureProofTest.Mallein2018Stable.Absorbed.population_zero",
+        "LiteratureProofTest.Mallein2018Stable.Absorbed.position_lt_of_mem",
+        "LiteratureProofTest.Mallein2018Stable.Absorbed.exists_capacity_failure_bound"
       ]
     }
   }

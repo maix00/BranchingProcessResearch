@@ -12,6 +12,11 @@ public import BranchProc.Probability.BranchingRandomWalk.Spine.Path.Continuation
 
 ## Public declarations
 
+* `LiteratureProofTest.Mallein2018Stable.GrowthContinuation.hasSurvivingGrowth`
+  names the same actual prefix/descendant event.
+* `LiteratureProofTest.Mallein2018Stable.GrowthContinuation.measurableSet_hasSurvivingGrowth`
+  proves its measurability for a measurable finite selector.
+
 * `LiteratureProofTest.Mallein2018Stable.GrowthContinuation.exists_survival_growth_probability`:
   raw nonempty supercritical offspring give a bounded selected subfamily S
   and p,gamma>0. At q=floor(gamma log N), survival to m below the weaker
@@ -37,6 +42,60 @@ open _root_.MeasureTheory _root_.Filter
 open scoped _root_.Topology _root_.ENNReal
 set_option backward.isDefEq.respectTransparency false
 
+/-- The original surviving prefix and its genuine bounded descendants. -/
+def hasSurvivingGrowth {E : Type*} [MeasurableSpace E] (φ : Potential E)
+    (S : Step.FiniteSelection ℕ E) (m q N : ℕ) (ν ε : ℝ) : Set (StepField ℕ E) :=
+  {ω | ∃ u : TreeNode ℕ, u.length=m ∧ surviveAlong ω [] u ∧
+    (∀ j : Fin (m+1), pathHistory φ m 0 ω u j ≤ (1+ε)*ν*j) ∧
+    N < (Selection.Stepwise.population S q (subtreeStepField u ω)).card ∧
+    ∀ j ≤ q, ∀ v ∈ Selection.Stepwise.population S j (subtreeStepField u ω),
+      surviveAlong ω [] (u++v) ∧ pathPotential φ ω (u++v) < (1+2*ε)*ν*(m+j)}
+
+theorem measurableSet_hasSurvivingGrowth {E : Type*} [MeasurableSpace E]
+    (φ : Potential E) (S : Step.FiniteSelection ℕ E) (hS : Measurable S.select)
+    (m q N : ℕ) (ν ε : ℝ) : MeasurableSet (hasSurvivingGrowth φ S m q N ν ε) := by
+  classical
+  have hpop (u : TreeNode ℕ) (j : ℕ) : Measurable
+      (fun ω : StepField ℕ E => Selection.Stepwise.population S j (subtreeStepField u ω)) :=
+    ((Selection.Stepwise.population_adapted S hS j).mono
+      (generationFiltration (M := Step ℕ E) |>.le j) le_rfl).comp (subtreeStepField_measurable u)
+  have hfuture (u : TreeNode ℕ) : MeasurableSet {ω : StepField ℕ E |
+      ∀ j ≤ q, ∀ v ∈ Selection.Stepwise.population S j (subtreeStepField u ω),
+        surviveAlong ω [] (u++v) ∧ pathPotential φ ω (u++v) < (1+2*ε)*ν*(m+j)} := by
+    rw [Set.ofPred_forall]
+    refine MeasurableSet.iInter fun j => ?_
+    by_cases hj : j ≤ q
+    · simp only [hj,true_implies]
+      rw [Set.ofPred_forall]
+      refine MeasurableSet.iInter fun v => ?_
+      have hmem := ((measurable_finset_mem v).comp (hpop u j)).setOf
+      have hgood : MeasurableSet {ω : StepField ℕ E | surviveAlong ω [] (u++v) ∧
+          pathPotential φ ω (u++v) < (1+2*ε)*ν*(m+j)} :=
+        (measurableSet_surviveAlong [] (u++v)).inter
+        (measurableSet_lt (pathPotential_measurable φ [] (u++v)) measurable_const)
+      convert hmem.compl.union hgood using 1
+      ext ω
+      simp only [Set.mem_ofPred_eq,Set.mem_union,Set.mem_compl_iff,Function.comp_def,imp_iff_not_or]
+    · simp [hj]
+  have hroot (u : TreeNode ℕ) : MeasurableSet {ω : StepField ℕ E |
+      u.length=m ∧ surviveAlong ω [] u ∧
+      (∀ j : Fin (m+1), pathHistory φ m 0 ω u j ≤ (1+ε)*ν*j) ∧
+      N < (Selection.Stepwise.population S q (subtreeStepField u ω)).card ∧
+      ∀ j ≤ q, ∀ v ∈ Selection.Stepwise.population S j (subtreeStepField u ω),
+        surviveAlong ω [] (u++v) ∧ pathPotential φ ω (u++v) < (1+2*ε)*ν*(m+j)} := by
+    have hpre : MeasurableSet {ω : StepField ℕ E |
+        ∀ j : Fin (m+1), pathHistory φ m 0 ω u j ≤ (1+ε)*ν*j} := by
+      rw [Set.ofPred_forall]
+      exact MeasurableSet.iInter fun j => measurableSet_le
+        ((measurable_pi_apply j).comp (pathHistory_measurable φ m 0 u)) measurable_const
+    have hcard : MeasurableSet {ω : StepField ℕ E |
+        N < (Selection.Stepwise.population S q (subtreeStepField u ω)).card} :=
+      measurableSet_lt measurable_const
+        ((measurable_of_countable (fun f : Finset (TreeNode ℕ) => f.card)).comp (hpop u q))
+    exact (MeasurableSet.const (u.length=m)).inter ((measurableSet_surviveAlong [] u).inter
+      (hpre.inter (hcard.inter (hfuture u))))
+  simpa only [hasSurvivingGrowth,Set.ofPred_exists] using MeasurableSet.iUnion hroot
+
 theorem exists_survival_growth_probability
     {E : Type*} [MeasurableSpace E] (φ : Potential E)
     (μ : Measure (Step ℕ E)) [IsProbabilityMeasure μ]
@@ -49,13 +108,7 @@ theorem exists_survival_growth_probability
           (M : ℝ)*q < ε*ν*m →
           offspringFieldLaw μ (hasPathHistoryIn φ m 0
             {path | ∀ j : Fin (m+1), path j ≤ (1+ε)*ν*j})*ENNReal.ofReal p ≤
-            offspringFieldLaw μ {ω | ∃ u : TreeNode ℕ,
-              u.length=m ∧ surviveAlong ω [] u ∧
-              (∀ j : Fin (m+1), pathHistory φ m 0 ω u j ≤ (1+ε)*ν*j) ∧
-              N < (Selection.Stepwise.population S q (subtreeStepField u ω)).card ∧
-              ∀ j ≤ q, ∀ v ∈ Selection.Stepwise.population S j (subtreeStepField u ω),
-                surviveAlong ω [] (u++v) ∧
-                pathPotential φ ω (u++v) < (1+2*ε)*ν*(m+j)} := by
+            offspringFieldLaw μ (hasSurvivingGrowth φ S m q N ν ε) := by
   classical
   obtain ⟨M,S,hS,hcap,_,hpos,hρ,γ,p,hγ,hp,hgrowth⟩ :=
     Growth.exists_bounded_supercritical_growth φ μ hne hsuper
@@ -113,5 +166,7 @@ theorem exists_survival_growth_probability
       · exact_mod_cast Nat.le_add_right m j
       · positivity
 
+#print axioms hasSurvivingGrowth
+#print axioms measurableSet_hasSurvivingGrowth
 #print axioms exists_survival_growth_probability
 end LiteratureProofTest.Mallein2018Stable.GrowthContinuation

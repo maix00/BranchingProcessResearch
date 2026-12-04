@@ -22,7 +22,9 @@ The actual fixed-N a.s./L¹ speeds and the raw-clock upper-speed direction
 (right selection), with explicit clock/escape constant, are proved for all
 0<α≤2 under the weighted tail and leftmost first moment. A bounded
 supercritical growth subfamily and its strict deadline budget are
-also proved, together with the actual ordinary survival/fresh-growth product.
+also proved, together with the actual ordinary survival/fresh-growth product
+and the absorbed population terminal non-overflow bound exp(-N*p*rho_m)
+from N independent original roots.
 Core's existing coupled trajectory now supports a strict full-slice comparison
 through first overflow for finite causal auxiliary populations. The opposite
 speed bound still requires the unrestricted all-time probability assembly

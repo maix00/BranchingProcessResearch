@@ -3337,3 +3337,56 @@ Final validation uses only the fixed public Core dependency, with no local
 LEAN_PATH override; other dependency metadata is unchanged. No sorry or
 new axiom is introduced. Frozen thesis/PDF and main are untouched. Only
 this factual verification paragraph was added after the checks.
+
+
+## Actual absorbed population and independent-root amplification
+
+This checkpoint closes the guarded-population membership and independent-root
+steps left open above. Core's `Stepwise.population_take_mem` states that every
+ancestral prefix of a retained generation-n address belongs to its own earlier
+selected generation. It follows from the existing selected-path characterization;
+no separate path-selection implementation or stochastic assumption is needed.
+
+Research names the already proved one-root event `hasSurvivingGrowth` and proves
+its measurability. The event retains the actual surviving prefix, more than N
+local descendants after q=floor(gamma log N), and the strict displacement bound
+at every growth generation. The internal `finite_growth_family` combines their
+ancestral prefixes into more than N complete paths lying strictly below the
+stronger line at every positive generation. At time zero they start at zero.
+
+`Absorbed.population` is the existing guarded position-window process with
+N initial roots at zero, cutoff zero (hence anchor zero at every time), and
+window (-infinity,c*j) for j>0. It defines no new recursion or probability law.
+Its finite slices are inherited. Only a.e. finite original exponential weight
+is used to make its infinite-weight guard inactive on every original coordinate.
+There is no boundary-normalization premise. Under raw nonempty and supercritical
+offspring, including infinite mean, the previously derived growth constants give
+
+    P(card(absorbed_(m+q)) <= N) <= exp(-N*p*rho_m),
+
+where rho_m is the actual ordinary BRW weaker-line survival probability.
+One successful root yields more than N distinct actual retained paths;
+terminal non-overflow therefore implies every root misses the same measurable
+one-root event. The existing independent-root avoidance theorem supplies the
+exponential bound. No extra cross moment, count moment or assumed independence
+of overlapping within-root candidates is used.
+
+The actual N-selected all-time event is not yet transferred to this terminal
+bound. Its established coupled trajectory/strict-threshold interface remains
+the next step, followed by the common stable-clock parameter assembly and
+restart lower speed. This checkpoint does not certify full Lemma 4.8, its
+literal arbitrary-lambda assertion, or a first-moment lower-speed extension.
+
+
+Validation: public Core `a8ed86b239a5562700d5cd4fcdbb0dc910f9f979`
+is pinned exactly. Core `.lake/mallein-absorbed-prefix-final/report.json`
+records all steps exiting zero: complete build, 203 fresh required regressions
+and axiom checks, 68 tooling tests, import boundaries and Mathlib style.
+Research `.lake/mallein-absorbed-final/report.json` records all steps exiting
+zero: the 11,354-job build (20.92 s), 51 fresh literature modules and
+118 named axiom audits (219.60 s), original-model result-interface checks
+(5.62 s), changed-module Mathlib style (1.72 s) and four tooling tests
+(0.11 s). The total Research check wall time was 247.97 s. These are warm-cache
+measurements, not clean-build benchmarks. Final compilation uses the public
+fixed Core checkout without a local LEAN_PATH override. No other dependency
+revision changes; no sorry/new axiom, frozen thesis/PDF or main edit.

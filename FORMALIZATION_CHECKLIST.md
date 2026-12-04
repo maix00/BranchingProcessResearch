@@ -331,8 +331,11 @@ slack at every growth generation. It needs only divergence of the clock.
 The actual selected surviving-root/fresh-growth probability product is now
 proved in `GrowthContinuation.lean`. Core's `Law/Causal/Restarted/Threshold.lean`
 proves the strict full actual N-slice comparison through first overflow for
-finite causal auxiliary populations. Still open: identification with the existing
-guarded finite-slice line-killed population, the all-time probability assembly, independent-root
-amplification and restart lower speed. The arbitrary-lambda source assertion
+finite causal auxiliary populations. The existing guarded finite-slice line-killed population now contains the
+actual surviving/growth path family, with strict positions at every positive
+generation. `Absorbed.exists_capacity_failure_bound` proves the independent-root
+terminal non-overflow bound exp(-N*p*rho_m), using only a.e. finite original
+exponential weight to remove the guard. Still open: transfer to the actual
+N-selected all-time event, stable-scale probability assembly and restart lower speed. The arbitrary-lambda source assertion
 and printed normalization remain separately audited. No lower-speed
 completion or first-moment replacement for its squared-moment step is claimed.
