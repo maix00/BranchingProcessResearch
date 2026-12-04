@@ -3454,3 +3454,67 @@ tooling tests. The complete check wall time was 348.93 s.
 Final checks use the exact public Core checkout and no LEAN_PATH override.
 No new axiom/sorry, original moment strengthening, frozen thesis/PDF or main
 edit is introduced. Only this factual paragraph follows the checks.
+
+
+## Actual first-cycle stopping objects and general cycle comparison
+
+Research now pins public Core `249b5d08addbd34ed6120b30db2da6af3f7ac692`.
+Core's existing `Sequence/IID/Blocks/SpeedComparison.lean` now proves its
+comparison first at any random clock T_k with T_k/k->t>0 a.s. and any
+pairwise-independent identically distributed integrable reward sequence.
+No clock/reward independence is assumed. Clock escape follows from t>0;
+no pathwise positive-duration restriction is added to that general theorem.
+Separate IID duration/reward corollaries derive the clock limit via native
+Mathlib strong law. Both existing fixed-length cases derive from the same
+comparison, replacing their duplicate strong-law calculations. All original
+fixed-length callers retain the same hypotheses. Core full verification
+records 204 fresh required tests / axiom audits and all other checks passing.
+
+`SelectedRestart.lean` implements the original actual first cycle. The strict
+whole-slice crossing event is measurable in the presampled generation sigma
+algebra at its own generation, by the existing selected-population adaptedness
+and depth-j position. It uses no generation-j offspring. Native
+`firstDeclaredSuccess` supplies tau. The natural bounded duration is exactly
+min(tau,H), extracted from its finite WithTop value; no alternate hitting-time
+or Nat.find implementation is maintained. For N,H>0 it is pointwise positive
+and <=H, integrable for any finite field law, with mean >=1 under any
+probability field law. These facts are not assumed for the source application.
+
+The exact event {tau>H} equals `SelectedLower.noCrossing N H c` (including
+H). For tau<=H, the full actual selected slice at T is strictly below c*T;
+this includes tau=H. Thus success at the deadline is not charged to failure.
+The established stretched-exponential estimate can be rewritten directly by
+this set equality; no duplicate probability theorem is introduced.
+
+Still missing for the restart speed proof: construct successive actual reset
+cycles and prove the joint cycle-duration/displacement mark sequence IID from
+stopped fresh selected-subtree laws; establish reset domination of the actual
+N-selection trajectory, and connect source (1.10) to its bad-event square
+budget. Do not assume that entire successive infinite presampled fields are
+independent: a shifted future field can be a subtree of the preceding field.
+Independence is needed for the *observed stopped cycle marks*, via the
+conditional fresh-future law. The general cycle theorem does not certify
+these model obligations. The source construction remains the baseline.
+The existing sufficient H*sqrt(N*E[M^2])*sqrt(P(tau>H)) budget and the large
+fixed-lambda clock are retained; no unproved sqrt(NH) bound or first-moment
+replacement is claimed.
+
+
+First-cycle checkpoint validation: fixed public Core
+`249b5d08addbd34ed6120b30db2da6af3f7ac692`, unchanged rc2 dependency closure.
+`.lake/mallein-selected-restart-final/report.json` records exit zero for all
+steps: 11,360-job complete build (11.45 s), 53 fresh
+literature modules / 137 named axiom audits,
+original-model result-interface checks, changed-module Mathlib style and four
+tooling tests. Total wall time 283.25 s; no LEAN_PATH override.
+No axiom/sorry, frozen thesis/PDF, main or isolated-upgrade edit is introduced.
+
+Owned temporary-file cleanup at the two safe checkpoints archived and hashed
+scratch logs, moved exact command scripts into the final ignored report
+folders, and removed 11 completed `/tmp` files. Net retained-space saving,
+including compressed archives and cleanup reports, was 60709 bytes. All
+final build/axiom/literature evidence is retained. No worktree or dependency
+cache was removed: the mathematics and unresolved release candidate remain
+active, and downstream artifact paths still reference them. No global prune,
+container deletion, user-data deletion or other-session cleanup was performed.
+Details are in the two checkpoint `cleanup.json` files.

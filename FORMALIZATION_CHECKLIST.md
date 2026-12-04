@@ -339,6 +339,12 @@ exponential weight to remove the guard. `SelectedLower.lean` now transfers the o
 through the same product-law installed trajectory and derives exp(-N^delta)
 for every sufficiently large fixed lambda at the original stable clock.
 First overflow is compared in its own generation with strict whole-slice
-inequalities, including ties. Still open: the subsequent restart lower speed. The arbitrary-lambda source assertion
+inequalities, including ties. `SelectedRestart.lean` additionally identifies the actual first crossing
+stop, the bounded positive first-cycle duration and its finite expectation,
+and proves that true failure is exactly {tau>H}; tau=H remains success.
+Core random-clock comparisons derive fixed-length bounds and IID-cycle
+mean-ratio bounds without clock/reward independence. Still open: the actual
+successive-cycle mark law and reset domination, the squared-moment bad-event
+budget, and the final restart lower speed. The arbitrary-lambda source assertion
 and printed normalization remain separately audited. No lower-speed
 completion or first-moment replacement for its squared-moment step is claimed.

@@ -409,6 +409,25 @@
         "LiteratureProofTest.Mallein2018Stable.SelectedLower.exists_growth_failure_bound",
         "LiteratureProofTest.Mallein2018Stable.SelectedLower.exists_stretchedExponential_noCrossing_bound"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedRestart.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.crossingEvent",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.measurableSet_crossingEvent",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.crossingTime",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.crossingTime_isStoppingTime",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.failure_eq_noCrossing",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.boundedTime",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.boundedTime_coe",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.boundedTime_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.boundedTime_isStoppingTime",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.boundedTime_pos",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.crossing_at_boundedTime_of_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.boundedTime_measurable",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.boundedTime_integrable",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.one_le_mean_boundedTime"
+      ]
     }
   }
 }
