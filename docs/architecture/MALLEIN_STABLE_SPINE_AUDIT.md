@@ -3156,3 +3156,72 @@ is local to SelectedSpeed, not a separate Lemmas interface. The obsolete
 helper name in the first style command was removed and style rerun on the
 actual final modules. No additional axioms or sorry are introduced. Only this
 factual validation paragraph was added after the checks.
+
+
+## Lemma 4.8 growth checkpoint (2026-12-04)
+
+`Growth.lean` now proves the homogeneous growth input and the large-fixed-
+lambda deadline budget described above. Start with the first two present
+raw child slots; nonempty offspring and E[#offspring]>1 give mean>1.
+The existing all-selected-edges cutoff convergence produces an M with
+supercritical mean rho>1 after discarding every selected edge with potential
+above M. This genuine homogeneous binary Galton--Watson subfamily can go
+extinct. Its normalized original-field count converges a.s. to integrable W
+with EW=1 by the existing theorem. No additional raw offspring moment or
+independent reproduction object is supplied.
+
+For a< EW, integrability implies P(W>a)>0; a.s. convergence and monotone
+continuity of eventual-tail events give a positive lower bound on P(Y_j>a).
+This elementary fact is extracted to Core's probability-convergence owner,
+and the old normalized-growth trial proof now calls it instead of retaining
+a duplicate proof. The Core result needs no measurability/integrability of
+the approximating variables, nonnegativity, independence or UI. Applying
+a=1/rho and gamma=2/log(rho), the floor estimate
+q_N≥gamma log(N)-1 yields rho^q_N≥rho*N eventually, hence Z_q_N>N
+with a uniform positive probability. This is an overflow success; no capped
+growthTrialSuccess event is used. The finite-slot count is already identified
+with the selected population cardinality. A pathwise induction on the existing
+selectedAlong predicate proves every generation-j retained particle has
+actual displacement at most M*j.
+
+For the fixed deadline H=floor(lambda log(N) kappa_N), reserve
+m=floor((lambda/2)log(N) kappa_N), q=floor(gamma log(N)).
+Only kappa_N→infinity is used. Given K,epsilon,gamma>0,R≥0 and the
+barrier large-time threshold h0, take
+lambda0=max(0,max(2*h0,2*R*gamma/(epsilon*K)))+1. For every
+lambda>lambda0, eventually m,q>0, m+q≤H and R*q<epsilon*(K/kappa_N)*m.
+For every k≤q the proved strict bound is
+(1+epsilon)*(K/kappa_N)*m+R*k
+ < (1+2*epsilon)*(K/kappa_N)*(m+k).
+Thus the slower survival line and bounded-edge growth stay strictly inside
+the target at every growth time. This budget certifies sufficiently large
+fixed lambda, not the literal arbitrary-lambda statement, and requires no
+atomlessness. No original finite increment variance is used.
+
+Remaining probability work is substantive: select the successful ordinary
+survivor with its fresh normal subtree, multiply the actual survival and
+growth probabilities, amplify across the original independent roots and
+transfer to the all-time event for the actual finite-capacity selected
+process. The existing overflow comparison primarily exposes the best
+endpoint and pre-overflow embeddings; it must not be mistaken for the
+strict worst-front/all-times assertion without the additional comparison.
+The source renewal construction and squared-moment failure penalty remain
+unproved here. Its true failure is {tau>m}; success at tau=m must not be
+counted as failure. No first-moment replacement for that step is asserted.
+
+
+Growth checkpoint validation: Core
+`a2081fab191a2b86c7afab3f3e48abf43aecc435` is public and pinned exactly
+in Research. `.lake/mallein-growth-normalized-final/report.json` records
+exit 0 for the full 12,575-job build, all 202 fresh required regressions
+and named axiom audits, all 68 tooling tests, import boundaries and Mathlib
+style. The existing normalized growth-trial proof is checked after replacing
+its duplicate probability-limit argument by the general Core result.
+Research `.lake/mallein-growth-input-final/report.json` records exit 0 for
+the final 11,346-job full build, all 49 fresh literature modules / 110 named
+axiom audits, the existing result-interface checks, Growth module style and
+four tooling tests. Development compiled temporarily against the local Core
+build, but final verification uses only the pinned public Core dependency
+without a development LEAN_PATH override. Other dependency metadata is
+unchanged. No sorry, new axioms, frozen thesis/PDF or main changes. Only this
+factual paragraph was added after verification.

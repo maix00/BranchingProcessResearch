@@ -315,3 +315,21 @@ The opposite direction still requires the source survival-then-growth and
 restart proof, and literal printed norming remains separately audited.
 No whole-article completion or weaker assumptions for the opposite bound
 is claimed.
+
+
+### Mallein v2 Lemma 4.8: growth input and strict deadline budget
+
+`Growth.exists_bounded_supercritical_growth` derives a measurable binary
+subfamily with every selected edge potential ≤M, mean rho>1, and
+P(Z_floor(gamma log(N))>N)≥p>0 eventually, under only raw nonempty and
+supercritical offspring. Infinite original mean is allowed. It reuses the
+existing normalized population limit, with gamma=2/log(rho). Every actual
+selected generation-j path has displacement ≤M*j.
+`Growth.exists_growth_deadline_and_margin` proves survival plus growth fits
+the exact deadline for sufficiently large fixed lambda, with strict vertical
+slack at every growth generation. It needs only divergence of the clock.
+Still open: selected surviving-root/subtree law and probability product,
+all-time actual finite-capacity comparison through overflow, independent-root
+amplification and restart lower speed. The arbitrary-lambda source assertion
+and printed normalization remain separately audited. No lower-speed
+completion or first-moment replacement for its squared-moment step is claimed.

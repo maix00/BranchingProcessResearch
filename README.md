@@ -20,8 +20,9 @@ large-time actual-BRW probability bounds are proved, including exact
 capacity-clock polynomial bounds. Critical-scale existence is derived.
 The actual fixed-N a.s./L¹ speeds and the raw-clock upper-speed direction
 (right selection), with explicit clock/escape constant, are proved for all
-0<α≤2 under the weighted tail and leftmost first moment. The opposite
-growth/restart bound and printed-clock/tail-prefactor calibration remain open; see [the status index](FORMALIZATION_CHECKLIST.md) and
+0<α≤2 under the weighted tail and leftmost first moment. A bounded supercritical growth subfamily and its strict deadline budget are
+also proved. The opposite speed bound still requires survival/growth coupling
+and restart; printed-clock/tail-prefactor calibration remains open; see [the status index](FORMALIZATION_CHECKLIST.md) and
 [source audit](docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md).
 
 The N-BRW leftmost-position L¹ limit and speed asymptotic share one independent

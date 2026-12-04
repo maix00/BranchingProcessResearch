@@ -374,6 +374,13 @@
       "declarations": [
         "LiteratureProofTest.Mallein2018Stable.SelectedSpeed.exists_speeds_with_lower_rawClock_rate"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/Growth.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.Growth.exists_bounded_supercritical_growth",
+        "LiteratureProofTest.Mallein2018Stable.Growth.exists_growth_deadline_and_margin"
+      ]
     }
   }
 }
