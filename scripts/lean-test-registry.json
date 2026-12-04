@@ -145,7 +145,9 @@
     "LiteratureProofTest/Mallein2018Stable/FunctionalBlocks.lean": {
       "category": "literature",
       "declarations": [
-        "LiteratureProofTest.Mallein2018Stable.FunctionalBlocks.globalCutoff_clockBlocks_of_stableDomain"
+        "LiteratureProofTest.Mallein2018Stable.FunctionalBlocks.globalCutoff_clockBlocks_of_stableDomain",
+        "LiteratureProofTest.Mallein2018Stable.FunctionalBlocks.globalCutoff_transitionBlocks_of_stableDomain",
+        "LiteratureProofTest.Mallein2018Stable.FunctionalBlocks.finitePartition_product_of_uniform_transitions"
       ]
     },
     "LiteratureProofTest/Mallein2018Stable/BlockPathLimit.lean": {
@@ -157,7 +159,361 @@
     "LiteratureProofTest/Mallein2018Stable/FunctionalAttraction.lean": {
       "category": "literature",
       "declarations": [
-        "LiteratureProofTest.Mallein2018Stable.FunctionalAttraction.exists_stablePathLimit_of_index_ne_one"
+        "LiteratureProofTest.Mallein2018Stable.FunctionalAttraction.exists_stablePathLimit_of_stableDomain"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/HorizontalLower.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.HorizontalLower.exists_corridorLowerRate_of_stableDomain",
+        "LiteratureProofTest.Mallein2018Stable.HorizontalLower.horizontalLower_of_sourceScale"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/HorizontalRate.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.HorizontalRate.exists_corridorLogRate_of_stableDomain",
+        "LiteratureProofTest.Mallein2018Stable.HorizontalRate.horizontalLogRate_of_sourceScale"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/EndpointWindows.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.EndpointWindows.exists_endpointLowerRate_of_stableDomain",
+        "LiteratureProofTest.Mallein2018Stable.EndpointWindows.exists_endpointLogRate_of_stableDomain",
+        "LiteratureProofTest.Mallein2018Stable.EndpointWindows.endpointLogRate_of_sourceScale"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/TerminalStep.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.TerminalStep.globalCutoff_fullGrid_ge_terminalLeft_mul_last",
+        "LiteratureProofTest.Mallein2018Stable.TerminalStep.terminalFactor_log_cost_tendsto_zero"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/MovingPartition.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.MovingPartition.globalCutoff_actualMovingCorridor_partition"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/MovingRate.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.MovingRate.continuousLogRate_of_sourceScale"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/UniformStart.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.UniformStart.sup_closedGridLogRate_of_sourceScale"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/BarrierSteps.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.BarrierSteps.firstMoment_crossing_bound",
+        "LiteratureProofTest.Mallein2018Stable.BarrierSteps.siblingMean_of_relativeWeight",
+        "LiteratureProofTest.Mallein2018Stable.BarrierSteps.integrated_siblingMean_of_relativeWeight"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/BarrierPrefix.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.BarrierPrefix.prefix_upper_of_stable_attraction"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/BarrierUpper.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.BarrierUpper.shrinking_prefix_upper_of_stable_attraction",
+        "LiteratureProofTest.Mallein2018Stable.BarrierUpper.shrinking_prefix_upper_of_critical_scale",
+        "LiteratureProofTest.Mallein2018Stable.BarrierUpper.shrinking_crossing_sum_le",
+        "LiteratureProofTest.Mallein2018Stable.BarrierUpper.measure_survival_le_of_shrinking_prefix_bounds"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/BarrierSurvival.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.BarrierSurvival.eventually_measure_survival_le_exp_of_critical_scale"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/MarkedCountLaw.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.MarkedCountLaw.relative_count_observation",
+        "LiteratureProofTest.Mallein2018Stable.MarkedCountLaw.relative_count_law",
+        "LiteratureProofTest.Mallein2018Stable.MarkedCountLaw.immigration_count_condLExp"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SpinalEvent.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SpinalEvent.spinalCorridorCondition",
+        "LiteratureProofTest.Mallein2018Stable.SpinalEvent.spinalCorridorEvent",
+        "LiteratureProofTest.Mallein2018Stable.SpinalEvent.measurableSet_spinalCorridorEvent",
+        "LiteratureProofTest.Mallein2018Stable.SpinalEvent.spinalCorridorEvent_iff_on_ray",
+        "LiteratureProofTest.Mallein2018Stable.SpinalEvent.immigration_count_on_spinalCorridor_condLExp",
+        "LiteratureProofTest.Mallein2018Stable.SpinalEvent.immigration_count_on_spinalCorridor_condLExp_le",
+        "LiteratureProofTest.Mallein2018Stable.SpinalEvent.spinal_count_decomposition",
+        "LiteratureProofTest.Mallein2018Stable.SpinalEvent.spinalCorridorCondition_sibling_iff"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/ReproductiveTail.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.ReproductiveTail.sibling_tail_of_weighted_family_tail",
+        "LiteratureProofTest.Mallein2018Stable.ReproductiveTail.marked_cutoff_of_weighted_family_tail"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SpinalSecondMoment.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.markedCount_mrca_secondMoment",
+        "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.normalDescendantIntegral_le_uniformTubeBounds",
+        "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.markedCount_secondMoment_le_uniformTubeBounds",
+        "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.markedCount_probability_ratio_of_exponentialTubeBounds",
+        "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.ae_mrcaSum_eq_normalRootSum",
+        "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.descendantIntegral_le_originalTubeMean",
+        "LiteratureProofTest.Mallein2018Stable.SpinalSecondMoment.descendantIntegral_le_uniformTubeProbability"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SpinalNumerical.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SpinalNumerical.normalRoot_expWeightIntegral_le",
+        "LiteratureProofTest.Mallein2018Stable.SpinalNumerical.normalRoot_expWeightIntegral_ne_top"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SpinalFirstMoment.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.exists_entrance_box_of_stable_attraction",
+        "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.markedCount_firstMoment_lower",
+        "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.corridor_endpoint_firstMoment_lower",
+        "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.entrance_endpoint_lower",
+        "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.floor_entrance_window",
+        "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.floor_entrance_firstMoment_lower",
+        "LiteratureProofTest.Mallein2018Stable.SpinalFirstMoment.floor_entrance_log_cost"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SpinalSuffix.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SpinalSuffix.exists_remaining_endpoint_lower",
+        "LiteratureProofTest.Mallein2018Stable.SpinalSuffix.eventually_uniform_suffix_upper"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SpinalMomentRate.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SpinalMomentRate.eventually_secondMoment_le_exp",
+        "LiteratureProofTest.Mallein2018Stable.SpinalMomentRate.exists_eventually_firstMoment_lower"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/BarrierLower.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.BarrierLower.eventually_measure_survival_ge_exp_of_critical_scale"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/BarrierBounds.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.BarrierBounds.exists_eventually_survival_bounds"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/RemarkScale.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.RemarkScale.inverse_width_asymptotic",
+        "LiteratureProofTest.Mallein2018Stable.RemarkScale.critical_time_scale_ratio",
+        "LiteratureProofTest.Mallein2018Stable.RemarkScale.polynomial_slack",
+        "LiteratureProofTest.Mallein2018Stable.RemarkScale.gaussian_unit_clock_forces_unit_variance"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/BarrierTimeChange.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.BarrierTimeChange.exists_eventually_largeTime_survival_bounds"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/BarrierCapacity.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.BarrierCapacity.exists_eventually_capacityClock_survival_bounds"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedTrials.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedTrials.measure_candidate_trials_le"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedEndpoint.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedEndpoint.measure_endpoint_excess_le"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedUpper.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedUpper.exists_polynomial_selected_endpoint_bound"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedMean.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedMean.integral_negative_endpoint_le_log",
+        "LiteratureProofTest.Mallein2018Stable.SelectedMean.speed_ge_of_endpoint_probability"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedSpeed.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedSpeed.exists_speeds_with_lower_rawClock_rate"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/Growth.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.Growth.exists_bounded_supercritical_growth",
+        "LiteratureProofTest.Mallein2018Stable.Growth.exists_growth_deadline_and_margin"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/GrowthContinuation.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.GrowthContinuation.hasSurvivingGrowth",
+        "LiteratureProofTest.Mallein2018Stable.GrowthContinuation.measurableSet_hasSurvivingGrowth",
+        "LiteratureProofTest.Mallein2018Stable.GrowthContinuation.exists_survival_growth_probability"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/Absorbed.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.Absorbed.population",
+        "LiteratureProofTest.Mallein2018Stable.Absorbed.population_finiteSlices",
+        "LiteratureProofTest.Mallein2018Stable.Absorbed.population_zero",
+        "LiteratureProofTest.Mallein2018Stable.Absorbed.position_lt_of_mem",
+        "LiteratureProofTest.Mallein2018Stable.Absorbed.exists_capacity_failure_bound"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedLower.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedLower.noCrossing",
+        "LiteratureProofTest.Mallein2018Stable.SelectedLower.measurableSet_noCrossing",
+        "LiteratureProofTest.Mallein2018Stable.SelectedLower.measure_noCrossing_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedLower.exists_growth_failure_bound",
+        "LiteratureProofTest.Mallein2018Stable.SelectedLower.exists_stretchedExponential_noCrossing_bound"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedRestart.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.crossingEvent",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.measurableSet_crossingEvent",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.crossingTime",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.crossingTime_isStoppingTime",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.failure_eq_noCrossing",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.boundedTime",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.boundedTime_coe",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.boundedTime_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.boundedTime_isStoppingTime",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.boundedTime_pos",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.crossing_at_boundedTime_of_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.boundedTime_measurable",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.boundedTime_integrable",
+        "LiteratureProofTest.Mallein2018Stable.SelectedRestart.one_le_mean_boundedTime"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedCycles.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycles.selectedPopulationRankPosition_le_cycleState",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycles.cycleState",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycles.cycleState_zero",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycles.cycleState_time_succ",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycles.cycleState_position_succ",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycles.run_le_cycleState",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycles.cycleState_increment",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycles.abs_cycleState_increment_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycles.cycleState_increment_lt_of_crossing"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedCycleLaw.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.duration_integrable",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.one_le_mean_duration",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.abs_mark_snd_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.stoppedShift_iterate_eq",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.mark_snd_eq_cycleState_increment",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.mark_fst_eq_cycleState_increment",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.run_eq_infiniteOffspringRun",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.duration_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.duration_pos",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.maximum_lt_of_crossingTime_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.run",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.run_adapted",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.maximum",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.maximum_adapted",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.crossingTime",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.crossingTime_isStoppingTime",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.duration",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.duration_coe",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.duration_isStoppingTime",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.mark",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.mark_measurable_stopped",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.marks_independent",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.mark_identDistrib"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedFailure.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedFailure.failure",
+        "LiteratureProofTest.Mallein2018Stable.SelectedFailure.measurableSet_failure",
+        "LiteratureProofTest.Mallein2018Stable.SelectedFailure.failure_iff",
+        "LiteratureProofTest.Mallein2018Stable.SelectedFailure.measure_failure_eq_noCrossing"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedCycleMoment.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleMoment.mean_displacement_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleMoment.cycle_mean_ratio_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleMoment.displacement_memLp",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleMoment.integral_sq_displacement_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleMoment.bad_event_integral_le"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedCycleSpeed.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleSpeed.speed_le_cycle_mean",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleSpeed.exists_speed_le"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedLowerSpeed.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedLowerSpeed.exists_speeds_with_upper_rawClock_rate"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedLimit.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedLimit.exists_speeds_with_rawClock_limit"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedCycleFirstMoment.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleFirstMoment.displacement_integrable",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleFirstMoment.event_integral_abs_displacement_le"
       ]
     }
   }

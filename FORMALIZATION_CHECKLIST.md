@@ -34,13 +34,40 @@ Write $c=\pi^2\sigma^2/2$, $L_n=\log N_n$ and $H_n/L_n^3\to t>0$.
 | Theorem 1.2: logarithmic speed | Centered positive finite spinal variance, boundary/nonempty assumptions, leftmost first moment and weak spinal tail (supercriticality derived); $L_N^2v_N\to c$ | Proved: `Frontier/AsymptoticSpeed/Limit/Speed.lean` | Original fourth-moment/Cauchy–Schwarz route: `LiteratureProofTest/Wang2026AsymptoticSpeed/Speed/FourthMoment.lean`. Historical first-moment variant is separately labeled, not identified with every line of the dissertation. |
 | Mallein weak-tail endpoint strengthening, arXiv:1503.03762v2, condition (1.9) | $0<a\le1$ has polynomial tails and probability convergence; **all $0\le a\le1$ have $L^1$ and expectation convergence** under nonempty normalized offspring, weak reproductive tail, centered positive finite spinal variance and the leftmost positive first moment | Proved: `EndpointDeviation/Endpoint/Sequence/FiniteVariance.lean`, `FirstMoment/Basic.lean` | Actual cutoff and MRCA estimates are in `docs/architecture/SPINAL_WEIGHT_TAIL_AUDIT.md`; no finite cross weight or separate supercriticality is imposed. |
 | Noncentered physical-law endpoints and speed | **Proved for the actual raw model:** `β>0`, finite positive `Φ(β)=e^(−βv*)`, nonempty offspring, centered original tilted increment `Y=β(X−v*)` with `σ_Y²>0`, weak relative reproductive tail and physical leftmost positive first moment. All `0≤a≤1` zero-start endpoints obey `(M_H−v*H)/log N → (−a+π²σ_Y²t/2)/β` in `L¹`, with `H/log³N→t>0`. Every deterministic nonempty initial cloud of size at most capacity has a common a.s./`L¹` speed and `(log N)²(v_N−v*)→π²σ_Y²/(2β)`. No supplied ordering or raw `ψ(β)=0` premise | `EndpointDeviation/Endpoint/Sequence/FirstMoment/Noncentered.lean`, `Frontier/AsymptoticSpeed/Limit/Noncentered.lean` | Existing raw/sorted/affine actual trajectory-law equalities and centered proofs are reused. `Spine/Tilted/Affine` and `SpinalWeightTail/Affine` identify the original normalized intensity and joint relative tail, not an assumed independent bias. No path-supremum `L¹` convergence or variational log-Laplace characterization is asserted. |
-| Mallein, arXiv:1503.03762v2, complete stable-spine article | **Open literature-formalization milestone.** Finite-variance weak-tail endpoints/speeds and general stable small-deviation tools do not establish all α-stable branching barriers, selection comparisons or the article's main speed formula | Source inventory and an independent local-block `LiteratureProofTest` now exist. Scale-free rare-noise transition retention and all-horizon return concatenation are proved; (2.5) implies vanishing local block loss with the global cutoff unchanged. Actual scalar attraction to a general stable limit now derives strictness and supplies the functional limit and strict window masses (α<2, explicit index-one sine condition), giving marked central-core block returns without assumed tightness or process data. The raw clock constant and floor-block spatial ratio are now derived from attraction, with the actual non-unit factor retained. Full stable marked rate, general entry/terminal windows, barriers and selection speed remain open | [Stable-spine audit](docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md) records each v2 result, norming/endpoint/index-one issues and publication collation still open. No silent repair or full-paper completion claim; the stable restart extension remains unproved. |
 | Strictness and independence examples | Weak tail with infinite cross weight; weak tail with infinite raw leftmost first moment; weak tail with infinite spinal mark square | Proved: `BranchProc/Probability/BranchingRandomWalk/Examples/SpinalWeight.lean`, `LeftmostMoment.lean`, `SpinalMarkMoment.lean` | Three different examples; one does not establish the other independence claims. |
 
 WANG Yiyang, *Asymptotic Speed of the N-Branching Random Walk with Infinite
 Offspring*, Fudan University dissertation (2026), Chapters 3–4. Numbers refer
 to the compiled PDF. The reference-test manifest records exact recovery versions
 and source correspondence; compile success alone is not source verification.
+
+## Stable-spine branching barriers
+
+Owner paths in this table are relative to `BranchProc/Probability/BranchingRandomWalk/`.
+
+| Source result | Hypotheses and conclusion | Status and production entry | Reference route / boundary |
+| --- | --- | --- | --- |
+| Mallein, arXiv:1503.03762v2, complete stable-spine article | **Open.** Full article assumptions (1.9)/(1.10), stable norming and all source constants remain distinguished from the finite-variance extensions | **Proved:** scalar-to-functional attraction for all 0<α≤2 without extra index-one centering or original variance; horizontal/uniform-start/continuous marked full-grid small deviations at the actual clock; the complete raw-clock quantitative Lemma 3.3 upper below; actual relative-mark count law, full-spine conditioning, complete tree/generation integral transfer, numerical actual-count second moment, derived finite-positive Cauchy–Schwarz denominator and complete raw-clock Lemma 3.4 lower below | **Remaining:** printed limiting-law clock/inverse calibration, §4 growth/restart opposite speed bound; exact version and source distinctions in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`. |
+| Mallein v2 Lemma 3.3, original-clock quantitative form | Original normalized offspring law, scalar spinal attraction, actual reference escape/clock, critical balance; positive w with θ=K w^(−α)−w/(α+1), K=−d C 2^α | **Proved:** `Spine/Barrier/StableUpper.lean` gives P(survival below θa_n j/n)≤exp(a_n(−w+ε)) eventually, every ε>0. No finite cross moment, finite original variance, finite family or nonextinction premise | Independent source route: `LiteratureProofTest/Mallein2018Stable/BarrierSurvival.lean`. Common finite mesh, thresholds and n prefactor are derived. Root equation avoids adding an inverse-function model; printed source-clock equivalence remains a separately stated audit obligation. |
+| Mallein v2 Theorem 3.1, original-clock quantitative bounds | Original normalized raw offspring, zero-centered two-sided stable attraction, original weighted tail with explicit kappa_X prefactor, a_n→∞ and a_n*kappa_X(a_n)/n→1; K=-d*C*2^alpha>0 | **Proved:** `LiteratureProofTest/Mallein2018Stable/BarrierBounds.lean` derives w>0 with theta=K*w^(-alpha)-w/(alpha+1), and the actual survival probability lies between exp(-((K/theta)^(1/alpha)+epsilon)*a_n) and exp((-w+epsilon)*a_n) ultimately | One identical clock/escape tuple for the two original-proof bounds; no supplied root, suffix rate or moment envelope. Printed limiting-law clock calibration and Remark 3.2 remain separate. |
+
+Remark 3.2's deterministic scale conversion and inverse-width asymptotic
+are now proved in `LiteratureProofTest/Mallein2018Stable/RemarkScale.lean`.
+The actual large-time changed-barrier probability statement is now proved in
+`BarrierTimeChange.lean`, in quantitative raw-clock form of (3.6), for any
+fixed positive slope and every H_n/n→h with sufficiently large fixed h.
+The exact finite-theta (3.5) coefficient is not separately exposed. The same
+probability entry now accepts arbitrary L_n→∞, v_n*kappa_X(L_n)→s and
+H_n/(L_n*kappa_X(L_n))→h. Its auxiliary critical sequence is constructed
+from slow variation by Core's existing discrete inverse. `BarrierCapacity.lean`
+proves the actual one-root polynomial N rates at exact floor capacity-clock
+horizons; the actual selected endpoint and upper-speed direction are now proved below.
+The same module proves the corrected independent polynomial slack for
+Lemma 4.7 and a Gaussian clock-variance compatibility check. The source
+clock/tail-prefactor calibration and the §4.8 growth-time/vertical-margin
+issues are explicitly audited; none is hidden as an additional hypothesis.
+The all-positive exact-root infimum in printed (1.7) has a Gaussian small-root
+obstruction, recorded analytically (not yet a Lean counterexample theorem).
 
 ## Dissertation Chapter 3 estimates (PDF numbering)
 
@@ -146,3 +173,323 @@ See `LiteratureProofTest/Wang2026AsymptoticSpeed/Palomar/README.md` for the prec
 pending adapter boundary; keep that boundary distinct from mathematical theorem
 completion. Fixed Git dependencies and module headers are packaging work, not
 stronger mathematical claims.
+
+### Mallein §3: current upper and lower boundaries
+
+The full original-clock upper is now proved in Core
+`Spine/Barrier/StableUpper.lean` and independently reassembled in
+`LiteratureProofTest/Mallein2018Stable/BarrierSurvival.lean`. The preceding
+prefix, shrinking-energy and finite crossing-sum entries are components of
+this complete probability estimate, not remaining assumed target estimates.
+Every prefix is on one finite mesh with a common threshold. Core's scale
+owner proves n=O(a_n³) and log(n)/a_n→0 from only local finiteness, a_n→∞
+and a positive eventual lower balance; neither regular variation nor an
+original increment moment is added. The exponential API handles zero
+survival probability correctly. The raw-clock constant and implicit positive
+root remain explicit; source printed-clock/inverse identification is separate.
+
+**Combined bounds:** `BarrierBounds.lean` now combines the raw-clock Lemmas 3.3 and 3.4
+with one common escape/clock tuple, in quantitative two-sided Theorem 3.1
+form. The positive width root is derived by the intermediate-value theorem.
+Printed-clock calibration and the opposite §4 speed direction remain open; raw-clock
+Remark 3.2 large-time probability bounds are proved in `BarrierTimeChange.lean`.
+
+### Mallein v2 Lemma 3.4: proved original-clock lower bound
+
+**Actual objects and law:** `MarkedCountLaw.lean` identifies the relative-mark
+count with the existing actual state-tree count; no replacement tree or count
+is retained. Original raw marks are arbitrary measurable marks, with their
+probability law and exponential normalization explicit. Infinite families and
+counts are allowed before the estimates derive finiteness.
+
+**Exact source cutoff:** writing B for the all-family relative log weight and
+S for the siblings-only relative weight, the physical finite-weight identity
+1+S=exp(B) gives log S≤R iff B≤log(1+exp(R)). Zero siblings have log S=−∞.
+`ReproductiveTail.lean` transfers (1.9) to the non-strict siblings-only tail
+by event domination, without assuming equality of the two marks or tails.
+Native biased-tree support derives finite family weight along the spine; no
+extra family-moment premise is imposed.
+
+**Full event and conditional integration:** `SpinalEvent.lean` observes the
+whole finite spine and its actual family records in the existing normal-line
+information. `SpinalSecondMoment.normalDescendantIntegral_le_uniformTubeBounds`
+transports the complete measurable count/event integrands with
+`treeKernel_generations` and `pathKernel_eq_generationPathLaw`, then uses
+native countable nonnegative integration to sum actual normal-descendant
+estimates. Event/family independence and generation observability of a
+line are not assumed. The actual MRCA/first-normal-root identification
+retains physical ancestors and endpoints.
+
+**Actual numerical second moment:** for the existing count C and whole spinal
+event A, `markedCount_secondMoment_le_uniformTubeBounds` proves
+
+    E[C²] ≤ exp(V_n) P_hat(A) [1+Σ_(k<n) exp(V_n−L_(k+1)+R) q_(k+1)].
+
+Here q_j bounds the unmarked suffix tube probability uniformly in its start.
+The identified scalar spine path law gives P_hat(A)≤q_0. No second moment
+of the original offspring family, finite cross weight or extra reproductive
+tail condition is used in this finite-generation bound.
+
+**Derived probability ratio:**
+`markedCount_probability_ratio_of_exponentialTubeBounds` takes real
+exponential envelopes q_j=exp(b_j), derives a finite strictly positive
+explicit denominator S, proves E[C²]≤S, and returns (E C)²/S≤P(C≠0).
+No target moment or positive mass of A is assumed. The obsolete conditional
+`markedCount_probability_ratio` wrapper is removed, without aliases; the
+existing process-free Cauchy–Schwarz theorem supplies that general use.
+`SpinalNumerical.lean` independently retains the source root-weight summation
+without calling Core's completed numerical bound.
+
+**Actual finite-n first-moment entrance:** `SpinalFirstMoment.lean` extracts
+exp(endpoint) from the original joint marked-walk identity for the same
+actual tree count. Native killed marked-step kernel composition gives the
+forced-prefix mass times the uniform remaining-horizon endpoint mass.
+The final window is retained throughout. The prefix p=floor(εa_n) keeps
+its actual [xp,yp] interval (reflected: [−yp,−xp]); explicit floor estimates
+put the drifted entrance into a fixed scaled compact interval. Its positive
+box mass r contributes precisely ε log r after logarithmic normalization.
+Core's general `Additive.lintegral_relativeMarkedPathCount` identifies the
+actual first moment with the original joint marked-walk integral and is
+proved from existing count-law transport and markedPathManyToOne, without
+a new law or count. No finite family or cross moment is required.
+
+**Asymptotic assembly now proved:** `SpinalSuffix.lean` supplies the
+remaining-horizon marked endpoint lower and a common finite-mesh upper
+for all suffix lengths. `SpinalMomentRate.lean` derives the actual first
+and second moment exponents, including entrance/inset parameter selection.
+`BarrierLower.eventually_measure_survival_ge_exp_of_critical_scale` yields
+
+    P(original survival below theta*a_n*j/n)
+      >= exp(-((K/theta)^(1/alpha)+epsilon)*a_n)
+
+for every theta,epsilon>0, with K=-d*C*2^alpha>0 and
+a_n*kappa_X(a_n)/n→1. The positive marked entrance box follows from scalar
+attraction and two-sided stable support; (1.9) supplies the original global
+cutoff without extra moment assumptions. Native Cauchy–Schwarz and the
+existing state-tree law connect the actual count to physical BRW survival.
+No assumed box, suffix rate, second moment or survival probability is an input.
+
+**Still open:** printed-clock/inverse calibration and §4.
+The raw-clock Remark 3.2 large-time probability bounds are now proved.
+The raw-clock Theorem 3.1 quantitative bounds are assembled in
+`BarrierBounds.lean` with the derived positive root and a common threshold.
+The complete article is not claimed. Historical checkpoint
+evidence is retained in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`.
+
+
+§4 candidate-union step: `Mallein2018Stable/SelectedTrials.lean` now uses the
+actual full-candidate N-selection population and proves T N times the original
+single-subtree event probability. Overlapping trials need no independence.
+Core's finite-prefix failed-window induction proves source Lemma 4.6 with
+arbitrary initial position. SelectedEndpoint now composes ancestor membership,
+the ordinary subtree window and the large-step bound into the finite-horizon
+probability estimate below. The logarithmic-scale polynomial and upper-speed
+assembly are now proved below. All stable-clock and source-normalization caveats above
+remain in force.
+
+
+§4.7 actual endpoint inclusion and large-step term: SelectedEndpoint.lean
+now proves n N [exp(-R)+rho_m(-v)] for the actual selected endpoint excess
+above v(n-m)+Rm, 1≤m≤n and v≤R (right-source orientation via reflection).
+Core's selected PathWindow theorem identifies the ordinary subtree event on
+the same field. The existing single-root endpoint bound at one generation
+supplies exp(-R), without new moments. These logarithmic window margins, independent d/eta assembly and
+expectation/speed integration are now proved in the following checkpoint. This finite-horizon statement does not assert printed-clock
+calibration or completion of the full source Lemma 4.7.
+
+
+### Mallein §4.3: raw-clock upper-speed direction
+
+`SelectedUpper.lean` derives the actual polynomial endpoint bound with
+independent slope d and time exponent eta. `SelectedMean.lean` proves
+E[M^-]≤log(N)+1 and the finite-block mean/speed comparison.
+`SelectedSpeed.lean` derives the existing physical fixed-N a.s./L¹ speeds
+for arbitrary deterministic full-capacity initial clouds, and
+∀c<K, eventually c≤κ_X(log(N))v_N for left selection.
+This is the source right-selection upper-speed direction.
+The constant K=-b C 2^α includes its actual clock and stable escape
+certificates. The same theorem covers every 0<α≤2; constants need not
+be uniform in α. It uses the original weighted κ-tail, nonempty offspring,
+normalization and leftmost first moment; source (1.10) is stronger.
+The opposite direction still requires the source survival-then-growth and
+restart proof, and literal printed norming remains separately audited.
+No whole-article completion or weaker assumptions for the opposite bound
+is claimed.
+
+
+### Mallein v2 Lemma 4.8: growth input and strict deadline budget
+
+`Growth.exists_bounded_supercritical_growth` derives a measurable binary
+subfamily with every selected edge potential ≤M, mean rho>1, and
+P(Z_floor(gamma log(N))>N)≥p>0 eventually, under only raw nonempty and
+supercritical offspring. Infinite original mean is allowed. It reuses the
+existing normalized population limit, with gamma=2/log(rho). Every actual
+selected generation-j path has displacement ≤M*j.
+`Growth.exists_growth_deadline_and_margin` proves survival plus growth fits
+the exact deadline for sufficiently large fixed lambda, with strict vertical
+slack at every growth generation. It needs only divergence of the clock.
+The actual selected surviving-root/fresh-growth probability product is now
+proved in `GrowthContinuation.lean`. Core's `Law/Causal/Restarted/Threshold.lean`
+proves the strict full actual N-slice comparison through first overflow for
+finite causal auxiliary populations. The existing guarded finite-slice line-killed population now contains the
+actual surviving/growth path family, with strict positions at every positive
+generation. `Absorbed.exists_capacity_failure_bound` proves the independent-root
+terminal non-overflow bound exp(-N*p*rho_m), using only a.e. finite original
+exponential weight to remove the guard. `SelectedLower.lean` now transfers the original full-path no-crossing event
+through the same product-law installed trajectory and derives exp(-N^delta)
+for every sufficiently large fixed lambda at the original stable clock.
+First overflow is compared in its own generation with strict whole-slice
+inequalities, including ties. `SelectedRestart.lean` additionally identifies the actual first crossing
+stop, the bounded positive first-cycle duration and its finite expectation,
+and proves that true failure is exactly {tau>H}; tau=H remains success.
+Core random-clock comparisons derive fixed-length bounds and IID-cycle
+mean-ratio bounds without clock/reward independence. The subsequent same-row/joint-mark and square-budget checkpoints below now
+close the actual successive-cycle law, reset domination and failure moments.
+The final stable restart lower speed remains open. The arbitrary-lambda source assertion
+and printed normalization remain separately audited. No lower-speed
+completion or first-moment replacement for its squared-moment step is claimed.
+
+### Mallein v2 §4.4: successive same-row reset comparison
+
+`SelectedCycles.lean` now proves coordinatewise domination at all cycle
+boundaries for the existing actual ranked selection run, and explicitly
+transfers it to the original root-indexed selected population. Translation
+identifies the reset increment with the maximum zero-initial shifted run;
+its absolute value is bounded by the existing sum of leftmost-child envelopes,
+and strict crossing bounds the actual increment by slope times duration.
+The deterministic cycle construction is source-specific Research support,
+with no new Core model, moment or independence premise. The following checkpoints close the bounded stopped-shift joint IID law
+and integrated original square-moment estimate. Final stable lower-speed
+assembly remains open. Source
+arbitrary lambda and printed norming remain independently audited.
+
+### Mallein v2 §4.4: actual stopped-row joint marks
+
+`SelectedCycleLaw.lean` now closes the successive joint-mark law: the original
+rank-batch run (using its existing a.e.-inactive measurable repair) is adapted
+to the strict row-prefix filtration. First strict crossing clipped at H is a
+positive bounded stopping time for H>0. Duration and maximal cycle endpoint
+are jointly measurable at that time. General Core stopped-tail freshness
+and stationary extraction give full mutual independence and identical joint
+laws, not independence between duration and displacement or between whole
+shifted future fields. The iterated stopped shift is exactly the shift by
+`SelectedCycles.cycleState`'s cumulative time, and its two marks are exactly
+the time/reset-position increments. E[T]>=1 and the full-H displacement
+envelope budget are derived. The next checkpoint closes source failure-law transfer and the original
+square-moment budget. Stable lower-speed assembly remains open. No arbitrary-lambda
+or printed-normalization completion is asserted.
+
+### Mallein v2 §4.4: true failure, square budget and actual finite-N speed
+
+`SelectedFailure.lean` identifies the row event {tau>H} exactly in measure
+with `SelectedLower.noCrossing` under the original field law, by the existing
+spatial-rank row law and complete full-population enumeration. Success at
+tau=H is retained. `SelectedCycleMoment.lean` derives
+E[D²]<=H² N E[Xi_0²], the true-failure Cauchy–Schwarz budget, and
+E[D]/E[T]<=c+sqrt(H² N E[Xi_0²])*sqrt(P(tau>H)), using E[T]>=1.
+The only new source moment is the original extreme-child square moment (1.10).
+Ordered slot zero identifies that extreme; neither a cross moment nor a
+finite stable variance is added. Reusable envelope facts now belong to Core's
+existing selection envelope owner, replacing their private Kingman copies.
+
+`SelectedCycleSpeed.lean` telescopes the actual joint IID duration/displacement
+marks to the same-row reset process. Its coordinatewise domination gives
+v_N<=E[D]/E[T]. Existing Kingman convergence derives the actual speed from
+(1.10); it is not a missing input of `exists_speed_le`. This is a finite-N
+speed budget, not the stable asymptotic. Remaining: combine the certified
+large-fixed-lambda exp(-N^delta) failure bound, kappa(log N)=O(log² N) and
+H=O(log³ N), show the kappa-normalized square error tends to zero, and
+identify the source velocity orientation. Printed norming and arbitrary-lambda
+claims remain separately audited. First-moment weakening has not been claimed.
+
+### Mallein v2 §4.4: stable original-square-moment lower speed
+
+`SelectedLowerSpeed.exists_speeds_with_upper_rawClock_rate` closes the
+restart lower-speed direction at the certified original increment clock.
+For the reflected left-selected model, it derives actual original-field
+endpoint speeds (every deterministic full-capacity initial population) and
+for every c>K the eventual inequality kappa_X(log N)*v_N<c.
+Reflection gives the source right-selected lower bound. K>0 comes with
+the explicit identity K=-b*C*2^alpha, the derived clock ratio
+kappa_X(B_n)/n -> b>0 and the stable path escape-rate certificate.
+No absolute-root norming equivalence is an input.
+
+The proof fixes epsilon from c-K, then takes one fixed lambda=lambda0+1
+above the growth threshold. The already derived logarithmic-square clock
+bound implies the horizon is logarithmic-cubic. The new internal scale lemma
+uses native exponential-versus-power asymptotics to prove the entire
+clock-normalized square-moment failure error tends to zero. Source moment
+(1.10), not a cross moment or finite stable variance, supplies the constant
+E[Xi_0²]. The true failure is tau>H, including tau=H in success. Existing
+rank-batch law and deterministic origin-to-initial-state speed transfer
+identify the conclusion on the actual field; no fresh artificial endpoint
+model is introduced. General stable indices 0<alpha<=2 remain covered.
+
+This supersedes the earlier open stable-assembly items, not the independently
+audited printed-clock/small-root issues. The opposite speed direction is
+already proved in SelectedSpeed. Combining both directions under one common
+certificate and calibrating the exact printed normalization remain distinct
+from this source lower direction. Fixed-N L1 existence was already proved
+by the existing selection entry and is not reproved by the restart argument.
+First-moment weakening of this lower direction is still unproved.
+
+### Mallein v2 Theorem 1.1: one common raw-clock speed limit
+
+`SelectedLimit.exists_speeds_with_rawClock_limit` now identifies the two
+one-sided constants and velocities, and proves the complete raw-clock limit
+kappa_X(log N)*v_N -> K>0 and its source-sign form
+kappa_X(log N)*(-v_N) -> -K. Its raw StepLaw hypothesis is the actual
+ordered-extreme square moment (1.10); sortedness of the raw law is not an
+assumption. Sorting/projection preserves the offspring mean, boundary
+identity, tilted law and source (1.9) tail, and transports the square moment.
+The first moment used for fixed-N a.s./L1 existence is derived from it.
+The result includes those original-field convergences for every deterministic
+full-capacity initial vector.
+
+Clock-limit uniqueness gives the same b. Existing unit-interval stable path-law
+uniqueness gives the same law, hence escape-limit uniqueness gives the same C
+and K=-b*C*2^alpha. A.s. uniqueness on the same actual field gives the same
+v_N for both bounds. Neither constant matching nor speed matching is an input.
+The common source-(1.9) integral transport is extracted to the internal
+Lemmas/Selection/Law module and reused by the old and new entries.
+
+Still open is the literal printed limiting-Y L* convention, including (1.7)
+inverse/small-root calibration. No printed form is exported without that proof.
+For a printed multiplier r_N, sufficient separate calibration would identify
+r_N/kappa_X(log N)->r>0 and the printed escape constant as r*K. These are
+source-normalization obligations, not added hypotheses of this public theorem.
+First-moment weakening of the source restart direction is still unproved.
+
+### Audit of Theorem 1.1 correspondence and first-moment investigation
+
+The source actual velocity is v_N (1.1); nu_N in sections 4.2–4.4 is its
+positive comparison scale. Earlier README/audit descriptions using nu_N for
+-speed were incorrect and are corrected. Write u_N for the formal minimum-
+selected speed, so source actual v_N=-u_N. The formal statement and its two
+limit signs did not change.
+
+For each fixed N>0 and deterministic full-capacity initial vector, the entry
+proves a.s. and L1 convergence of M_n/n as n->infinity. Separately it proves
+the deterministic N->infinity limit kappa_X(log N)*u_N->K. It does not prove
+a joint H_N,N endpoint L1 limit, a path-uniform limit, or all N particle ranks.
+Source Lemma 4.4's common all-rank speed and diameter/variational statements
+remain separate source-reproduction items. Literal printed normalization is
+still separately open. The complete explicit hypothesis table and the restart
+comparison are recorded in the audit below.
+
+`SelectedCycleFirstMoment.displacement_integrable` now proves actual cycle
+integrability from the first absolute extreme moment. For a raw StepLaw,
+existing boundary normalization plus HasLeftmostFirstMoment derive that
+hypothesis; the one-sided source assumption would be E[(-max L)_+]<infinity.
+`SelectedCycleSpeed.speed_le_cycle_mean` is weakened to this first moment,
+and all original-square-moment callers are migrated without an alias or second
+speed-comparison proof. The original main theorem still retains source (1.10).
+
+`event_integral_abs_displacement_le` proves the actual same-cycle bound
+E[|D|;A] <= H*b*P(A)+H*N*E[(|Xi_0|-b)_+] for every real b and event A,
+without event independence or a square moment. This bound alone does not give
+the needed uniform asymptotic under arbitrary L1 tails. Wang's earlier-deadline
+single-path failure estimate applies to a different endpoint/event and cannot
+be substituted into Mallein's all-N reset without a new comparison/information
+proof. A leave-one-original-root conditioning estimate is a candidate source-
+faithful next bridge, not a proved first-moment speed theorem.

@@ -65,7 +65,14 @@ class LiteratureProofRunnerTests(unittest.TestCase):
         self.assertFalse((runner.ROOT / 'BranchProc').exists())
         self.assertTrue(any(lib['name'] == 'LiteratureProofTest' for lib in config['lean_lib']))
         workflow = (runner.ROOT / '.github/workflows/literature-proofs.yml').read_text()
-        self.assertNotIn('continue-on-error: true', workflow)
+        # Optional cache retrieval must not weaken proof verification.
+        steps = workflow.split('\n      - ')
+        proof_workflow = '\n      - '.join(step for step in steps if not (
+            step.startswith('uses: actions/download-artifact@')
+            and '\n        id: dependency-download\n' in step))
+        self.assertIn('run: python3 scripts/check.py', proof_workflow)
+        self.assertIn('run: python3 scripts/check-result-interface.py', proof_workflow)
+        self.assertNotIn('continue-on-error: true', proof_workflow)
         self.assertNotIn('needs:', workflow)
 
 

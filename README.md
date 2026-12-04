@@ -12,6 +12,23 @@ python3 scripts/check.py --output-dir .lake/research-checks
 python3 scripts/check-result-interface.py
 ```
 
+The Mallein stable-spine reproduction proves marked moving-corridor rates
+for all 0<α≤2, the actual-BRW two-sided barrier bounds corresponding to
+Theorem 3.1, and the two-sided selected-speed limit at the original increment
+clock. Under the original extreme-child square moment (1.10) and weighted
+tail assumptions, the minimum-selected endpoint speed u_N satisfies
+κ_X(log N)u_N→K>0. The source maximum-selected actual velocity is v_N=-u_N,
+so κ_X(log N)v_N→-K. Mallein's ν_N is the positive comparison scale, not
+that actual velocity. Fixed N and every deterministic full-capacity initial
+population have a.s./L¹ convergence of the selected minimum divided by time.
+Both sides share the derived clock/escape certificate K=-b C 2^α.
+The upper-speed direction alone is proved under the leftmost first moment.
+
+Printed limiting-law clock calibration and a first-moment version of the
+full limit remain open. Exact assumptions, source-number correspondence and
+remaining article obligations are in the [status index](FORMALIZATION_CHECKLIST.md)
+and [source audit](docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md).
+
 The N-BRW leftmost-position L¹ limit and speed asymptotic share one independent
 Challenge/Solution/Comparator interface in `Results/NBranchingRandomWalk/`.
 Its ordinary nested project contains two intentional Challenge placeholders;
