@@ -18,7 +18,10 @@ Theorem 3.1 at the explicit original increment clock. The positive entrance
 box, exact floor prefix, global mark cutoff, actual moments and Remark 3.2
 large-time actual-BRW probability bounds are proved, including exact
 capacity-clock polynomial bounds. Critical-scale existence is derived.
-Printed-clock/tail-prefactor calibration and the selected-speed chain remain open; see [the status index](FORMALIZATION_CHECKLIST.md) and
+The actual fixed-N a.s./L¹ speeds and the raw-clock upper-speed direction
+(right selection), with explicit clock/escape constant, are proved for all
+0<α≤2 under the weighted tail and leftmost first moment. The opposite
+growth/restart bound and printed-clock/tail-prefactor calibration remain open; see [the status index](FORMALIZATION_CHECKLIST.md) and
 [source audit](docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md).
 
 The N-BRW leftmost-position L¹ limit and speed asymptotic share one independent

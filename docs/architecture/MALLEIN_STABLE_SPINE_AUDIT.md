@@ -3070,3 +3070,89 @@ tests. Core is pinned to the exact public SHA above, without development
 LEAN_PATH overrides. Only factual verification/checklist text changed after
 validation. The selected polynomial asymptotic and speed assembly are still
 unclosed; these checks certify the stated finite-horizon bound.
+
+
+## §4.3: selected polynomial probability and upper speed (2026-12-04)
+
+Core `a52c0a6312961fe92a9fda5c5e040954dce9865a` supplies a generic
+probability-space fact: B≥1 and E exp(-X)≤B imply integrability of X^-
+and E[X^-]≤log(B)+1, from X^-≤log(B)+exp(-log(B))*exp(-X).
+Its exponential integrability step is shared with the existing fourth-moment
+proof; no parallel endpoint process or extra moment hypothesis is introduced.
+
+`SelectedUpper`, `SelectedMean`, `SelectedSpeed` complete one direction.
+For d∈(0,1/2), choose s=(1-d)K and
+eta=((1-d)^(-1/alpha)-1)/4>0. The ordinary barrier trial has probability
+at most N^(-1-2eta); at n=floor(N^eta), the actual candidate union and
+large-step term yield probability at most 2N^(-eta) for an actual selected
+particle below (1-2d)K*n/κ_X(log(N)) in the left convention.
+The logarithmic margin is proved, not assumed. A fixed positive truncated
+second moment and its monotonicity imply κ_X(log(N))≤C(log(N))² eventually;
+therefore κ_X(log(N))*(log(N)+1)/floor(N^eta) tends to zero without finite
+original variance or a new regular-variation hypothesis.
+
+For M the existing actual selected minimum, a,p≥0 and P(M≤a)≤p,
+E[M]≥a(1-p)-E[M^-]≥a(1-p)-(log(N)+1). The existing fixed-block
+mean/speed comparison gives the same lower bound divided by n for the
+left speed. The fixed-N a.s. and L¹ speeds are derived from the established
+first-moment theorem, not assumed by the final entry; every deterministic
+full-capacity initial cloud is covered. Thus every c<K is eventually below
+κ_X(log(N))*v_N. Reflecting positions gives the source upper-speed side.
+The theorem retains K=-b C 2^alpha with its clock and stable-path escape
+certificates; it does not identify K with the unresolved literal printed
+(1.6)/(1.7) normalization. The raw weighted relative-tail integral is
+transported exactly at each threshold through the existing joint score law;
+no quadratic finite-variance tail predicate is substituted.
+
+Source (2.4) is the all-time exponential first-passage bound, not a separately
+printed log(N)+1 identity. Our expectation step uses the existing exponential
+envelope directly instead of repeating the source tail integral. This is a
+local analytic simplification with the same constant and moment assumptions;
+the actual coupling, candidate union and speed proof strategy are unchanged.
+Only the leftmost positive first moment is required on this side. A checked
+example derives it from source (1.10)'s reflected square moment; this does
+not weaken the full theorem until the opposite side is proved.
+
+### Next dependency: source Lemma 4.8
+
+The source order is survival for m generations followed by
+q=floor(gamma log(N)) generations of growth, not the thesis initial-growth
+restart. Source (1.3)'s supercriticality is needed here: a homogeneous
+edge-truncated subfamily gives a genuine supercritical GW contained in the
+line-killed BRW. Bounded truncation permits the normalized-GW limit without
+adding raw offspring moments. Choose gamma log(rho)>1 for N+1 descendants.
+Capacity overflow is success here, so the existing capped growthTrialSuccess
+(which treats overflow as failure) must not be reused as that event.
+The current generic finite-slot normalized-growth proof is owned by the old
+selected-path speed subtree; the next implementation must reuse/generalize
+that proof at the proper population owner rather than duplicate it.
+
+The vertical budget requires R*q≤epsilon*nu*m+(1+2epsilon)*nu*q.
+Strict R*q<epsilon*nu*m also resolves atoms/ties: survival at the weaker
+slope and strict budget put descendants strictly beyond the target line
+at overflow. The route currently certifies sufficiently large fixed lambda,
+which suffices for speed, not the source's literal arbitrary-lambda assertion.
+For a deadline H=floor(lambda log(N)κ_X(log(N))), reserve survival time
+floor((lambda/2)log(N)κ_X(log(N))) and prove m+q≤H; do not silently
+replace m+q by m. Independent root forests then amplify success.
+In the restart step the true failure is {tau>m}; {min(m,tau)=m} also
+includes successful tau=m. The sufficient crude bad-event L² budget is
+m*sqrt(N E[M²])*sqrt(P(failure)), not an unproved sqrt(Nm) improvement.
+These growth/restart observations are a proof plan and source audit only,
+not yet formal probability theorems. Frozen thesis/PDF and main are untouched.
+
+
+Checkpoint validation: Core report
+`.lake/mallein-log-first-moment-final/report.json` records exit 0 for the
+12,573-job full build, 201 fresh required regressions and named axiom audits,
+68 tooling tests, import boundaries and Mathlib style. Research pins public
+Core `a52c0a6312961fe92a9fda5c5e040954dce9865a`; all other dependency
+metadata is unchanged. Research final report
+`.lake/mallein-selected-speed-final/report.json` records exit 0 for the final
+11,342-job full build, all 48 fresh literature modules / 108 named
+declaration axiom audits, the native result interface, all four final changed
+modules' Mathlib style and four tooling tests. The final tail-law observation
+is local to SelectedSpeed, not a separate Lemmas interface. The obsolete
+helper name in the first style command was removed and style rerun on the
+actual final modules. No additional axioms or sorry are introduced. Only this
+factual validation paragraph was added after the checks.

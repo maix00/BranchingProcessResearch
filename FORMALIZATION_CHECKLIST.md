@@ -47,7 +47,7 @@ Owner paths in this table are relative to `BranchProc/Probability/BranchingRando
 
 | Source result | Hypotheses and conclusion | Status and production entry | Reference route / boundary |
 | --- | --- | --- | --- |
-| Mallein, arXiv:1503.03762v2, complete stable-spine article | **Open.** Full article assumptions (1.9)/(1.10), stable norming and all source constants remain distinguished from the finite-variance extensions | **Proved:** scalar-to-functional attraction for all 0<α≤2 without extra index-one centering or original variance; horizontal/uniform-start/continuous marked full-grid small deviations at the actual clock; the complete raw-clock quantitative Lemma 3.3 upper below; actual relative-mark count law, full-spine conditioning, complete tree/generation integral transfer, numerical actual-count second moment, derived finite-positive Cauchy–Schwarz denominator and complete raw-clock Lemma 3.4 lower below | **Remaining:** printed limiting-law clock/inverse calibration, §4 selected-speed assembly; exact version and source distinctions in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`. |
+| Mallein, arXiv:1503.03762v2, complete stable-spine article | **Open.** Full article assumptions (1.9)/(1.10), stable norming and all source constants remain distinguished from the finite-variance extensions | **Proved:** scalar-to-functional attraction for all 0<α≤2 without extra index-one centering or original variance; horizontal/uniform-start/continuous marked full-grid small deviations at the actual clock; the complete raw-clock quantitative Lemma 3.3 upper below; actual relative-mark count law, full-spine conditioning, complete tree/generation integral transfer, numerical actual-count second moment, derived finite-positive Cauchy–Schwarz denominator and complete raw-clock Lemma 3.4 lower below | **Remaining:** printed limiting-law clock/inverse calibration, §4 growth/restart opposite speed bound; exact version and source distinctions in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`. |
 | Mallein v2 Lemma 3.3, original-clock quantitative form | Original normalized offspring law, scalar spinal attraction, actual reference escape/clock, critical balance; positive w with θ=K w^(−α)−w/(α+1), K=−d C 2^α | **Proved:** `Spine/Barrier/StableUpper.lean` gives P(survival below θa_n j/n)≤exp(a_n(−w+ε)) eventually, every ε>0. No finite cross moment, finite original variance, finite family or nonextinction premise | Independent source route: `LiteratureProofTest/Mallein2018Stable/BarrierSurvival.lean`. Common finite mesh, thresholds and n prefactor are derived. Root equation avoids adding an inverse-function model; printed source-clock equivalence remains a separately stated audit obligation. |
 | Mallein v2 Theorem 3.1, original-clock quantitative bounds | Original normalized raw offspring, zero-centered two-sided stable attraction, original weighted tail with explicit kappa_X prefactor, a_n→∞ and a_n*kappa_X(a_n)/n→1; K=-d*C*2^alpha>0 | **Proved:** `LiteratureProofTest/Mallein2018Stable/BarrierBounds.lean` derives w>0 with theta=K*w^(-alpha)-w/(alpha+1), and the actual survival probability lies between exp(-((K/theta)^(1/alpha)+epsilon)*a_n) and exp((-w+epsilon)*a_n) ultimately | One identical clock/escape tuple for the two original-proof bounds; no supplied root, suffix rate or moment envelope. Printed limiting-law clock calibration and Remark 3.2 remain separate. |
 
@@ -61,7 +61,7 @@ probability entry now accepts arbitrary L_n→∞, v_n*kappa_X(L_n)→s and
 H_n/(L_n*kappa_X(L_n))→h. Its auxiliary critical sequence is constructed
 from slow variation by Core's existing discrete inverse. `BarrierCapacity.lean`
 proves the actual one-root polynomial N rates at exact floor capacity-clock
-horizons; the selected-process coupling/union and speed are still open.
+horizons; the actual selected endpoint and upper-speed direction are now proved below.
 The same module proves the corrected independent polynomial slack for
 Lemma 4.7 and a Gaussian clock-variance compatibility check. The source
 clock/tail-prefactor calibration and the §4.8 growth-time/vertical-margin
@@ -191,7 +191,7 @@ root remain explicit; source printed-clock/inverse identification is separate.
 **Combined bounds:** `BarrierBounds.lean` now combines the raw-clock Lemmas 3.3 and 3.4
 with one common escape/clock tuple, in quantitative two-sided Theorem 3.1
 form. The positive width root is derived by the intermediate-value theorem.
-Printed-clock calibration and §4 selected speed remain open; raw-clock
+Printed-clock calibration and the opposite §4 speed direction remain open; raw-clock
 Remark 3.2 large-time probability bounds are proved in `BarrierTimeChange.lean`.
 
 ### Mallein v2 Lemma 3.4: proved original-clock lower bound
@@ -283,8 +283,8 @@ single-subtree event probability. Overlapping trials need no independence.
 Core's finite-prefix failed-window induction proves source Lemma 4.6 with
 arbitrary initial position. SelectedEndpoint now composes ancestor membership,
 the ordinary subtree window and the large-step bound into the finite-horizon
-probability estimate below. The logarithmic-scale polynomial and speed
-assembly remain open. All stable-clock and source-normalization caveats above
+probability estimate below. The logarithmic-scale polynomial and upper-speed
+assembly are now proved below. All stable-clock and source-normalization caveats above
 remain in force.
 
 
@@ -293,7 +293,25 @@ now proves n N [exp(-R)+rho_m(-v)] for the actual selected endpoint excess
 above v(n-m)+Rm, 1≤m≤n and v≤R (right-source orientation via reflection).
 Core's selected PathWindow theorem identifies the ordinary subtree event on
 the same field. The existing single-root endpoint bound at one generation
-supplies exp(-R), without new moments. Remaining: automatic logarithmic
-window margin, separate d/eta polynomial assembly, and expectation/speed
-integration. This finite-horizon statement does not assert printed-clock
+supplies exp(-R), without new moments. These logarithmic window margins, independent d/eta assembly and
+expectation/speed integration are now proved in the following checkpoint. This finite-horizon statement does not assert printed-clock
 calibration or completion of the full source Lemma 4.7.
+
+
+### Mallein §4.3: raw-clock upper-speed direction
+
+`SelectedUpper.lean` derives the actual polynomial endpoint bound with
+independent slope d and time exponent eta. `SelectedMean.lean` proves
+E[M^-]≤log(N)+1 and the finite-block mean/speed comparison.
+`SelectedSpeed.lean` derives the existing physical fixed-N a.s./L¹ speeds
+for arbitrary deterministic full-capacity initial clouds, and
+∀c<K, eventually c≤κ_X(log(N))v_N for left selection.
+This is the source right-selection upper-speed direction.
+The constant K=-b C 2^α includes its actual clock and stable escape
+certificates. The same theorem covers every 0<α≤2; constants need not
+be uniform in α. It uses the original weighted κ-tail, nonempty offspring,
+normalization and leftmost first moment; source (1.10) is stronger.
+The opposite direction still requires the source survival-then-growth and
+restart proof, and literal printed norming remains separately audited.
+No whole-article completion or weaker assumptions for the opposite bound
+is claimed.

@@ -188,6 +188,24 @@
       "recovery_revision": "2d0c908962639027c09edf650215dd4cce1d9242",
       "source_correspondence": "Mallein arXiv:1503.03762v2 Lemma 4.7 pp.16–17, actual endpoint-event inclusion and finite-horizon estimate, reflected to left selection. The existing failed-window lemma is applied along the actual selected particle ancestors. If no selected ancestor starts a one-generation endpoint-below-minus-R subtree, every step of that lineage is at least minus-R. A reflected endpoint above v(n-m)+Rm then supplies a selected ancestor starting an ordinary surviving length-m path below slope minus-v. The same actual candidate-union theorem bounds both events; existing one-root many-to-one endpoint bound at generation one gives exp(-R), with no new Markov proof or extra moment condition. The resulting bound is n N [exp(-R)+rho_m(-v)] for 1<=m<=n and v<=R. Empty/sorting fallback does not manufacture a witness: the event explicitly requires a selected particle. This is the finite-horizon stage of corrected Lemma 4.7, not the automatic logarithmic-scale polynomial asymptotic, expectation/speed theorem or a literal reproduction of the same-epsilon printed assertion. Independent d/eta and printed normalization issues remain explicitly open.",
       "source_review_status": "source_section_4_7_actual_endpoint_inclusion_and_large_step_finite_bound"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.SelectedUpper",
+      "recovery_revision": "0c64ae8b29b7d83ddf0f3a4f350098ddaea07c3d",
+      "source_correspondence": "Mallein arXiv:1503.03762v2 Lemma 4.7 pp.16–17, corrected independent slope d and polynomial-time eta. Assembles the actual selected-endpoint bound with m=floor(h log(N) kappa_X(log(N))), n=floor(N^eta), R=(1+2eta)log(N), s=(1-d)K and eta=(((1-d)^(-1/alpha))-1)/4. The actual witness event has probability at most 2 N^(-eta), without nonemptiness or a new endpoint model. The original increment-clock constant K=-b C 2^alpha and its stable path/escape certificates are explicit. No original variance, cross moment, finite family or extra index-one centering. Printed normalization remains separate.",
+      "source_review_status": "source_selected_upper_speed_direction_raw_clock"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.SelectedMean",
+      "recovery_revision": "0c64ae8b29b7d83ddf0f3a4f350098ddaea07c3d",
+      "source_correspondence": "Mallein arXiv:1503.03762v2 (2.4), Lemma 4.4 and section 4.3 p.17. Reuses the actual exponential endpoint envelope and Core logarithmic first-moment consequence to prove E[M^-]<=log(N)+1 (right reflection E[Z^+]). Independently integrates M>=a-a*1_{M<=a}-M^- and combines the existing finite-block mean/speed comparison, retaining a*p. This directly proves the same expectation estimate instead of repeating source tail integration; coupling and probability strategy are unchanged. Actual raw StepLaw, nonempty offspring, normalization and only the existing leftmost first moment are used; the fixed-N speed convergence is an explicit input here and is derived in SelectedSpeed.",
+      "source_review_status": "source_selected_upper_speed_direction_raw_clock"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.SelectedSpeed",
+      "recovery_revision": "0c64ae8b29b7d83ddf0f3a4f350098ddaea07c3d",
+      "source_correspondence": "Mallein arXiv:1503.03762v2 section 4.3 pp.16–17, original-increment-clock selected-speed upper direction (left-selection mirror lower). Derives actual fixed-N almost-sure and L1 speeds for every deterministic full-capacity initial cloud. Transports the original weighted relative-tail integral to the existing sorted-potential law at every threshold, without substituting the finite-variance quadratic-tail predicate. The actual endpoint probability, first-moment block bound and vanishing kappa(log(N))*(log(N)+1)/floor(N^eta) give, for every c<K, eventually c<=kappa_X(log(N))*v_N. The explicit identity K=-b C 2^alpha retains its clock/escape certificates. All 0<alpha<=2, no finite original variance; only leftmost first moment is needed for this direction, with a checked source-square implication. Opposite growth/restart bound and literal printed-clock calibration remain open; not the complete article.",
+      "source_review_status": "source_selected_upper_speed_direction_raw_clock"
     }
   ]
 }

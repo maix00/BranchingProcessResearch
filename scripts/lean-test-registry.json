@@ -355,6 +355,25 @@
       "declarations": [
         "LiteratureProofTest.Mallein2018Stable.SelectedEndpoint.measure_endpoint_excess_le"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedUpper.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedUpper.exists_polynomial_selected_endpoint_bound"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedMean.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedMean.integral_negative_endpoint_le_log",
+        "LiteratureProofTest.Mallein2018Stable.SelectedMean.speed_ge_of_endpoint_probability"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedSpeed.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedSpeed.exists_speeds_with_lower_rawClock_rate"
+      ]
     }
   }
 }
