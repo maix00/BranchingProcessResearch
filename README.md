@@ -28,7 +28,10 @@ from N independent original roots.
 Core's existing coupled trajectory now supports a strict full-slice comparison
 through first overflow for finite causal auxiliary populations. The actual all-time no-crossing bound exp(-N^delta) is proved for every
 sufficiently large fixed deadline multiplier at the raw stable clock. The
-opposite speed bound still requires the source restart argument; printed-clock/tail-prefactor calibration remains open; see [the status index](FORMALIZATION_CHECKLIST.md) and
+original restart now gives an actual finite-N speed budget under the source
+extreme-child square moment, with exact failure-law transfer and joint cycle
+IID. Its stable-scale vanishing-error assembly remains open, as does
+printed-clock/tail-prefactor calibration; see [the status index](FORMALIZATION_CHECKLIST.md) and
 [source audit](docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md).
 
 The N-BRW leftmost-position L¹ limit and speed asymptotic share one independent

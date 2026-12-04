@@ -248,6 +248,24 @@
       "recovery_revision": "7ee25851a6651e1871b423bc42f39d28788cc392",
       "source_correspondence": "Mallein arXiv:1503.03762v2 section 4.4 pp.18–19, repeated generation/rank-row restart, reflected to left selection. Uses the existing measurable repaired countable-offspring run; proves strict-prefix adaptedness and identifies it exactly with the original run on lawful batches. The actual clipped first crossing time T=min(tau,H) is stopping, 0<T<=H for H>0, with finite mean and E[T]>=1. Its joint duration/maximum-endpoint mark is measurable in the native stopped sigma-algebra via the existing progressive stopped-value theorem. General Core finite-stopping IID tail freshness gives mutual independence and identical joint distributions of all successive stopped-shift marks, with no new moment or independence input. The iterated tail equals shifting the original rows by the exact cumulative clock of SelectedCycles.cycleState; each mark component is exactly its clock/reset-position increment. The actual displacement is bounded by the H-step leftmost-child envelope sum on lawful ordered rows. Repair is not a change of the original law where legal batches have probability one. Source probability transfer to this stopping observation, integrated squared-moment bad-event estimate, stable-scale assembly and full lower speed remain open. The source arbitrary-lambda assertion and printed norming are not claimed.",
       "source_review_status": "source_actual_stopped_row_joint_mark_iid_and_exact_reset_increment_identification_closed_moment_assembly_open"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.SelectedFailure",
+      "recovery_revision": "029eedb47a71e075ba305eb3ec67ea60053c19be",
+      "source_correspondence": "Mallein arXiv:1503.03762v2 section 4.4 pp.18–19. Exact measure transport from the original-field no-crossing event to the actual repaired row stopping observation under a.e. legality. Spatial-rank roots completely enumerate each full selected population, including multiplicities and ties. True failure is tau>H, including tau=H in success. No independent replacement process or new moment assumption. This closes source failure-law identification, not the stable speed limit.",
+      "source_review_status": "source_actual_model_finite_cycle_estimate_proved_stable_limit_open"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.SelectedCycleMoment",
+      "recovery_revision": "029eedb47a71e075ba305eb3ec67ea60053c19be",
+      "source_correspondence": "Mallein arXiv:1503.03762v2 section 4.4 pp.18–19 and original assumption (1.10), reflected to left selection. From the actual ordered extreme-child square moment derive L2 of the same reset displacement D, E[D²]<=H² N E[Xi_0²], and Cauchy–Schwarz on true failure A={tau>H}. Success gives D<cT; E[T]>=1 then bounds E[D]/E[T] by c plus sqrt(H² N E[Xi_0²])*sqrt(P(A)). Reuses the existing batch envelope and its new public moment owner. Does not presume the stronger sqrt(HN) budget printed in the source. No cross moment or first-moment weakening is asserted.",
+      "source_review_status": "source_actual_model_finite_cycle_estimate_proved_stable_limit_open"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.SelectedCycleSpeed",
+      "recovery_revision": "029eedb47a71e075ba305eb3ec67ea60053c19be",
+      "source_correspondence": "Mallein arXiv:1503.03762v2 section 4.4 pp.18–19. The actual joint IID marks, exact cumulative row shift and same-batch reset domination give v<=E[D]/E[T] by native strong laws through the existing general random-clock comparison. No duration/displacement independence within a cycle. Existing Kingman speed existence is derived from the original square moment, not assumed in the final exists_speed_le theorem. This gives the actual finite-N almost-sure speed with the true-failure budget. The stable-scale error limit, full lower-speed asymptotic, printed normalization and arbitrary-lambda claim remain separate open obligations.",
+      "source_review_status": "source_actual_model_finite_cycle_estimate_proved_stable_limit_open"
     }
   ]
 }

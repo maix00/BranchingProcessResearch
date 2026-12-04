@@ -3667,3 +3667,61 @@ fixed dependencies, user data and other-session workspaces were retained.
 No global prune or unfrozen-worktree cleanup was performed. These factual
 validation/cleanup notes follow the completed checks; no Lean source changed
 after them.
+
+## Actual finite-cycle speed and original square budget checkpoint
+
+This supersedes the open law/moment items in the stopped-mark checkpoint above.
+SelectedFailure proves exact equality of the true failure probability with the
+existing original-field noCrossing event, using the spatial-rank full-slice
+row law and the newly public complete rank enumeration. SelectedCycleMoment
+uses the unchanged extreme-child envelope to prove E[D²]<=H² N E[Xi_0²].
+Native Cauchy–Schwarz on the restricted failure measure gives the stated
+H*sqrt(N E[Xi_0²])*sqrt(P(tau>H)) contribution. Success at tau=H is included.
+No moment of cross weights, number of offspring or stable increment variance
+is introduced. The old private measurability/first-moment envelope support
+is moved to its public Core selection owner and its callers migrated.
+
+SelectedCycleSpeed telescopes the exact original IID joint marks, identifies
+the cumulative clock/reset position with SelectedCycles.cycleState and applies
+the established same-batch run domination. The general Core random-clock SLLN
+comparison then yields v<=E[D]/E[T]. From source (1.10), MemLp2 implies the
+existing Kingman first-moment input and derives actual a.s. speed existence;
+its finite-cycle failure budget therefore has no supplied speed premise.
+These steps follow the original restart route, reflected to left selection.
+
+Still open: stable-scale assembly of this actual speed budget, including
+kappa-normalized vanishing of the stretched-exponential error, followed by
+comparison with the already proved opposite speed direction. Sufficiently large
+fixed lambda is the proved deadline range. The printed arbitrary-lambda,
+clock calibration and stronger sqrt(HN) source estimate are not asserted.
+The weaker H sqrt(N) estimate above is enough for the intended limit but that
+remaining limit must still be compiled. No first-moment extension is claimed.
+
+Checkpoint verification uses public Core
+`2079106d5e4763033c525ffa618b36ef65839850`. The targeted pin update changed
+no other package revision or toolchain. The final reproduction has no LEAN_PATH
+override. `.lake/mallein-cycle-moment-final/report.json` records all exits zero:
+11,378-job complete build (120.62 s), 58 fresh literature modules and 180
+named reviewed-axiom checks (327.69 s), original result interface (16.57 s),
+all three changed-module Mathlib style checks (1.94 s) and tooling tests
+(0.09 s); total wall time 466.91 s. Source-level and printed-normalization
+limitations above remain despite these mechanical checks. Core separately
+passed 12,585 build jobs, 205 fresh regressions, import/style and axiom checks.
+
+The same Core checkpoint audits every declaration in the 14 public IID
+modules, their one Lemmas module and Independence/Iterate against pinned
+Mathlib and the isolated 4.36.0 tree. Nine relevant native files are byte-identical.
+The exact whole-sequence HasLaw duplicate is deleted with all clients migrated
+to iIndepFun.hasLaw_infinitePi; coordinatewise mapping now directly reuses
+infinitePi_map_pi. No alias remains. Product-law convenience names are honestly
+recorded as thin interface debt, not new foundational results; stopped-tail
+freshness and joint stopped-mark IID remain genuine missing upstream bridges.
+See Core docs/architecture/IID_UPSTREAM_REUSE_AUDIT.md for the declaration table.
+
+At this safe checkpoint, 13 owned inactive scratch files were archived and
+SHA256 verified before removing their old paths. Net saving after archives
+and cleanup metadata is 89,258 bytes. Final compiler reports, interrupted-run
+evidence, exact reproduction scripts, dependency pins/caches and all active
+or isolated upgrade worktrees are retained. No global prune, dependency
+upgrade, thesis/PDF edit, main update or Palomar registration occurred.
+No Lean source changed after the final verification.

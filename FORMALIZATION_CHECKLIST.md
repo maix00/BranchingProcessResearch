@@ -343,9 +343,9 @@ inequalities, including ties. `SelectedRestart.lean` additionally identifies the
 stop, the bounded positive first-cycle duration and its finite expectation,
 and proves that true failure is exactly {tau>H}; tau=H remains success.
 Core random-clock comparisons derive fixed-length bounds and IID-cycle
-mean-ratio bounds without clock/reward independence. Still open: the actual
-successive-cycle mark law and reset domination, the squared-moment bad-event
-budget, and the final restart lower speed. The arbitrary-lambda source assertion
+mean-ratio bounds without clock/reward independence. The subsequent same-row/joint-mark and square-budget checkpoints below now
+close the actual successive-cycle law, reset domination and failure moments.
+The final stable restart lower speed remains open. The arbitrary-lambda source assertion
 and printed normalization remain separately audited. No lower-speed
 completion or first-moment replacement for its squared-moment step is claimed.
 
@@ -358,9 +358,9 @@ identifies the reset increment with the maximum zero-initial shifted run;
 its absolute value is bounded by the existing sum of leftmost-child envelopes,
 and strict crossing bounds the actual increment by slope times duration.
 The deterministic cycle construction is source-specific Research support,
-with no new Core model, moment or independence premise. Still required:
-actual bounded stopped row-shift mark IID identification, integrated original
-square-moment failure estimate, and the final lower-speed assembly. Source
+with no new Core model, moment or independence premise. The following checkpoints close the bounded stopped-shift joint IID law
+and integrated original square-moment estimate. Final stable lower-speed
+assembly remains open. Source
 arbitrary lambda and printed norming remain independently audited.
 
 ### Mallein v2 §4.4: actual stopped-row joint marks
@@ -375,7 +375,29 @@ laws, not independence between duration and displacement or between whole
 shifted future fields. The iterated stopped shift is exactly the shift by
 `SelectedCycles.cycleState`'s cumulative time, and its two marks are exactly
 the time/reset-position increments. E[T]>=1 and the full-H displacement
-envelope budget are derived. Remaining: transport the established source
-failure estimate to this stopping observation, integrate the original square
-moment budget, and assemble the stable lower-speed bound. No arbitrary-lambda
+envelope budget are derived. The next checkpoint closes source failure-law transfer and the original
+square-moment budget. Stable lower-speed assembly remains open. No arbitrary-lambda
 or printed-normalization completion is asserted.
+
+### Mallein v2 §4.4: true failure, square budget and actual finite-N speed
+
+`SelectedFailure.lean` identifies the row event {tau>H} exactly in measure
+with `SelectedLower.noCrossing` under the original field law, by the existing
+spatial-rank row law and complete full-population enumeration. Success at
+tau=H is retained. `SelectedCycleMoment.lean` derives
+E[D²]<=H² N E[Xi_0²], the true-failure Cauchy–Schwarz budget, and
+E[D]/E[T]<=c+sqrt(H² N E[Xi_0²])*sqrt(P(tau>H)), using E[T]>=1.
+The only new source moment is the original extreme-child square moment (1.10).
+Ordered slot zero identifies that extreme; neither a cross moment nor a
+finite stable variance is added. Reusable envelope facts now belong to Core's
+existing selection envelope owner, replacing their private Kingman copies.
+
+`SelectedCycleSpeed.lean` telescopes the actual joint IID duration/displacement
+marks to the same-row reset process. Its coordinatewise domination gives
+v_N<=E[D]/E[T]. Existing Kingman convergence derives the actual speed from
+(1.10); it is not a missing input of `exists_speed_le`. This is a finite-N
+speed budget, not the stable asymptotic. Remaining: combine the certified
+large-fixed-lambda exp(-N^delta) failure bound, kappa(log N)=O(log² N) and
+H=O(log³ N), show the kappa-normalized square error tends to zero, and
+identify the source velocity orientation. Printed norming and arbitrary-lambda
+claims remain separately audited. First-moment weakening has not been claimed.

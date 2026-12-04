@@ -470,6 +470,32 @@
         "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.marks_independent",
         "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.mark_identDistrib"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedFailure.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedFailure.failure",
+        "LiteratureProofTest.Mallein2018Stable.SelectedFailure.measurableSet_failure",
+        "LiteratureProofTest.Mallein2018Stable.SelectedFailure.failure_iff",
+        "LiteratureProofTest.Mallein2018Stable.SelectedFailure.measure_failure_eq_noCrossing"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedCycleMoment.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleMoment.mean_displacement_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleMoment.cycle_mean_ratio_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleMoment.displacement_memLp",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleMoment.integral_sq_displacement_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleMoment.bad_event_integral_le"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedCycleSpeed.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleSpeed.speed_le_cycle_mean",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleSpeed.exists_speed_le"
+      ]
     }
   }
 }
