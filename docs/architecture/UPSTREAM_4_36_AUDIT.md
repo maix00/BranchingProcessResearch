@@ -40,3 +40,9 @@ recorded in Core audit commit `07184e00653427873265eca377dfee3ceaeb034d`
 This is a documentation-only Core follow-up; the verified library dependency
 remains pinned to `5e2c3de49bcf400ff6cd6a59de32814a6c348b09`.
 No mathematical source or dependency changed after the complete checks.
+
+The explicitly warmed recheck found 12.0%, 25.1% and 12.8% wall-median
+increases (child CPU: 11.9%, 23.8%, 12.9%). Compatibility success is therefore
+not performance approval: keep both repositories on isolated candidate branches
+until this cost is investigated and reviewed. No main merge is authorized by
+these reports; the accepted rc2 mathematical checkpoint remains unchanged.
