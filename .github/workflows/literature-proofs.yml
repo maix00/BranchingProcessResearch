@@ -68,6 +68,10 @@ jobs:
         run: |
           mkdir -p .lake/packages/mathlib/.lake
           tar --zstd -xf "$RUNNER_TEMP/mathlib-build/mathlib-build.tar.zst" -C .lake/packages/mathlib/.lake
+      - name: Restore pinned Mathlib from its upstream cache
+        if: steps.workspace.outputs.cache-hit != 'true' && steps.dependency-download.outcome != 'success'
+        continue-on-error: true
+        run: lake exe cache get
       - run: python3 scripts/check.py --output-dir .lake/research-checks
       - name: Check original-model result interface
         run: python3 scripts/check-result-interface.py
