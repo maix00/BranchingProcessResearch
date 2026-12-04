@@ -281,7 +281,19 @@ evidence is retained in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`.
 actual full-candidate N-selection population and proves T N times the original
 single-subtree event probability. Overlapping trials need no independence.
 Core's finite-prefix failed-window induction proves source Lemma 4.6 with
-arbitrary initial position. Actual endpoint/ancestral event comparison and
-large-step control still have to be combined before claiming Lemma 4.7 or a
-selected-speed asymptotic. All stable-clock and source-normalization caveats
-above remain in force.
+arbitrary initial position. SelectedEndpoint now composes ancestor membership,
+the ordinary subtree window and the large-step bound into the finite-horizon
+probability estimate below. The logarithmic-scale polynomial and speed
+assembly remain open. All stable-clock and source-normalization caveats above
+remain in force.
+
+
+§4.7 actual endpoint inclusion and large-step term: SelectedEndpoint.lean
+now proves n N [exp(-R)+rho_m(-v)] for the actual selected endpoint excess
+above v(n-m)+Rm, 1≤m≤n and v≤R (right-source orientation via reflection).
+Core's selected PathWindow theorem identifies the ordinary subtree event on
+the same field. The existing single-root endpoint bound at one generation
+supplies exp(-R), without new moments. Remaining: automatic logarithmic
+window margin, separate d/eta polynomial assembly, and expectation/speed
+integration. This finite-horizon statement does not assert printed-clock
+calibration or completion of the full source Lemma 4.7.

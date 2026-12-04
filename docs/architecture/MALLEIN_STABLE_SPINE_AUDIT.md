@@ -3015,3 +3015,58 @@ result-interface checks, changed-module Mathlib style and four tooling tests
 also pass. The pinned Core is exactly the public SHA above; no development
 LEAN_PATH is used. Only factual verification text is appended after these
 checks. The full Mallein article and selected-speed asymptotic remain unclosed.
+
+
+## §4.7 actual selected endpoint inclusion (2026-12-04)
+
+Core `RootIndexed.selectedPopulationTotalized_subtree_window_of_endpoint`
+now proves the missing same-field selected-to-unrestricted-subtree implication.
+It uses actual ancestor membership, full selected survival, path-potential
+concatenation, take/drop identities and the verified finite-path Lemma 4.6.
+Its displacement is relative to the terminal particle's own initial root;
+the initial cloud can be arbitrary. No probability or sorting-domain premise
+is introduced in this deterministic implication.
+
+Research `SelectedEndpoint.measure_endpoint_excess_le` performs the actual
+probability inclusion. The bad-step event is the union over selected q at
+k<n of an original, unrestricted one-generation endpoint at most -R below q.
+Its complement forces every selected ancestral edge to be at least -R. A
+terminal reflected endpoint above v(n-m)+Rm then gives the length-m ordinary
+subtree trial at a selected ancestor k≤n-m<n. Both events are controlled by
+the same SelectedTrials union theorem; trial independence is never used.
+
+The single-root exp(-R) input is **not** re-proved: it is the existing
+`Spine.measure_hasEndpointBelow_le_exp` at generation one, which uses only
+HasBoundaryNormalization. Consequently the actual finite-horizon estimate is
+
+    P(∃p∈S_n, -V(p)>v(n-m)+Rm) ≤ n N [exp(-R)+rho_m(-v)].
+
+The left side requires an actual selected particle. It therefore does not
+confuse a zero-valued empty-population endpoint fallback with a physical
+particle. Nonemptiness needed for later identification with the totalized
+minimum is still to be supplied by the original model's nonempty-offspring
+condition and existing law interface. Large displacements are covered with
+non-strict endpoints, so no atomlessness assumption is needed.
+
+This closes the previously missing event inclusion and large-step finite
+bound. The logarithmic-scale margin, independent slope/poly slack assembly
+and expected-value/speed integration still need Lean composition. No full
+Lemma 4.7, selected-speed theorem, source printed-clock calibration or lower
+speed/growth claim is made by this finite-horizon result.
+
+
+Core checkpoint `2120f1d9fc12a45149bacd94f10458eca6735376` passes every
+stage in `.lake/mallein-endpoint-window-final/report.json`: full build,
+201 fresh required Lean regressions including the new path-window axiom
+audit, all 68 tooling tests, import boundaries and Mathlib style. Research
+pins this public Core SHA; other dependency metadata is unchanged.
+
+
+Final Research report `.lake/mallein-selected-endpoint-final/report.json`
+records exit 0 for all five stages: normal full build (11,332 jobs), all
+45 fresh literature modules / 104 named declaration axiom audits, native
+result-interface checks, changed-module Mathlib style and all four tooling
+tests. Core is pinned to the exact public SHA above, without development
+LEAN_PATH overrides. Only factual verification/checklist text changed after
+validation. The selected polynomial asymptotic and speed assembly are still
+unclosed; these checks certify the stated finite-horizon bound.

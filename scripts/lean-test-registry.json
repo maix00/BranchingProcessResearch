@@ -349,6 +349,12 @@
       "declarations": [
         "LiteratureProofTest.Mallein2018Stable.SelectedTrials.measure_candidate_trials_le"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedEndpoint.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedEndpoint.measure_endpoint_excess_le"
+      ]
     }
   }
 }
