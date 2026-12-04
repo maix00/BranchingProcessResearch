@@ -362,3 +362,20 @@ with no new Core model, moment or independence premise. Still required:
 actual bounded stopped row-shift mark IID identification, integrated original
 square-moment failure estimate, and the final lower-speed assembly. Source
 arbitrary lambda and printed norming remain independently audited.
+
+### Mallein v2 §4.4: actual stopped-row joint marks
+
+`SelectedCycleLaw.lean` now closes the successive joint-mark law: the original
+rank-batch run (using its existing a.e.-inactive measurable repair) is adapted
+to the strict row-prefix filtration. First strict crossing clipped at H is a
+positive bounded stopping time for H>0. Duration and maximal cycle endpoint
+are jointly measurable at that time. General Core stopped-tail freshness
+and stationary extraction give full mutual independence and identical joint
+laws, not independence between duration and displacement or between whole
+shifted future fields. The iterated stopped shift is exactly the shift by
+`SelectedCycles.cycleState`'s cumulative time, and its two marks are exactly
+the time/reset-position increments. E[T]>=1 and the full-H displacement
+envelope budget are derived. Remaining: transport the established source
+failure estimate to this stopping observation, integrate the original square
+moment budget, and assemble the stable lower-speed bound. No arbitrary-lambda
+or printed-normalization completion is asserted.

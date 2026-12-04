@@ -442,6 +442,34 @@
         "LiteratureProofTest.Mallein2018Stable.SelectedCycles.abs_cycleState_increment_le",
         "LiteratureProofTest.Mallein2018Stable.SelectedCycles.cycleState_increment_lt_of_crossing"
       ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/SelectedCycleLaw.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.duration_integrable",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.one_le_mean_duration",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.abs_mark_snd_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.stoppedShift_iterate_eq",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.mark_snd_eq_cycleState_increment",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.mark_fst_eq_cycleState_increment",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.run_eq_infiniteOffspringRun",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.duration_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.duration_pos",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.maximum_lt_of_crossingTime_le",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.run",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.run_adapted",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.maximum",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.maximum_adapted",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.crossingTime",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.crossingTime_isStoppingTime",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.duration",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.duration_coe",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.duration_isStoppingTime",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.mark",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.mark_measurable_stopped",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.marks_independent",
+        "LiteratureProofTest.Mallein2018Stable.SelectedCycleLaw.mark_identDistrib"
+      ]
     }
   }
 }

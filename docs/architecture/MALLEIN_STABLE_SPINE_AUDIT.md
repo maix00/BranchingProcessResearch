@@ -3568,3 +3568,102 @@ after cleanup metadata). Active worktrees, upgrade candidate, dependency
 caches and all final audit evidence remain. No frozen thesis/PDF, main,
 Core source or dependency pin changed at this checkpoint. Only this factual
 verification paragraph follows the executed checks.
+
+## Actual stopped row marks and their joint IID law
+
+Public Core `4112e96ca92854b0c875906a2ed0234fc2fb70a9` proves complete IID tail
+freshness after any natural-valued strict-prefix stopping time, with no
+uniform bound, state topology or moment. Native IsStoppingTime.measurableSpace
+is the past information. Disjoint finite-time cells plus independent
+coordinate subfamilies give the exact past-event/future-event product and
+full-tail pushforward law. The former finite-block cell proof derives from
+this complete-tail result; the finite-block API and regressions remain.
+
+The separate Independence/Iterate owner proves that any measure-preserving
+shift theta and measurable mark independent of theta generate mutually
+independent marks mark(theta^k), with the original mark law. Its finite
+family proof uses the existing finSucc criterion, reversing the finite
+indices, and native measure pushforwards/restrictions. These are full mutual
+independence assertions, not merely pairwise independence. They do not assume
+or imply independence of the overlapping whole states theta^k. Core's full
+12,583-job build, all 204 required regressions, ten additional named axiom
+audits, tooling, import and style checks passed before publication.
+
+Research's SelectedCycleLaw applies these results to the actual row model
+used in Mallein arXiv:1503.03762v2 section 4.4. It uses the existing repaired
+run, proves strict-prefix adaptedness by prefix invariance, and identifies
+that run exactly with infiniteOffspringRun on every lawful row sequence.
+The native first-declaration construction gives tau; T=min(tau,H) is a
+natural stopping time with 0<T<=H for H>0, finite expectation under every
+finite row law, and E[T]>=1 for probability laws. Native progressive
+stopped-value measurability proves that (T, maximum endpoint at T) is a
+stopped mark. The complete mark sequence is IID under the canonical row law
+for every probability offspring law; legality/repair inactivity is separately
+proved rather than being folded into an independence assumption.
+
+The iterated stopped shift equals shifting the *same* original rows by the
+cumulative clock from SelectedCycles.cycleState. Its two mark components are
+exactly that construction's clock and reset-position increments. Thus the
+probabilistic marks are the ones in the previously proved actual trajectory
+comparison, not displacements of auxiliary test particles. On lawful ordered
+rows the absolute first-cycle displacement is bounded by the full H-step
+sum of the existing one-row leftmost-child envelopes, including on tau>H.
+Success at tau=H retains its strict crossing bound. No source moment or
+independence hypothesis is added to this identification.
+
+Still required: transfer the previously established original-tree failure
+probability to this stopping observation using the existing ranked-row law,
+integrate the original squared extreme envelope, and combine with the large
+fixed-lambda stable scale and the general cycle speed comparison. These
+remaining expectation/probability steps are not certified by the IID theorem
+alone. The arbitrary-lambda source assertion and printed clock calibration
+remain separate source issues. The square-root-in-time estimate is not
+assumed; H*sqrt(N*E[M^2])*sqrt(P(tau>H)) remains the sufficient failure budget.
+Only after this original-square-moment route closes will a first-moment
+weakening be assessed. Frozen thesis/PDF, main and upgrade candidates remain
+untouched.
+
+Why a sufficiently large *fixed* lambda suffices for the intended final speed
+bound (mathematical assembly, not a claim that the remaining Lean inputs are
+proved): fix epsilon, choose lambda above its certified growth threshold, set
+H=floor(lambda*log(N)*kappa(log(N))) and c=(1+2*epsilon)*K/kappa(log(N)).
+On success the displacement D<c*T; on true failure A={tau>H}, the envelope
+budget gives E[|D|*1_A]<=H*sqrt(N*E[M^2])*sqrt(P(A)). Since c>=0 and E[T]>=1,
+
+    E[D]/E[T] <= c + H*sqrt(N*E[M^2])*exp(-N^delta/2).
+
+The certified kappa(log(N))=O(log(N)^2) bound makes H=O(log(N)^3).
+Multiplying the error by kappa(log(N)) still tends to zero for each fixed
+lambda and delta>0. The principal c term cancels the cycle duration, so no
+arbitrary-lambda growth assertion is needed to reach limsup<=K after
+epsilon decreases to zero. The required source failure-law transfer and
+square-integral inputs remain precisely those listed above; this calculation
+does not replace them by assumptions in a final theorem.
+
+Next ownership review: the existing slot-zero batch envelope is already
+`infiniteOffspringBatchSlotZeroNorm`; its measurable and first-moment support
+is in Kingman/Lemmas/ArrayBounds. The square-budget application should reuse
+this object and move any independently reusable envelope facts to their
+selection owner, rather than importing internal Lemmas as public API or
+creating a parallel envelope. No first-moment extension is claimed yet.
+
+Stopped-mark checkpoint validation: Research pins the exact public Core
+`4112e96ca92854b0c875906a2ed0234fc2fb70a9`; the targeted update changed no
+other package revision or toolchain. No LEAN_PATH override was used for this
+final verification. `.lake/mallein-stopped-cycle-law-final/report.json`
+records all steps exiting zero: 11,368-job complete build (39.61 s), 55 fresh
+literature modules with 169 named reviewed axiom checks (233.28 s), original
+result-interface validation, changed-module Mathlib style and four tooling
+tests. Total wall time was 283.64 s. The independently validated Core full
+check and Research fresh compiler evidence remain in their respective final
+ignored report folders, along with exact commands and pins.
+
+At the safe checkpoints, 13 owned inactive scratch files were compressed,
+SHA256 verified and removed from their old locations: ten Core compile/probe
+files and three Research build/style/pin logs. Net saving including archive
+and cleanup metadata was 58,037 bytes. All final verification evidence and
+reproduction scripts remain. Active math/upgrade worktrees, required caches,
+fixed dependencies, user data and other-session workspaces were retained.
+No global prune or unfrozen-worktree cleanup was performed. These factual
+validation/cleanup notes follow the completed checks; no Lean source changed
+after them.
