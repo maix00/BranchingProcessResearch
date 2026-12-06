@@ -68,8 +68,10 @@ class LiteratureProofRunnerTests(unittest.TestCase):
         # Optional cache retrieval must not weaken proof verification.
         steps = workflow.split('\n      - ')
         proof_workflow = '\n      - '.join(step for step in steps if not (
-            step.startswith('uses: actions/download-artifact@')
-            and '\n        id: dependency-download\n' in step))
+            (step.startswith('uses: actions/download-artifact@')
+             and '\n        id: dependency-download\n' in step)
+            or (step.startswith('name: Restore pinned Mathlib from its upstream cache\n')
+                and step.rstrip().endswith('run: lake exe cache get'))))
         self.assertIn('run: python3 scripts/check.py', proof_workflow)
         self.assertIn('run: python3 scripts/check-result-interface.py', proof_workflow)
         self.assertNotIn('continue-on-error: true', proof_workflow)
