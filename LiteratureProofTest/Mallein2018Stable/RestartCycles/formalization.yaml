@@ -15,7 +15,7 @@ sources:
   - title: "N-branching random walk with α-stable spine"
     authors: ["Bastien Mallein"]
     id: "arXiv:1503.03762v2"
-    relationship: formalizes
+    relationship: extends
     note: "arXiv:1503.03762v2"
 status:
   scope: Locally compiled explicit targets and Core specializations; no official sandbox or external registry verification asserted.
@@ -28,7 +28,7 @@ automation:
       tool_setup: Human-directed Codex, pinned Lean 4.36.0, Mathlib, existing Core mathematics and native named axiom checks.
   notes: AI-assisted proof generation and interface refactoring; full historical automation costs are not reconstructed.
 fidelity:
-  divergences: "The listed statements are independent explicit targets specialized from Core. Recovered source routes and version limits remain in the existing reference manifest. Reflected stopped-cycle law and finite-horizon first-moment cost only; no uniform rare-failure decay or first-moment stable speed improvement is claimed."
+  divergences: "The listed statements are independent explicit targets specialized from Core. Recovered source routes and version limits remain in the existing reference manifest. Reflected stopped-cycle law and first-moment strengthenings of intermediate estimates, not new assertions transcribed from the article; no uniform rare-failure decay or first-moment stable speed improvement is claimed."
 review:
   status: self-assessed
   notes: Source attribution and formalization authorship remain distinct. Compilation does not establish line-by-line human review, author consent or registry acceptance.

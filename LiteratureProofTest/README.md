@@ -33,8 +33,10 @@ Mallein's §4 actual selected-cycle construction, joint stopped mark law and
 finite-horizon first-moment event cost and mean-speed comparison now have production owners under Core's
 `NSelection.Restart`. The comparison allows arbitrary dominated initial clouds;
 the environment and cost results need only almost-sure finite family weight,
-rather than normalized mean weight. The recovered `SelectedCycles`,
-`SelectedCycleLaw` and `SelectedCycleFirstMoment` files retain the source routes.
+rather than normalized mean weight. The recovered `SelectedCycles` and `SelectedCycleLaw` files retain the source
+routes. `SelectedCycleFirstMoment` specializes Core rather than repeating its
+proof; these first-moment estimates strengthen the intermediate source argument
+and are not quoted as additional assertions of the article.
 The raw-clock speed combination `SelectedLimit.exists_speeds_with_rawClock_limit`
 still requires production migration. The source square-moment result is checked;
 a uniform vanishing first-moment failure cost and identification of the printed

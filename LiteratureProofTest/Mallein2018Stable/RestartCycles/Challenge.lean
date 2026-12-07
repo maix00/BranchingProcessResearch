@@ -11,7 +11,9 @@ public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Re
 
 B. Mallein, arXiv:1503.03762v2, §4.4, pp.18–19, reflected to left selection.
 The objects are Core's actual stopped selection run, not an independently
-postulated IID reward sequence. The original square-moment source route remains
+postulated IID reward sequence. The first-moment targets strengthen intermediate estimates; they are not
+additional assertions quoted verbatim from the article. The original
+square-moment source route remains
 in `SelectedCycleMoment`; the first-moment event bound below does not assert a
 uniform vanishing failure cost or an improved stable speed theorem.
 
