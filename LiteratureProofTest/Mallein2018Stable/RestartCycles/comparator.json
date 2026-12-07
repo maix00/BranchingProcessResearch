@@ -1,0 +1,29 @@
+{
+  "challenge_module": "LiteratureProofTest.Mallein2018Stable.RestartCycles.Challenge",
+  "solution_module": "LiteratureProofTest.Mallein2018Stable.RestartCycles.Solution",
+  "comparator_module": "LiteratureProofTest.Mallein2018Stable.RestartCycles.Comparator",
+  "theorem_names": [
+    "LiteratureProofTest.Mallein2018Stable.RestartCycles.jointIID",
+    "LiteratureProofTest.Mallein2018Stable.RestartCycles.displacementIntegrable",
+    "LiteratureProofTest.Mallein2018Stable.RestartCycles.eventCost",
+    "LiteratureProofTest.Mallein2018Stable.RestartCycles.speedComparison",
+    "LiteratureProofTest.Mallein2018Stable.RestartCycles.exponentialOneSidedCost"
+  ],
+  "definition_names": [
+    "LiteratureProofTest.Mallein2018Stable.RestartCycles.JointIID",
+    "LiteratureProofTest.Mallein2018Stable.RestartCycles.DisplacementIntegrable",
+    "LiteratureProofTest.Mallein2018Stable.RestartCycles.EventCost",
+    "LiteratureProofTest.Mallein2018Stable.RestartCycles.SpeedComparison",
+    "LiteratureProofTest.Mallein2018Stable.RestartCycles.ExponentialOneSidedCost"
+  ],
+  "source_version": "arXiv:1503.03762v2",
+  "source_result": "\u00a74.4 stopped cycles and first-moment cost comparison, pp.18\u201319",
+  "clock": "finite deadline H; no stable-scale first-moment limit asserted",
+  "registration_status": "local preparation only",
+  "core_revision": "3d6742a38cea2feb1327d494ae03110ca0f24058",
+  "forbidden_challenge_imports": [
+    "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.FirstMoment",
+    "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.Speed",
+    "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.FailureCost"
+  ]
+}

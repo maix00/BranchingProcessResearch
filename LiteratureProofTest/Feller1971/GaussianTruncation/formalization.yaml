@@ -1,0 +1,42 @@
+# core_revision: 3d6742a38cea2feb1327d494ae03110ca0f24058
+version: v0.4
+project:
+  name: "Gaussian-domain truncation consequence; not the full attraction criterion"
+  description: >-
+    Source-specific comparison of W. Feller, An Introduction to Probability Theory and Its
+    Applications, II, 2nd ed. (1971), XVII.5 Theorem 2. Fixed public Core
+    3d6742a38cea2feb1327d494ae03110ca0f24058. No novelty or external registration is claimed.
+  authors: [WANG Yiyang]
+  license: Apache-2.0
+  responsible_maintainers: [WANG Yiyang]
+classification:
+  arxiv: [math.PR]
+  msc2020: ["60F05", "60G50"]
+sources:
+  - title: "An Introduction to Probability Theory and Its Applications, Volume II, 2nd edition"
+    authors: ["William Feller"]
+    id: "ISBN:978-0-471-25709-7"
+    relationship: formalizes
+    note: "W. Feller, An Introduction to Probability Theory and Its Applications, II, 2nd ed. (1971), XVII.5 Theorem 2"
+status:
+  scope: Locally compiled explicit targets and Core specializations; no official sandbox or external registry verification asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      tool_setup: Human-directed Codex, pinned Lean 4.36.0, Mathlib, existing Core mathematics and native named axiom checks.
+  notes: AI-assisted proof generation and interface refactoring; full historical automation costs are not reconstructed.
+fidelity:
+  divergences: "The listed statements are independent explicit targets specialized from Core. Recovered source routes and version limits remain in the existing reference manifest. This is a Gaussian truncation consequence, not a certificate for the complete domain-of-attraction criterion."
+review:
+  status: self-assessed
+  notes: Source attribution and formalization authorship remain distinct. Compilation does not establish line-by-line human review, author consent or registry acceptance.
+alignment:
+  namespace: LiteratureProofTest.Feller1971.GaussianTruncation
+  statements:
+    - source: "Gaussian-domain truncation consequence; not the full attraction criterion"
+      lean: LiteratureProofTest.Feller1971.GaussianTruncation.solution
+      module: LiteratureProofTest.Feller1971.GaussianTruncation.Solution
+      status: proved

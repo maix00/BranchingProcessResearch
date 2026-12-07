@@ -85,7 +85,7 @@ theorem run_eq_infiniteOffspringRun (rows : GenerationEnvironment N)
   rw [run,measurableRepairedInfiniteOffspringRun_eq_infiniteOffspringRun]
   have heq : (fun t => repairGenerationBatch (rows t)) = rows := by
     funext t
-    exact repairGenerationBatch_eq_of_repairable (rows t) (hgood t)
+    exact repairGenerationBatch_eq_of_isGood (rows t) (hgood t)
   exact infiniteOffspringRun_congr _ rows heq _ hgood _ j
 
 noncomputable def maximum (hN : 0 < N) (j : ℕ) (rows : GenerationEnvironment N) : ℝ :=

@@ -1,0 +1,18 @@
+{
+  "challenge_module": "LiteratureProofTest.Feller1971.GaussianTruncation.Challenge",
+  "solution_module": "LiteratureProofTest.Feller1971.GaussianTruncation.Solution",
+  "comparator_module": "LiteratureProofTest.Feller1971.GaussianTruncation.Comparator",
+  "theorem_names": [
+    "LiteratureProofTest.Feller1971.GaussianTruncation.solution"
+  ],
+  "definition_names": [
+    "LiteratureProofTest.Feller1971.GaussianTruncation.Statement"
+  ],
+  "core_revision": "3d6742a38cea2feb1327d494ae03110ca0f24058",
+  "source_version": "W. Feller, An Introduction to Probability Theory and Its Applications, II, 2nd ed. (1971), XVII.5 Theorem 2",
+  "source_result": "Gaussian-domain truncation consequence; not the full attraction criterion",
+  "forbidden_challenge_imports": [
+    "BranchProc.Probability.Process.RandomWalk.FunctionalLimit.Normal.BlockTail"
+  ],
+  "external_registration": false
+}

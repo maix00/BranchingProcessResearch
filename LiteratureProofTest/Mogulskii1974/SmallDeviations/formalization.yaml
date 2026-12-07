@@ -1,0 +1,46 @@
+# core_revision: 3d6742a38cea2feb1327d494ae03110ca0f24058
+version: v0.4
+project:
+  name: "Relative M-class inner and outer rates with source index-one and inverse-clock conditions"
+  description: >-
+    Source-specific comparison of A. A. Mogulskii, Small deviations in the sample function
+    space, Theorem 4, §5, p.765 (1974); DOI 10.1137/1119081. Fixed public Core
+    3d6742a38cea2feb1327d494ae03110ca0f24058. No novelty or external registration is claimed.
+  authors: [WANG Yiyang]
+  license: Apache-2.0
+  responsible_maintainers: [WANG Yiyang]
+classification:
+  arxiv: [math.PR]
+  msc2020: ["60F10", "60G51"]
+sources:
+  - title: "Small deviations in the sample function space"
+    authors: ["A. A. Mogul'skii"]
+    id: "DOI:10.1137/1119081"
+    relationship: formalizes
+    note: "A. A. Mogulskii, Small deviations in the sample function space, Theorem 4, §5, p.765 (1974); DOI 10.1137/1119081"
+status:
+  scope: Locally compiled explicit targets and Core specializations; no official sandbox or external registry verification asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      tool_setup: Human-directed Codex, pinned Lean 4.36.0, Mathlib, existing Core mathematics and native named axiom checks.
+  notes: AI-assisted proof generation and interface refactoring; full historical automation costs are not reconstructed.
+fidelity:
+  divergences: "The listed statements are independent explicit targets specialized from Core. Recovered source routes and version limits remain in the existing reference manifest. Source index-one centering and inverse-clock premises are retained for Theorem 4. Theorem 3 uses the terminal-left endpoint. Historical NanoDa diagnostics are not reasserted for this revision."
+review:
+  status: self-assessed
+  notes: Source attribution and formalization authorship remain distinct. Compilation does not establish line-by-line human review, author consent or registry acceptance.
+alignment:
+  namespace: LiteratureProofTest.Mogulskii1974.SmallDeviations
+  statements:
+    - source: "Relative M-class inner and outer rates with source index-one and inverse-clock conditions"
+      lean: LiteratureProofTest.Mogulskii1974.SmallDeviations.solution
+      module: LiteratureProofTest.Mogulskii1974.SmallDeviations.Solution
+      status: proved
+    - source: "Theorem 3, §4, p.764 (1974 Russian edition), continuous-boundary specialization"
+      lean: LiteratureProofTest.Mogulskii1974.SmallDeviations.FiniteVarianceCorridor_solution
+      module: LiteratureProofTest.Mogulskii1974.SmallDeviations.Solution
+      status: proved

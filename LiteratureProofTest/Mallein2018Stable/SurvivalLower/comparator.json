@@ -1,0 +1,19 @@
+{
+  "challenge_module": "LiteratureProofTest.Mallein2018Stable.SurvivalLower.Challenge",
+  "solution_module": "LiteratureProofTest.Mallein2018Stable.SurvivalLower.Solution",
+  "comparator_module": "LiteratureProofTest.Mallein2018Stable.SurvivalLower.Comparator",
+  "theorem_names": [
+    "LiteratureProofTest.Mallein2018Stable.SurvivalLower.solution"
+  ],
+  "definition_names": [
+    "LiteratureProofTest.Mallein2018Stable.SurvivalLower.Statement"
+  ],
+  "source_version": "arXiv:1503.03762v2",
+  "source_result": "Lemma 3.4, pp.10\u201311",
+  "clock": "original increment clock; printed-law calibration not claimed",
+  "registration_status": "local preparation only",
+  "core_revision": "3d6742a38cea2feb1327d494ae03110ca0f24058",
+  "forbidden_challenge_imports": [
+    "BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.StableLower"
+  ]
+}

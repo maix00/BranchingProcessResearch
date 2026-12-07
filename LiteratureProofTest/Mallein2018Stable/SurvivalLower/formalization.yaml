@@ -1,0 +1,41 @@
+# core_revision: 3d6742a38cea2feb1327d494ae03110ca0f24058
+version: v0.4
+project:
+  name: "Lemma 3.4, pp.10–11"
+  description: >-
+    Source-specific comparison of arXiv:1503.03762v2. Fixed public Core
+    3d6742a38cea2feb1327d494ae03110ca0f24058. No novelty or external registration is claimed.
+  authors: [WANG Yiyang]
+  license: Apache-2.0
+  responsible_maintainers: [WANG Yiyang]
+classification:
+  arxiv: [math.PR]
+  msc2020: ['60J80', '60G50']
+sources:
+  - title: "N-branching random walk with α-stable spine"
+    authors: ["Bastien Mallein"]
+    id: "arXiv:1503.03762v2"
+    relationship: formalizes
+    note: "arXiv:1503.03762v2"
+status:
+  scope: Locally compiled explicit targets and Core specializations; no official sandbox or external registry verification asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      tool_setup: Human-directed Codex, pinned Lean 4.36.0, Mathlib, existing Core mathematics and native named axiom checks.
+  notes: AI-assisted proof generation and interface refactoring; full historical automation costs are not reconstructed.
+fidelity:
+  divergences: "The listed statements are independent explicit targets specialized from Core. Recovered source routes and version limits remain in the existing reference manifest. Original increment clock and reflected sign only; printed limiting-law calibration and complete selected-speed production migration are excluded."
+review:
+  status: self-assessed
+  notes: Source attribution and formalization authorship remain distinct. Compilation does not establish line-by-line human review, author consent or registry acceptance.
+alignment:
+  namespace: LiteratureProofTest.Mallein2018Stable.SurvivalLower
+  statements:
+    - source: "Lemma 3.4, pp.10–11"
+      lean: LiteratureProofTest.Mallein2018Stable.SurvivalLower.solution
+      module: LiteratureProofTest.Mallein2018Stable.SurvivalLower.Solution
+      status: proved

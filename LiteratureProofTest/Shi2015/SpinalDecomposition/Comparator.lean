@@ -1,0 +1,20 @@
+module
+
+import LiteratureProofTest.Shi2015.SpinalDecomposition.Challenge
+import LiteratureProofTest.Shi2015.SpinalDecomposition.Solution
+
+example : LiteratureProofTest.Shi2015.SpinalDecomposition.Statement := LiteratureProofTest.Shi2015.SpinalDecomposition.solution
+
+#print axioms LiteratureProofTest.Shi2015.SpinalDecomposition.solution
+
+example : LiteratureProofTest.Shi2015.SpinalDecomposition.ConditionalAddress := LiteratureProofTest.Shi2015.SpinalDecomposition.ConditionalAddress_solution
+#print axioms LiteratureProofTest.Shi2015.SpinalDecomposition.ConditionalAddress_solution
+
+example : LiteratureProofTest.Shi2015.SpinalDecomposition.StatePathLaw := LiteratureProofTest.Shi2015.SpinalDecomposition.StatePathLaw_solution
+#print axioms LiteratureProofTest.Shi2015.SpinalDecomposition.StatePathLaw_solution
+
+example : LiteratureProofTest.Shi2015.SpinalDecomposition.NormalTreeLaw := LiteratureProofTest.Shi2015.SpinalDecomposition.NormalTreeLaw_solution
+#print axioms LiteratureProofTest.Shi2015.SpinalDecomposition.NormalTreeLaw_solution
+
+example : LiteratureProofTest.Shi2015.SpinalDecomposition.NormalDescendantTrees := LiteratureProofTest.Shi2015.SpinalDecomposition.NormalDescendantTrees_solution
+#print axioms LiteratureProofTest.Shi2015.SpinalDecomposition.NormalDescendantTrees_solution

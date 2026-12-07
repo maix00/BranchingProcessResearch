@@ -1,0 +1,11 @@
+module
+
+import LiteratureProofTest.Wang2026AsymptoticSpeed.TrajectoryAndSpeed.Challenge
+import LiteratureProofTest.Wang2026AsymptoticSpeed.TrajectoryAndSpeed.Solution
+
+example : LiteratureProofTest.Wang2026AsymptoticSpeed.TrajectoryAndSpeed.Statement := LiteratureProofTest.Wang2026AsymptoticSpeed.TrajectoryAndSpeed.solution
+
+#print axioms LiteratureProofTest.Wang2026AsymptoticSpeed.TrajectoryAndSpeed.solution
+
+example : LiteratureProofTest.Wang2026AsymptoticSpeed.TrajectoryAndSpeed.SpeedLimit := LiteratureProofTest.Wang2026AsymptoticSpeed.TrajectoryAndSpeed.SpeedLimit_solution
+#print axioms LiteratureProofTest.Wang2026AsymptoticSpeed.TrajectoryAndSpeed.SpeedLimit_solution

@@ -95,7 +95,9 @@ theorem exists_speeds_with_upper_rawClock_rate
     have hg : ∀ᵐ field ∂finiteRootStepFieldLaw μ N,
         ∀ t, IsGoodInfiniteOffspringBatch (rows field t) :=
       ae_of_ae_map hlaw.aemeasurable
-        (hlaw.map_eq.symm ▸ generationEnvironmentLaw_ae_allGood μ hb hne N)
+        (hlaw.map_eq.symm ▸ generationEnvironmentLaw_ae_allGood μ (by
+      simpa [totalPotentialWeight_real_neg_one] using
+        hb.ae_totalPotentialWeight_ne_top realPotential μ) hne N)
     filter_upwards [hr,hg] with field hr hg
     have horigin : HasAsymptoticSpeed (𝕜 := ℝ)
         (fun n => infiniteOffspringRun (rows field) hg (fun _ => 0) n ⟨0,hN⟩)

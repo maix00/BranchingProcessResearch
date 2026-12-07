@@ -1,0 +1,11 @@
+module
+
+import LiteratureProofTest.BigginsKyprianou2004.LineMass.Challenge
+import LiteratureProofTest.BigginsKyprianou2004.LineMass.Solution
+
+example : LiteratureProofTest.BigginsKyprianou2004.LineMass.Statement := LiteratureProofTest.BigginsKyprianou2004.LineMass.solution
+
+#print axioms LiteratureProofTest.BigginsKyprianou2004.LineMass.solution
+
+example : LiteratureProofTest.BigginsKyprianou2004.LineMass.FrozenMartingale := LiteratureProofTest.BigginsKyprianou2004.LineMass.FrozenMartingale_solution
+#print axioms LiteratureProofTest.BigginsKyprianou2004.LineMass.FrozenMartingale_solution

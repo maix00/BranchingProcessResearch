@@ -1,25 +1,48 @@
-# Advisory literature-proof tests
+# Source statements and retained proof routes
 
-Each citation-key directory preserves a reference-specific argument replaced
-in production by a general theorem. These modules are not production APIs or
-required regressions. The default Lake target and `run-all-lean-tests.py`
-exclude them. Required import checks prohibit production and blocking tests
-from importing this root.
+Each result group below has an explicit `Challenge.lean`, a `Solution.lean`
+using Core, `Comparator.lean`, `comparator.json` and `formalization.yaml`.
+Every target spells out its assumptions and conclusion independently; none is
+an alias to the type of a completed theorem. The fixed public Core revision is
+checked against both the manifest and the actual dependency checkout.
 
-Run the independent checks with:
+| Reference | Result group | Independently checked scope |
+|---|---|---|
+| Biggins–Kyprianou (2004) | [LineMass](BigginsKyprianou2004/LineMass/Challenge.lean) | Expected harmonic line mass/spine entrance and the frozen-mass martingale, with generation observability explicit. |
+| Feller (1971), II, XVII.5 | [GaussianTruncation](Feller1971/GaussianTruncation/Challenge.lean) | Gaussian-domain truncation consequence of Theorem 2; this does not certify the entire attraction criterion. Core needs only eventual scale positivity. |
+| Mallein, arXiv:1503.03762v2 | [SurvivalLower](Mallein2018Stable/SurvivalLower/Challenge.lean) | Lemma 3.4 at the original increment clock, reflected to minimum selection; finite positive moments are derived. |
+| Mallein, arXiv:1503.03762v2 §4.4 | [RestartCycles](Mallein2018Stable/RestartCycles/Challenge.lean) | Actual joint stopped-cycle IID law and the first-moment event-cost specialization, including an exponential one-sided remainder; no full weak-moment speed improvement is claimed. |
+| Mogul'skii (1974) | [SmallDeviations](Mogulskii1974/SmallDeviations/Challenge.lean) | Theorem 3's finite-variance continuous corridor and Theorem 4's relative M-class inner/outer rates; terminal-left and index-one assumptions are explicit. |
+| Shi (2015), Chapter 4 | [SpinalDecomposition](Shi2015/SpinalDecomposition/Challenge.lean) | Selected-child support, conditional address formula (4.9), full state-path law (4.10), ordinary tree law and joint independent ordinary descendant trees. |
+| Wang (2026), unpublished dissertation | [TrajectoryAndSpeed](Wang2026AsymptoticSpeed/TrajectoryAndSpeed/Challenge.lean) | Theorems 1.1 and 1.2 in their original stronger moment range, obtained from production results with weaker assumptions. |
 
-```sh
-python3 scripts/check.py --scope literature --output-dir .lake/literature-proof-reports
-```
+Run `python3 scripts/check-literature-interfaces.py`. It builds all seven result groups,
+freshly checks the eighteen Solution declarations, and reuses Core's reviewed
+axiom validator. This is local mathematical comparison, without external
+registration, official sandbox or renewed NanoDa certification.
 
-Each manifest records the full reference, exact results, recovery revisions,
-entry modules and source correspondence. The single registry
-`scripts/lean-test-registry.json` owns named axiom audits and their required
-or advisory category. Reports retain
-compiler logs and environment revisions. A failure produces a diagnostic report
-and a nonzero runner exit, while the separately named GitHub Actions workflow
-uses job-level `continue-on-error: true`; it is not a merge requirement.
-The subtree publication script explicitly watches `build.yml`, not this
-advisory workflow. Do not add the advisory job to branch protection or a
-required aggregate. Mechanical success does not replace a source review or
-justify calling an alternative argument the reference's original proof.
+The existing 61 manifest entries preserve recovered arguments and necessary
+source-specific support. They are advisory proof-route checks, rather than
+61 additional public results or duplicate production interfaces. Source
+versions, recovery commits and correspondence limits remain in those manifests.
+The former materialized finite-variance fixture is now the ordinary typed
+Mogul'skii comparison; its old templates and receipt are recoverable at revision
+`567071f956cc86e03832021995fdb50ea4cfca03`.
+
+Mallein's §4 actual selected-cycle construction, joint stopped mark law and
+finite-horizon first-moment event cost and mean-speed comparison now have production owners under Core's
+`NSelection.Restart`. The comparison allows arbitrary dominated initial clouds;
+the environment and cost results need only almost-sure finite family weight,
+rather than normalized mean weight. The recovered `SelectedCycles` and `SelectedCycleLaw` files retain the source
+routes. `SelectedCycleFirstMoment` specializes Core rather than repeating its
+proof; these first-moment estimates strengthen the intermediate source argument
+and are not quoted as additional assertions of the article.
+The raw-clock speed combination `SelectedLimit.exists_speeds_with_rawClock_limit`
+still requires production migration. The source square-moment result is checked;
+a uniform vanishing first-moment failure cost and identification of the printed
+limiting-law clock remain separate unresolved claims.
+
+`Results/NBranchingRandomWalk` contains the independent research interface and
+its model adapters. Known literature results belong to the bibliography tree
+above. Mathematical source authorship, formalization contributions and actual
+human review are recorded separately in the existing provenance documents.

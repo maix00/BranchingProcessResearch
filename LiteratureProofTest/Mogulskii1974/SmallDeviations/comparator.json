@@ -1,0 +1,25 @@
+{
+  "challenge_module": "LiteratureProofTest.Mogulskii1974.SmallDeviations.Challenge",
+  "solution_module": "LiteratureProofTest.Mogulskii1974.SmallDeviations.Solution",
+  "comparator_module": "LiteratureProofTest.Mogulskii1974.SmallDeviations.Comparator",
+  "theorem_names": [
+    "LiteratureProofTest.Mogulskii1974.SmallDeviations.solution",
+    "LiteratureProofTest.Mogulskii1974.SmallDeviations.FiniteVarianceCorridor_solution"
+  ],
+  "definition_names": [
+    "LiteratureProofTest.Mogulskii1974.SmallDeviations.Statement",
+    "LiteratureProofTest.Mogulskii1974.SmallDeviations.FiniteVarianceCorridor"
+  ],
+  "core_revision": "3d6742a38cea2feb1327d494ae03110ca0f24058",
+  "source_version": "A. A. Mogulskii, Small deviations in the sample function space, Theorem 4, \u00a75, p.765 (1974); DOI 10.1137/1119081",
+  "source_result": "Relative M-class inner and outer rates with source index-one and inverse-clock conditions",
+  "forbidden_challenge_imports": [
+    "BranchProc.Probability.Process.Levy.DomainOfAttraction.PathClass.Rate",
+    "BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Normal.ContinuousBoundary"
+  ],
+  "external_registration": false,
+  "additional_source_results": [
+    "Theorem 3, \u00a74, p.764 (1974 Russian edition), continuous-boundary specialization"
+  ],
+  "recovered_local_fixture_revision": "567071f956cc86e03832021995fdb50ea4cfca03"
+}

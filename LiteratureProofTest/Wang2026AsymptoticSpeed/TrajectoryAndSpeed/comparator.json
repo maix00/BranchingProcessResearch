@@ -1,0 +1,24 @@
+{
+  "challenge_module": "LiteratureProofTest.Wang2026AsymptoticSpeed.TrajectoryAndSpeed.Challenge",
+  "solution_module": "LiteratureProofTest.Wang2026AsymptoticSpeed.TrajectoryAndSpeed.Solution",
+  "comparator_module": "LiteratureProofTest.Wang2026AsymptoticSpeed.TrajectoryAndSpeed.Comparator",
+  "theorem_names": [
+    "LiteratureProofTest.Wang2026AsymptoticSpeed.TrajectoryAndSpeed.solution",
+    "LiteratureProofTest.Wang2026AsymptoticSpeed.TrajectoryAndSpeed.SpeedLimit_solution"
+  ],
+  "definition_names": [
+    "LiteratureProofTest.Wang2026AsymptoticSpeed.TrajectoryAndSpeed.Statement",
+    "LiteratureProofTest.Wang2026AsymptoticSpeed.TrajectoryAndSpeed.SpeedLimit"
+  ],
+  "core_revision": "3d6742a38cea2feb1327d494ae03110ca0f24058",
+  "source_version": "WANG Yiyang, Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring, unpublished Fudan dissertation (2026), Theorem 1.1",
+  "source_result": "Original centered L2 trajectory limit, all initial exponents and original stronger moments",
+  "forbidden_challenge_imports": [
+    "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.EndpointDeviation.Endpoint.Sequence.L2Limit",
+    "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.Speed"
+  ],
+  "external_registration": false,
+  "additional_source_results": [
+    "Wang Theorem 1.2, original moment hypotheses specialized from the weaker production speed theorem"
+  ]
+}

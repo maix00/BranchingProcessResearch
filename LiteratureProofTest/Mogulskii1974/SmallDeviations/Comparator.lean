@@ -1,0 +1,11 @@
+module
+
+import LiteratureProofTest.Mogulskii1974.SmallDeviations.Challenge
+import LiteratureProofTest.Mogulskii1974.SmallDeviations.Solution
+
+example : LiteratureProofTest.Mogulskii1974.SmallDeviations.Statement := LiteratureProofTest.Mogulskii1974.SmallDeviations.solution
+
+#print axioms LiteratureProofTest.Mogulskii1974.SmallDeviations.solution
+
+example : LiteratureProofTest.Mogulskii1974.SmallDeviations.FiniteVarianceCorridor := LiteratureProofTest.Mogulskii1974.SmallDeviations.FiniteVarianceCorridor_solution
+#print axioms LiteratureProofTest.Mogulskii1974.SmallDeviations.FiniteVarianceCorridor_solution

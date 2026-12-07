@@ -1,0 +1,24 @@
+{
+  "challenge_module": "LiteratureProofTest.BigginsKyprianou2004.LineMass.Challenge",
+  "solution_module": "LiteratureProofTest.BigginsKyprianou2004.LineMass.Solution",
+  "comparator_module": "LiteratureProofTest.BigginsKyprianou2004.LineMass.Comparator",
+  "theorem_names": [
+    "LiteratureProofTest.BigginsKyprianou2004.LineMass.solution",
+    "LiteratureProofTest.BigginsKyprianou2004.LineMass.FrozenMartingale_solution"
+  ],
+  "definition_names": [
+    "LiteratureProofTest.BigginsKyprianou2004.LineMass.Statement",
+    "LiteratureProofTest.BigginsKyprianou2004.LineMass.FrozenMartingale"
+  ],
+  "core_revision": "3d6742a38cea2feb1327d494ae03110ca0f24058",
+  "source_version": "J. D. Biggins and A. E. Kyprianou, Measure change in multitype branching (2004), Lemma 14.1, pp.577\u2013578, DOI 10.1239/aap/1086957585",
+  "source_result": "Expected harmonic line mass equals spine entrance probability",
+  "forbidden_challenge_imports": [
+    "BranchProc.Probability.BranchingProcess.Spine.StoppingLine.ManyToOne",
+    "BranchProc.Probability.BranchingProcess.Spine.StoppingLine.Martingale"
+  ],
+  "external_registration": false,
+  "additional_source_results": [
+    "Biggins-Kyprianou Lemma 14.3, harmonic frozen line-mass martingale with explicit generation observability"
+  ]
+}
