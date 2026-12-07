@@ -1,0 +1,41 @@
+# core_revision: d3466e004fa4e02055ee6380fc78eb5fbfd1e737
+version: v0.4
+project:
+  name: "Literal (1.6)–(1.7): Gaussian normalizer obstruction"
+  description: >-
+    Source-specific comparison of arXiv:1503.03762v2. Fixed public Core
+    d3466e004fa4e02055ee6380fc78eb5fbfd1e737. No novelty or external registration is claimed.
+  authors: [WANG Yiyang]
+  license: Apache-2.0
+  responsible_maintainers: [WANG Yiyang]
+classification:
+  arxiv: [math.PR]
+  msc2020: ['60J80', '60G50']
+sources:
+  - title: "N-branching random walk with α-stable spine"
+    authors: ["Bastien Mallein"]
+    id: "arXiv:1503.03762v2"
+    relationship: diagnoses
+    note: "arXiv:1503.03762v2"
+status:
+  scope: Locally compiled explicit targets and Core specializations; no official sandbox or external registry verification asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      tool_setup: Human-directed Codex, pinned Lean 4.36.0, Mathlib, existing Core mathematics and native named axiom checks.
+  notes: AI-assisted proof generation and interface refactoring; full historical automation costs are not reconstructed.
+fidelity:
+  divergences: "Refutes the literal all-positive exact-root normalization equivalence, with ordinary Gaussian self-attraction and the original nontrivial sign condition. It neither constructs a full offspring-model counterexample nor refutes a correctly normalized speed theorem. The repaired original-increment-clock reference and physical escape constant are verified separately by the Speed target."
+review:
+  status: self-assessed
+  notes: Source attribution and formalization authorship remain distinct. Compilation does not establish line-by-line human review, author consent or registry acceptance.
+alignment:
+  namespace: LiteratureProofTest.Mallein2018Stable.Normalization
+  statements:
+    - source: "Literal (1.6)–(1.7): Gaussian normalizer obstruction"
+      lean: LiteratureProofTest.Mallein2018Stable.Normalization.literalGaussianObstruction
+      module: LiteratureProofTest.Mallein2018Stable.Normalization.Solution
+      status: proved

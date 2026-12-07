@@ -16,7 +16,7 @@
     "LiteratureProofTest.Shi2015.SpinalDecomposition.NormalTreeLaw",
     "LiteratureProofTest.Shi2015.SpinalDecomposition.NormalDescendantTrees"
   ],
-  "core_revision": "b6e38bf8a62375322e7c314bae5353da727205ed",
+  "core_revision": "d3466e004fa4e02055ee6380fc78eb5fbfd1e737",
   "source_version": "Zhan Shi, Branching Random Walks, LNM 2151 (2015), Chapter 4, selected-child construction after (4.8), pp.33\u201334",
   "source_result": "Harmonic selected-child support",
   "forbidden_challenge_imports": [

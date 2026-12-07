@@ -4,7 +4,7 @@ defaultTargets = ["LiteratureProofTest"]
 [[require]]
 name = "BranchingProcess"
 git = "https://github.com/maix00/BranchingProcess.git"
-rev = "b6e38bf8a62375322e7c314bae5353da727205ed"
+rev = "d3466e004fa4e02055ee6380fc78eb5fbfd1e737"
 [[lean_lib]]
 name = "LiteratureProofTest"
 globs = ["LiteratureProofTest.+"]

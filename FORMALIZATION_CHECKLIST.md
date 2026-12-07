@@ -527,13 +527,12 @@ full stable-clock first-moment speed assembly is now proved in the Core entry be
 
 ### Independent literature comparisons
 
-See `LiteratureProofTest/README.md`: six references, eight result groups and nineteen explicit
+See `LiteratureProofTest/README.md`: six references, nine result groups and twenty explicit
 source targets and one shared native comparison/axiom checker, pinned to the
 reviewed public Core SHA in the manifest. Recovered source proofs remain distinct
 from these Core specializations. Mallein's actual stable selected-cycle and
 raw-clock selected-speed chain is proved in the source modules and is now
-covered by the more general first-moment Core entry. Printed-clock calibration
-remains open; its equality is not an added premise of the Core theorem.
+covered by the more general first-moment Core entry. The literal root-infimum normalization is refuted by the independent Gaussian target. The corrected unit original-clock reference and physical-time escape constant are derived, not added as hypotheses.
 
 ### Actual stopped-selection restart: production ownership
 
@@ -555,5 +554,4 @@ without additional centering. Fixed-N endpoint a.s./L¹ speeds and both
 κ_X(log N)-normalized velocity limits share one derived constant. No supplied
 failure probability, second-moment denominator or clock equality is added.
 The source square-moment route is retained; its mechanical tail-law transport
-now reuses Core’s general ordering identity. Printed-clock calibration remains
-separate. This is not a joint N/time L¹ endpoint theorem.
+now reuses Core’s general ordering identity. The strengthened comparison certifies a diverging unit original-clock normalizer, its derived rescaled stable reference law and the actual closed-corridor physical-time escape constant. The separate Normalization target refutes the literal all-positive-root assertion for every positive Gaussian variance; it does not claim a full offspring-model counterexample. This is not a joint N/time L¹ endpoint theorem.

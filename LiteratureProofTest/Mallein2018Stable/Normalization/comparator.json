@@ -1,0 +1,20 @@
+{
+  "challenge_module": "LiteratureProofTest.Mallein2018Stable.Normalization.Challenge",
+  "solution_module": "LiteratureProofTest.Mallein2018Stable.Normalization.Solution",
+  "comparator_module": "LiteratureProofTest.Mallein2018Stable.Normalization.Comparator",
+  "theorem_names": [
+    "LiteratureProofTest.Mallein2018Stable.Normalization.literalGaussianObstruction"
+  ],
+  "definition_names": [
+    "LiteratureProofTest.Mallein2018Stable.Normalization.GaussianObstruction"
+  ],
+  "source_version": "arXiv:1503.03762v2; author-hosted 2015-09-15 revision",
+  "source_result": "Preamble (1.6)–(1.7), p.2: literal normalizer equivalence refuted for every positive Gaussian variance",
+  "registration_status": "local preparation only",
+  "core_revision": "d3466e004fa4e02055ee6380fc78eb5fbfd1e737",
+  "forbidden_challenge_imports": [
+    "BranchProc.Probability.Distributions.Stable.Gaussian.Norming",
+    "BranchProc.Analysis.Asymptotics.Scale.Inverse.ExactRoots",
+    "BranchProc.Probability.Distributions.Stable.Attraction.Norming.SmallCutoff"
+  ]
+}

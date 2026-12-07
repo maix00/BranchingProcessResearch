@@ -5,6 +5,7 @@ Authors: WANG Yiyang
 -/
 module
 public import BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Basic
+public import BranchProc.Probability.Process.Stable.PathLaw.FullProcess
 public import BranchProc.Probability.BranchingRandomWalk.Step.Ordering.Law
 public import BranchProc.Probability.BranchingRandomWalk.Assumptions.Moments
 public import BranchProc.Probability.BranchingRandomWalk.Spine.Tilted.RelativeWeight
@@ -30,8 +31,10 @@ Theorem 1.1, §4, pp.2–3,12–19. This is an explicit weaker-moment
 comparison at the original increment clock, not a literal transcription of
 the printed limiting-law clock. Original square-moment proof routes remain
 in SelectedLimit and its source dependencies. The L¹ conclusion is fixed N;
-it is not the joint N/time endpoint limit. No complete printed-clock
-calibration or novelty/registration claim is made.
+it is not the joint N/time endpoint limit. The original-clock repair uses a
+diverging unit-clock normalizer and its derived stable reference law; the actual
+closed-corridor physical-time rate identifies K. It does not assert equivalence
+with the printed all-positive-root infimum. No novelty/registration claim is made.
 -/
 @[expose] public section
 namespace LiteratureProofTest.Mallein2018Stable.Speed
@@ -41,7 +44,7 @@ open BranchProc.ProbabilityTheory.BranchingRandomWalk
 open BranchProc.ProbabilityTheory.BranchingRandomWalk.Spine
 open BranchProc.Asymptotics
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.Filter
-open scoped _root_.Topology _root_.ENNReal
+open scoped _root_.Topology _root_.ENNReal _root_.NNReal
 
 def RawClockSpeed : Prop :=
   ∀
@@ -60,11 +63,21 @@ def RawClockSpeed : Prop :=
         (if R < relativeSpinalWeight L.potential (ξ,i) then 1 else 0) ∂L.raw).toReal) atTop (𝓝 0))
 
     (horder : ∀ N, LinearOrder (RootIndexed.TreeNode (Fin N) ℕ)),
-    ∃ K : ℝ, 0 < K ∧ (∃ b : ℝ, 0 < b ∧
-      Tendsto (fun n => stableScaleTime α (tiltedPotentialLaw L.potential (-1) L.raw) (B n)/(n : ℝ)) atTop (𝓝 b) ∧
-      ∃ P : ProbabilityMeasure (CadlagPath unitInterval ℝ),
-        IsStableClockProcessLaw α limit unitInterval.clock (P : Measure _) ∧
-        ∃ C : ℝ, HasStableProcessEscapeRate α limit (P : Measure _) C ∧ K = -b*C*2^α) ∧ ∃ speed : ℕ → ℝ,
+    letI := tiltedPotentialLaw_isProbability L.potential L.raw hb
+    ∃ K : ℝ, 0 < K ∧
+      (∃ A : ℕ → ℝ, Tendsto A atTop atTop ∧
+        Tendsto (fun n => stableScaleTime α (tiltedPotentialLaw L.potential (-1) L.raw)
+          (A n)/(n : ℝ)) atTop (𝓝 1) ∧
+        ∃ η : ProbabilityMeasure ℝ, IsStrictlyAlphaStable α (η : Measure ℝ) ∧
+          (0 < cdf (η : Measure ℝ) 0 ∧ cdf (η : Measure ℝ) 0 < 1) ∧
+          IsInDomainOfAttractionAlong (tiltedPotentialLaw L.potential (-1) L.raw)
+            (η : Measure ℝ) A (fun _ => 0) ∧
+          ∃ P : ProbabilityMeasure (CadlagPath unitInterval ℝ),
+            IsStableClockProcessLaw α (η : Measure ℝ) unitInterval.clock (P : Measure _) ∧
+            Tendsto (fun T : ℝ≥0 => -(T : ℝ)⁻¹ * Real.log
+              ((iidUnitPathBlockLaw (P : Measure _))
+                {ω | ∀ t : ℝ≥0, t ≤ T → |iidUnitPathBlockProcess ω t| ≤ (1 : ℝ)/2}).toReal)
+              atTop (𝓝 K)) ∧ ∃ speed : ℕ → ℝ,
       (∀ N, 0 < N → letI := horder N
         ∀ initial : Fin N → ℝ, (∀ᵐ field ∂RootIndexed.stepFieldLaw (Root := Fin N) L.sortedPotentialImage,
           HasAsymptoticSpeed (𝕜 := ℝ)

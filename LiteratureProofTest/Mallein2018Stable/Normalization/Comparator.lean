@@ -1,0 +1,8 @@
+module
+public import LiteratureProofTest.Mallein2018Stable.Normalization.Challenge
+public import LiteratureProofTest.Mallein2018Stable.Normalization.Solution
+
+example : LiteratureProofTest.Mallein2018Stable.Normalization.GaussianObstruction :=
+  LiteratureProofTest.Mallein2018Stable.Normalization.literalGaussianObstruction
+
+#print axioms LiteratureProofTest.Mallein2018Stable.Normalization.literalGaussianObstruction
