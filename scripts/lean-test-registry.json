@@ -6,6 +6,13 @@
     "Quot.sound"
   ],
   "entries": {
+    "LiteratureProofTest/Mallein2018Stable/DiameterSpeed/Solution.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.diameterTail",
+        "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.commonSpeed"
+      ]
+    },
     "LiteratureProofTest/Wang2026AsymptoticSpeed/EndpointUpperTail/Theorem.lean": {
       "category": "literature",
       "declarations": [

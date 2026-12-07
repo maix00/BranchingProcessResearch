@@ -1,0 +1,25 @@
+{
+  "challenge_module": "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.Challenge",
+  "solution_module": "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.Solution",
+  "comparator_module": "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.Comparator",
+  "theorem_names": [
+    "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.diameterTail",
+    "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.commonSpeed"
+  ],
+  "definition_names": [
+    "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.DiameterTail",
+    "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.CommonSpeed"
+  ],
+  "source_version": "arXiv:1503.03762v2",
+  "source_result": "Lemmas 4.3–4.4 (4.4)–(4.5), pp.13–15; source assumptions (1.3), (1.4), (1.10); every full deterministic initial cloud, all ranks and both zero-start formulas",
+  "clock": "Fixed N and integer generations; no stable-attraction clock is involved",
+  "registration_status": "local preparation only",
+  "core_revision": "e7d5ddf43cd57ee8159e25b0cc8aa3e8c2b28fcf",
+  "forbidden_challenge_imports": [
+    "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Selection.InfiniteOffspring.Diameter",
+    "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.CommonSpeed",
+    "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.RankDifference",
+    "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.UniformIntegrability",
+    "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.Variational"
+  ]
+}

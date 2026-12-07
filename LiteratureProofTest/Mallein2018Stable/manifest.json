@@ -7,7 +7,8 @@
     "year": 2018,
     "results": [
       "arXiv:1503.03762v2 Lemma 2.6, full continuous marked-corridor logarithmic rate in the explicit raw-clock normalization for every 0<alpha<=2; printed norming convention separately audited",
-      "arXiv:1503.03762v2 Theorem 2.4, full 0<alpha<=2 range, including general index-one drift and Gaussian domains of infinite increment variance"
+      "arXiv:1503.03762v2 Theorem 2.4, full 0<alpha<=2 range, including general index-one drift and Gaussian domains of infinite increment variance",
+      "arXiv:1503.03762v2 Lemmas 4.3–4.4, uniform same-population diameter, every deterministic full initial cloud, all-rank a.s./L1 common speed and both zero-start variational identities"
     ],
     "identifier": "arXiv:1503.03762v2; DOI:10.1137/S0040585X97T988611",
     "recovery_revision": "158f67cade0a5f92723c7d5ad772e964f5f5b811",
@@ -25,7 +26,10 @@
       "BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Path.Uniform",
       "BranchProc.Probability.Process.RandomWalk.SmallDeviation.Mogulskii.Stable.Discrete.FromIncrementLaw.Path.ClosedGrid",
       "BranchProc.Probability.BranchingRandomWalk.Spine.Path.Crossing",
-      "BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.ChildContinuation"
+      "BranchProc.Probability.BranchingRandomWalk.Spine.Path.SecondMoment.ChildContinuation",
+      "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Selection.InfiniteOffspring.Diameter",
+      "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.CommonSpeed",
+      "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.Limit.InfiniteOffspring.Variational"
     ]
   },
   "entries": [
@@ -284,6 +288,11 @@
       "recovery_revision": "12331080f30820a24d52eeaa35a21c603da1274e",
       "source_correspondence": "Mallein arXiv:1503.03762v2 section 4.4 pp.18–19, source-faithful integrability and first-moment truncation of the same actual clipped-cycle reset displacement. Reuses original legal ordered rows, joint stopped mark, and existing H-step envelope. Actual D is integrable from E|Xi_0|<infinity, which the existing raw StepLaw first-slot transport derives from one-sided HasLeftmostFirstMoment plus exponential normalization. The concrete bound E[|D|;A]<=H*b*P(A)+H*N*E[(|Xi_0|-b)_+] holds for every real b and any event set, without event independence or a second moment. It weakens the existing same-cycle speed comparison to a first moment; original (1.10) main theorem unchanged. This is a proved partial moment generalization, not the full asymptotic: no uniform tail rate in N follows from L1, and the actual root-excluded-information cost factorization is not yet instantiated. Wang single-root entrance/deadline restart uses a different endpoint and earlier-measurable bad event, so its complete first-moment estimate is not imported as if the mechanisms coincided.",
       "source_review_status": "actual_cycle_first_moment_integrability_and_truncation_proved_uniform_failure_cost_open"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.Solution",
+      "source_correspondence": "Lemmas 4.3–4.4 (4.4)–(4.5), pp.13–15; source assumptions (1.3), (1.4), (1.10); every full deterministic initial cloud, all ranks and both zero-start formulas. Left/right reflection is explicit. The source original square moment suffices; no stable-clock statement is involved. Core proves the uniform tail and same-population common speed internally, and the independent target includes both endpoint variational formulas.",
+      "source_review_status": "source_fixed_N_diameter_allRanks_and_both_variational_formulas_proved"
     }
   ]
 }

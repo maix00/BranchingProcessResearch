@@ -1,0 +1,11 @@
+module
+import LiteratureProofTest.Mallein2018Stable.DiameterSpeed.Challenge
+import LiteratureProofTest.Mallein2018Stable.DiameterSpeed.Solution
+
+example : LiteratureProofTest.Mallein2018Stable.DiameterSpeed.DiameterTail :=
+  LiteratureProofTest.Mallein2018Stable.DiameterSpeed.diameterTail
+example : LiteratureProofTest.Mallein2018Stable.DiameterSpeed.CommonSpeed :=
+  LiteratureProofTest.Mallein2018Stable.DiameterSpeed.commonSpeed
+
+#print axioms LiteratureProofTest.Mallein2018Stable.DiameterSpeed.diameterTail
+#print axioms LiteratureProofTest.Mallein2018Stable.DiameterSpeed.commonSpeed
