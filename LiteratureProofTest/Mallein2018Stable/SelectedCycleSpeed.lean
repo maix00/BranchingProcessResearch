@@ -79,7 +79,9 @@ theorem speed_le_cycle_mean (hN : 0 < N) (μ : Measure (Step ℕ ℝ))
     linarith
   apply limit_le_expectedCycleReward_div_meanDuration P T D htint htind htident hmean
     hdint hdind hdident (fun rows n => SelectedCycleLaw.run n rows ⟨0,hN⟩) v hv
-  filter_upwards [generationEnvironmentLaw_ae_allGood μ hb hn N] with rows hg
+  filter_upwards [generationEnvironmentLaw_ae_allGood μ (by
+      simpa [totalPotentialWeight_real_neg_one] using
+        hb.ae_totalPotentialWeight_ne_top realPotential μ) hn N] with rows hg
   let length := fun s => SelectedCycleLaw.duration hN H c (fun t => rows (s+t))
   let S := SelectedCycles.cycleState hN rows hg length
   have htime (k : ℕ) : ∑ i ∈ Finset.range k, T i rows = (S k).1 := by

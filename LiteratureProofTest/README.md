@@ -11,12 +11,13 @@ checked against both the manifest and the actual dependency checkout.
 | Biggins–Kyprianou (2004) | [LineMass](BigginsKyprianou2004/LineMass/Challenge.lean) | Expected harmonic line mass/spine entrance and the frozen-mass martingale, with generation observability explicit. |
 | Feller (1971), II, XVII.5 | [GaussianTruncation](Feller1971/GaussianTruncation/Challenge.lean) | Gaussian-domain truncation consequence of Theorem 2; this does not certify the entire attraction criterion. Core needs only eventual scale positivity. |
 | Mallein, arXiv:1503.03762v2 | [SurvivalLower](Mallein2018Stable/SurvivalLower/Challenge.lean) | Lemma 3.4 at the original increment clock, reflected to minimum selection; finite positive moments are derived. |
+| Mallein, arXiv:1503.03762v2 §4.4 | [RestartCycles](Mallein2018Stable/RestartCycles/Challenge.lean) | Actual joint stopped-cycle IID law and the first-moment event-cost specialization; no uniform weak-moment speed improvement is claimed. |
 | Mogul'skii (1974) | [SmallDeviations](Mogulskii1974/SmallDeviations/Challenge.lean) | Theorem 3's finite-variance continuous corridor and Theorem 4's relative M-class inner/outer rates; terminal-left and index-one assumptions are explicit. |
 | Shi (2015), Chapter 4 | [SpinalDecomposition](Shi2015/SpinalDecomposition/Challenge.lean) | Selected-child support, conditional address formula (4.9), full state-path law (4.10), ordinary tree law and joint independent ordinary descendant trees. |
 | Wang (2026), unpublished dissertation | [TrajectoryAndSpeed](Wang2026AsymptoticSpeed/TrajectoryAndSpeed/Challenge.lean) | Theorems 1.1 and 1.2 in their original stronger moment range, obtained from production results with weaker assumptions. |
 
-Run `python3 scripts/check-literature-interfaces.py`. It builds all six groups,
-freshly checks the thirteen Solution declarations, and reuses Core's reviewed
+Run `python3 scripts/check-literature-interfaces.py`. It builds all seven result groups,
+freshly checks the seventeen Solution declarations, and reuses Core's reviewed
 axiom validator. This is local mathematical comparison, without external
 registration, official sandbox or renewed NanoDa certification.
 
@@ -28,15 +29,16 @@ The former materialized finite-variance fixture is now the ordinary typed
 Mogul'skii comparison; its old templates and receipt are recoverable at revision
 `567071f956cc86e03832021995fdb50ea4cfca03`.
 
-Mallein's §4 actual selected-cycle construction, cycle law and raw-clock speed
-combination still require production migration. In particular, the source
-entries `SelectedCycles.selectedPopulationRankPosition_le_cycleState`,
-`SelectedCycleLaw`'s IID mark construction,
-`SelectedCycleFirstMoment.event_integral_abs_displacement_le` and
-`SelectedLimit.exists_speeds_with_rawClock_limit` are not presented as Core
-public theorems here. The original square-moment raw-clock source proof is
-checked; a uniform vanishing first-moment failure cost and identification of
-the printed limiting-law clock remain separate unresolved claims.
+Mallein's §4 actual selected-cycle construction, joint stopped mark law and
+finite-horizon first-moment event cost and mean-speed comparison now have production owners under Core's
+`NSelection.Restart`. The comparison allows arbitrary dominated initial clouds;
+the environment and cost results need only almost-sure finite family weight,
+rather than normalized mean weight. The recovered `SelectedCycles`,
+`SelectedCycleLaw` and `SelectedCycleFirstMoment` files retain the source routes.
+The raw-clock speed combination `SelectedLimit.exists_speeds_with_rawClock_limit`
+still requires production migration. The source square-moment result is checked;
+a uniform vanishing first-moment failure cost and identification of the printed
+limiting-law clock remain separate unresolved claims.
 
 `Results/NBranchingRandomWalk` contains the independent research interface and
 its model adapters. Known literature results belong to the bibliography tree

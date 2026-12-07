@@ -55,7 +55,9 @@ theorem displacement_integrable (hN : 0 < N) (μ : Measure (Step ℕ ℝ))
     measurable_snd.comp ((SelectedCycleLaw.mark_measurable_stopped hN H c).mono
       (SelectedCycleLaw.duration_isStoppingTime hN H c).measurableSpace_le le_rfl)
   apply hsum.mono' hm.aestronglyMeasurable
-  filter_upwards [generationEnvironmentLaw_ae_allGood μ hb hn N,
+  filter_upwards [generationEnvironmentLaw_ae_allGood μ (by
+      simpa [totalPotentialWeight_real_neg_one] using
+        hb.ae_totalPotentialWeight_ne_top realPotential μ) hn N,
     generationEnvironmentLaw_ae_allOrderedFirst μ ho hn N] with rows hg hf
   simpa only [Real.norm_eq_abs] using SelectedCycleLaw.abs_mark_snd_le hN H c rows hg
     (fun t i => (hf t i).1) (fun t i => (hf t i).2)
@@ -102,7 +104,9 @@ theorem event_integral_abs_displacement_le (hN : 0 < N) (μ : Measure (Step ℕ 
   have hFnon (rows) : 0 ≤ F rows :=
     Finset.sum_nonneg (fun t _ => Finset.sum_nonneg (fun i _ => le_max_right _ _))
   have hdom : ∀ᵐ rows ∂P, |(SelectedCycleLaw.mark hN H c rows).2| ≤ (H : ℝ)*b+F rows := by
-    filter_upwards [generationEnvironmentLaw_ae_allGood μ hb hn N,
+    filter_upwards [generationEnvironmentLaw_ae_allGood μ (by
+      simpa [totalPotentialWeight_real_neg_one] using
+        hb.ae_totalPotentialWeight_ne_top realPotential μ) hn N,
       generationEnvironmentLaw_ae_allOrderedFirst μ ho hn N] with rows hg hf
     have hmark := SelectedCycleLaw.abs_mark_snd_le hN H c rows hg
       (fun t i => (hf t i).1) (fun t i => (hf t i).2)
