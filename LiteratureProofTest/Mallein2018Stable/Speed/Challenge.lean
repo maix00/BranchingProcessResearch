@@ -24,7 +24,9 @@ public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Se
   explicit original model and relative-weight tail assumptions, fixed-N
   endpoint a.s./L¹ speeds satisfy κ_X(log N)v_N→K and the reflected limit −K.
   Only the one-sided leftmost first moment is required, for 0<α≤2 and
-  arbitrary countable original child slots. Clock/escape certificates fix K.
+  arbitrary countable original child slots. Clock/escape certificates fix K. The minimum-endpoint speed is also the
+  supremum of positive-horizon zero-start normalized expectations; reflection
+  gives the source right-selection maximum infimum in (4.5).
 
 B. Mallein, *N-branching random walk with α-stable spine*, arXiv:1503.03762v2,
 Theorem 1.1, §4, pp.2–3,12–19. This is an explicit weaker-moment
@@ -85,6 +87,15 @@ def RawClockSpeed : Prop :=
         Tendsto (fun n : ℕ => eLpNorm (fun field => (n : ℝ)⁻¹*
           RootIndexed.selectedPopulationEndpointWithParameter N N n (initial,field)-speed N) 1
           (RootIndexed.stepFieldLaw (Root := Fin N) L.sortedPotentialImage)) atTop (𝓝 0)) ∧
+      (∀ N, 0 < N → letI := horder N
+        (speed N = sSup (Set.range fun n : ℕ =>
+          (∫ field, RootIndexed.selectedPopulationEndpointWithParameter N N (n+1)
+            ((fun _ => 0),field)
+            ∂RootIndexed.stepFieldLaw (Root := Fin N) L.sortedPotentialImage)/(n+1 : ℕ))) ∧
+        (-speed N = sInf (Set.range fun n : ℕ =>
+          (∫ field, -RootIndexed.selectedPopulationEndpointWithParameter N N (n+1)
+            ((fun _ => 0),field)
+            ∂RootIndexed.stepFieldLaw (Root := Fin N) L.sortedPotentialImage)/(n+1 : ℕ)))) ∧
       Tendsto (fun N : ℕ => stableScaleTime α (tiltedPotentialLaw L.potential (-1) L.raw)
         (Real.log (N : ℝ))*speed N) atTop (𝓝 K) ∧
       Tendsto (fun N : ℕ => stableScaleTime α (tiltedPotentialLaw L.potential (-1) L.raw)
