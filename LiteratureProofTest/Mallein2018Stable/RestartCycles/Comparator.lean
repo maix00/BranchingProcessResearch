@@ -17,3 +17,8 @@ example : LiteratureProofTest.Mallein2018Stable.RestartCycles.SpeedComparison :=
 #print axioms LiteratureProofTest.Mallein2018Stable.RestartCycles.eventCost
 
 #print axioms LiteratureProofTest.Mallein2018Stable.RestartCycles.speedComparison
+
+example : LiteratureProofTest.Mallein2018Stable.RestartCycles.ExponentialOneSidedCost :=
+  LiteratureProofTest.Mallein2018Stable.RestartCycles.exponentialOneSidedCost
+
+#print axioms LiteratureProofTest.Mallein2018Stable.RestartCycles.exponentialOneSidedCost

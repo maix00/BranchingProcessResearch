@@ -1,11 +1,11 @@
-# core_revision: ed209c3284aa476120a80c537795971d6c1b903f
+# core_revision: 3d6742a38cea2feb1327d494ae03110ca0f24058
 version: v0.4
 project:
   name: "Harmonic selected-child support"
   description: >-
     Source-specific comparison of Zhan Shi, Branching Random Walks, LNM 2151 (2015), Chapter
     4, selected-child construction after (4.8), pp.33–34. Fixed public Core
-    ed209c3284aa476120a80c537795971d6c1b903f. No novelty or external registration is claimed.
+    3d6742a38cea2feb1327d494ae03110ca0f24058. No novelty or external registration is claimed.
   authors: [WANG Yiyang]
   license: Apache-2.0
   responsible_maintainers: [WANG Yiyang]

@@ -23,6 +23,8 @@ uniform vanishing failure cost or an improved stable speed theorem.
 * `DisplacementIntegrable`: the original normalized law and extreme-child
   absolute first moment imply integrability of the actual reset displacement.
 * `EventCost`: an arbitrary event is controlled by a marginal truncation budget.
+* `ExponentialOneSidedCost`: a bounded supercritical subfamily is derived from
+  the source offspring mean, giving an exponential remainder under a first moment.
 * `SpeedComparison`: the actual coordinate speed is bounded by E[D]/E[T].
 -/
 @[expose] public section
@@ -31,7 +33,7 @@ open BranchProc.Combinatorics.Branching
 open BranchProc.ProbabilityTheory.BranchingRandomWalk
 open BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed
 open _root_.MeasureTheory _root_.ProbabilityTheory _root_.Filter
-open scoped _root_.Topology
+open scoped _root_.Topology _root_.ENNReal
 open BranchProc.ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.Restart
 
 def JointIID : Prop :=
@@ -60,6 +62,18 @@ def EventCost : Prop :=
     (∫ rows in A, |(Stopped.mark hN H c rows).2| ∂generationEnvironmentLaw μ N) ≤
       (H : ℝ)*b*(generationEnvironmentLaw μ N).real A +
         (H : ℝ)*N*(∫ ξ, max (|value' ξ 0|-b) 0 ∂μ)
+
+def ExponentialOneSidedCost : Prop :=
+  ∀ (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]
+    (_hb : HasBoundaryNormalization realPotential μ)
+    (_hn : μ nonemptySupport = 1) (_ho : μ (orderedBySteps realPotential) = 1)
+    (_hsuper : (1 : ℝ≥0∞) < ∫⁻ ξ, (ξ.childCount : ℝ≥0∞) ∂μ)
+    (_hslot : Integrable (fun ξ : Step ℕ ℝ => max (value' ξ 0) 0) μ),
+    ∃ M : ℕ, ∃ γ : ℝ, 0 < γ ∧ ∀ᶠ N : ℕ in atTop,
+      ∀ (hN : 0 < N) (H : ℕ) (c : ℝ) (A : Set (GenerationEnvironment N)),
+        (∫ rows in A, max (Stopped.mark hN H c rows).2 0 ∂generationEnvironmentLaw μ N) ≤
+          (H : ℝ)*M*(generationEnvironmentLaw μ N).real A +
+            (H : ℝ)*N*(∫ ξ, max (value' ξ 0) 0 ∂μ)*Real.exp (-γ*N)
 
 def SpeedComparison : Prop :=
   ∀ (N : ℕ) (hN : 0 < N) (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasure μ]

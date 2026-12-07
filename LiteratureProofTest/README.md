@@ -11,13 +11,13 @@ checked against both the manifest and the actual dependency checkout.
 | Biggins–Kyprianou (2004) | [LineMass](BigginsKyprianou2004/LineMass/Challenge.lean) | Expected harmonic line mass/spine entrance and the frozen-mass martingale, with generation observability explicit. |
 | Feller (1971), II, XVII.5 | [GaussianTruncation](Feller1971/GaussianTruncation/Challenge.lean) | Gaussian-domain truncation consequence of Theorem 2; this does not certify the entire attraction criterion. Core needs only eventual scale positivity. |
 | Mallein, arXiv:1503.03762v2 | [SurvivalLower](Mallein2018Stable/SurvivalLower/Challenge.lean) | Lemma 3.4 at the original increment clock, reflected to minimum selection; finite positive moments are derived. |
-| Mallein, arXiv:1503.03762v2 §4.4 | [RestartCycles](Mallein2018Stable/RestartCycles/Challenge.lean) | Actual joint stopped-cycle IID law and the first-moment event-cost specialization; no uniform weak-moment speed improvement is claimed. |
+| Mallein, arXiv:1503.03762v2 §4.4 | [RestartCycles](Mallein2018Stable/RestartCycles/Challenge.lean) | Actual joint stopped-cycle IID law and the first-moment event-cost specialization, including an exponential one-sided remainder; no full weak-moment speed improvement is claimed. |
 | Mogul'skii (1974) | [SmallDeviations](Mogulskii1974/SmallDeviations/Challenge.lean) | Theorem 3's finite-variance continuous corridor and Theorem 4's relative M-class inner/outer rates; terminal-left and index-one assumptions are explicit. |
 | Shi (2015), Chapter 4 | [SpinalDecomposition](Shi2015/SpinalDecomposition/Challenge.lean) | Selected-child support, conditional address formula (4.9), full state-path law (4.10), ordinary tree law and joint independent ordinary descendant trees. |
 | Wang (2026), unpublished dissertation | [TrajectoryAndSpeed](Wang2026AsymptoticSpeed/TrajectoryAndSpeed/Challenge.lean) | Theorems 1.1 and 1.2 in their original stronger moment range, obtained from production results with weaker assumptions. |
 
 Run `python3 scripts/check-literature-interfaces.py`. It builds all seven result groups,
-freshly checks the seventeen Solution declarations, and reuses Core's reviewed
+freshly checks the eighteen Solution declarations, and reuses Core's reviewed
 axiom validator. This is local mathematical comparison, without external
 registration, official sandbox or renewed NanoDa certification.
 
