@@ -1,0 +1,58 @@
+# core_revision: 4ce3cecbc348396b14371e5410c3974524380cb2
+version: v0.4
+project:
+  name: "Harmonic selected-child support"
+  description: >-
+    Source-specific comparison of Zhan Shi, Branching Random Walks, LNM 2151 (2015), Chapter
+    4, selected-child construction after (4.8), pp.33–34. Fixed public Core
+    4ce3cecbc348396b14371e5410c3974524380cb2. No novelty or external registration is claimed.
+  authors: [WANG Yiyang]
+  license: Apache-2.0
+  responsible_maintainers: [WANG Yiyang]
+classification:
+  arxiv: [math.PR]
+  msc2020: ["60J80", "60G44"]
+sources:
+  - title: "Branching Random Walks"
+    authors: ["Zhan Shi"]
+    id: "doi:10.1007/978-3-319-25372-5"
+    relationship: formalizes
+    note: "Zhan Shi, Branching Random Walks, LNM 2151 (2015), Chapter 4, selected-child construction after (4.8), pp.33–34"
+status:
+  scope: Locally compiled explicit targets and Core specializations; no official sandbox or external registry verification asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      tool_setup: Human-directed Codex, pinned Lean 4.36.0, Mathlib, existing Core mathematics and native named axiom checks.
+  notes: AI-assisted proof generation and interface refactoring; full historical automation costs are not reconstructed.
+fidelity:
+  divergences: "The listed statements are independent explicit targets specialized from Core. Recovered source routes and version limits remain in the existing reference manifest. General measurable state kernels specialize to the book setting without importing unnecessary BRW moment hypotheses."
+review:
+  status: self-assessed
+  notes: Source attribution and formalization authorship remain distinct. Compilation does not establish line-by-line human review, author consent or registry acceptance.
+alignment:
+  namespace: LiteratureProofTest.Shi2015.SpinalDecomposition
+  statements:
+    - source: "Harmonic selected-child support"
+      lean: LiteratureProofTest.Shi2015.SpinalDecomposition.solution
+      module: LiteratureProofTest.Shi2015.SpinalDecomposition.Solution
+      status: proved
+    - source: "Shi Theorem 4.4(i), (4.9), conditional spine address"
+      lean: LiteratureProofTest.Shi2015.SpinalDecomposition.ConditionalAddress_solution
+      module: LiteratureProofTest.Shi2015.SpinalDecomposition.Solution
+      status: proved
+    - source: "Shi Theorem 4.4(ii), (4.10), complete Doob-chain path law"
+      lean: LiteratureProofTest.Shi2015.SpinalDecomposition.StatePathLaw_solution
+      module: LiteratureProofTest.Shi2015.SpinalDecomposition.Solution
+      status: proved
+    - source: "Shi section 4.5, ordinary off-spine tree law used before (4.12)"
+      lean: LiteratureProofTest.Shi2015.SpinalDecomposition.NormalTreeLaw_solution
+      module: LiteratureProofTest.Shi2015.SpinalDecomposition.Solution
+      status: proved
+    - source: "Shi section 4.5, joint independent ordinary descendant-tree laws used in Theorem 4.3"
+      lean: LiteratureProofTest.Shi2015.SpinalDecomposition.NormalDescendantTrees_solution
+      module: LiteratureProofTest.Shi2015.SpinalDecomposition.Solution
+      status: proved

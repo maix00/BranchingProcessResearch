@@ -1,0 +1,35 @@
+{
+  "challenge_module": "LiteratureProofTest.Shi2015.SpinalDecomposition.Challenge",
+  "solution_module": "LiteratureProofTest.Shi2015.SpinalDecomposition.Solution",
+  "comparator_module": "LiteratureProofTest.Shi2015.SpinalDecomposition.Comparator",
+  "theorem_names": [
+    "LiteratureProofTest.Shi2015.SpinalDecomposition.solution",
+    "LiteratureProofTest.Shi2015.SpinalDecomposition.ConditionalAddress_solution",
+    "LiteratureProofTest.Shi2015.SpinalDecomposition.StatePathLaw_solution",
+    "LiteratureProofTest.Shi2015.SpinalDecomposition.NormalTreeLaw_solution",
+    "LiteratureProofTest.Shi2015.SpinalDecomposition.NormalDescendantTrees_solution"
+  ],
+  "definition_names": [
+    "LiteratureProofTest.Shi2015.SpinalDecomposition.Statement",
+    "LiteratureProofTest.Shi2015.SpinalDecomposition.ConditionalAddress",
+    "LiteratureProofTest.Shi2015.SpinalDecomposition.StatePathLaw",
+    "LiteratureProofTest.Shi2015.SpinalDecomposition.NormalTreeLaw",
+    "LiteratureProofTest.Shi2015.SpinalDecomposition.NormalDescendantTrees"
+  ],
+  "core_revision": "4ce3cecbc348396b14371e5410c3974524380cb2",
+  "source_version": "Zhan Shi, Branching Random Walks, LNM 2151 (2015), Chapter 4, selected-child construction after (4.8), pp.33\u201334",
+  "source_result": "Harmonic selected-child support",
+  "forbidden_challenge_imports": [
+    "BranchProc.Probability.BranchingProcess.Spine.Family.Marginals",
+    "BranchProc.Probability.BranchingProcess.Spine.Tree.Density.Conditional",
+    "BranchProc.Probability.BranchingProcess.Spine.Tree.PathLaw",
+    "BranchProc.Probability.BranchingProcess.Spine.Tree.Normal"
+  ],
+  "external_registration": false,
+  "additional_source_results": [
+    "Shi Theorem 4.4(i), (4.9), conditional spine address",
+    "Shi Theorem 4.4(ii), (4.10), complete Doob-chain path law",
+    "Shi section 4.5, ordinary off-spine tree law used before (4.12)",
+    "Shi section 4.5, joint independent ordinary descendant-tree laws used in Theorem 4.3"
+  ]
+}

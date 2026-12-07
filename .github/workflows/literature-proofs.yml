@@ -75,6 +75,8 @@ jobs:
       - run: python3 scripts/check.py --output-dir .lake/research-checks
       - name: Check original-model result interface
         run: python3 scripts/check-result-interface.py
+      - name: Check independent literature interfaces
+        run: python3 scripts/check-literature-interfaces.py --output-dir .lake/research-checks/interfaces
       - uses: actions/upload-artifact@v7
         if: always()
         with:

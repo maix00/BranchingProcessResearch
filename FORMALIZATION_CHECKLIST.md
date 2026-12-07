@@ -196,6 +196,13 @@ Remark 3.2 large-time probability bounds are proved in `BarrierTimeChange.lean`.
 
 ### Mallein v2 Lemma 3.4: proved original-clock lower bound
 
+**Production entry:** Core `Spine/Barrier/StableLower.lean` now derives this
+bound for arbitrary countable child alphabets. Its marked MRCA estimate reuses
+`Spine/Path/SecondMoment/Marked.lean`, with no assumed finite denominator.
+`LiteratureProofTest/Mallein2018Stable/SurvivalLower/` independently states and checks the real,
+natural-slot specialization against the fixed public Core revision. The source
+proof modules described below remain independent literature reproductions.
+
 **Actual objects and law:** `MarkedCountLaw.lean` identifies the relative-mark
 count with the existing actual state-tree count; no replacement tree or count
 is retained. Original raw marks are arbitrary measurable marks, with their
@@ -502,3 +509,13 @@ faithful next bridge, not a proved first-moment speed theorem.
   cycle/batch transport and rootwise bad-cost summation remain open. The public
   full-speed theorem still retains (1.10); see the final section of
   `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md` for the precise target.
+
+### Independent literature comparisons
+
+See `LiteratureProofTest/README.md`: six bibliographic groups, thirteen explicit
+source targets and one shared native comparison/axiom checker, pinned to the
+reviewed public Core SHA in the manifest. Recovered source proofs remain distinct
+from these Core specializations. Mallein's actual stable selected-cycle and
+raw-clock selected-speed chain is proved in the source modules but is still a
+production-ownership migration obligation; printed-clock calibration and the
+uniform first-moment rare-failure estimate are separate open mathematical items.

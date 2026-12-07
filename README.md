@@ -2,14 +2,15 @@
 
 Literature proof reproductions, source audits and independent verification of
 results proved in [BranchingProcess](https://github.com/maix00/BranchingProcess).
-The complete reusable mathematical development and both main N-BRW theorems
-remain in Core. This repository requires Core at a complete immutable public
+Production mathematics and both main N-BRW theorems live in Core. The status
+index identifies source-only stable-speed proofs still awaiting production migration. This repository requires Core at a complete immutable public
 Git SHA and maintains no copy of `BranchProc/`.
 
 ```sh
 lake build
 python3 scripts/check.py --output-dir .lake/research-checks
 python3 scripts/check-result-interface.py
+python3 scripts/check-literature-interfaces.py
 ```
 
 The Mallein stable-spine reproduction proves marked moving-corridor rates
@@ -35,6 +36,12 @@ Its ordinary nested project contains two intentional Challenge placeholders;
 its definitions, Solution and model-identification proofs have none. Challenge
 is excluded from ordinary production and literature regression targets. Source
 reproduction, kernel verification and mathematical source review are distinct.
+
+The [literature comparison index](LiteratureProofTest/README.md) groups six
+references by their principal results. Thirteen independently stated targets
+have checked Core specializations and explicit source scopes. Their Challenges
+have no placeholders. Original proof routes remain in the same bibliography
+subtrees, with printed-clock and production-migration gaps recorded separately.
 
 The original mathematical source is WANG Yiyang’s March 2026 thesis, Theorems
 1.1 and 1.2, with subsequent proof review. Élie Aïdékon provided substantial
