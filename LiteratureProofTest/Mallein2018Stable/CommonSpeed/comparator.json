@@ -1,17 +1,15 @@
 {
-  "challenge_module": "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.Challenge",
-  "solution_module": "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.Solution",
-  "comparator_module": "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.Comparator",
+  "challenge_module": "LiteratureProofTest.Mallein2018Stable.CommonSpeed.Challenge",
+  "solution_module": "LiteratureProofTest.Mallein2018Stable.CommonSpeed.Solution",
+  "comparator_module": "LiteratureProofTest.Mallein2018Stable.CommonSpeed.Comparator",
   "theorem_names": [
-    "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.diameterTail",
-    "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.commonSpeed"
+    "LiteratureProofTest.Mallein2018Stable.CommonSpeed.commonSpeed"
   ],
   "definition_names": [
-    "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.DiameterTail",
-    "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.CommonSpeed"
+    "LiteratureProofTest.Mallein2018Stable.CommonSpeed.CommonSpeed"
   ],
   "source_version": "arXiv:1503.03762v2",
-  "source_result": "Lemmas 4.3–4.4 (4.4)–(4.5), pp.13–15; source assumptions (1.3), (1.4), (1.10); every full deterministic initial cloud, all ranks and both zero-start formulas",
+  "source_result": "Lemma 4.4 (4.4)–(4.5); source assumptions (1.3), (1.4), (1.10); One a.s./L¹ speed for every rank and deterministic full initial cloud, with both zero-start variational formulas.",
   "clock": "Fixed N and integer generations; no stable-attraction clock is involved",
   "registration_status": "local preparation only",
   "core_revision": "e7d5ddf43cd57ee8159e25b0cc8aa3e8c2b28fcf",

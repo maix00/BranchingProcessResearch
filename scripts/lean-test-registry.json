@@ -6,13 +6,6 @@
     "Quot.sound"
   ],
   "entries": {
-    "LiteratureProofTest/Mallein2018Stable/DiameterSpeed/Solution.lean": {
-      "category": "literature",
-      "declarations": [
-        "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.diameterTail",
-        "LiteratureProofTest.Mallein2018Stable.DiameterSpeed.commonSpeed"
-      ]
-    },
     "LiteratureProofTest/Wang2026AsymptoticSpeed/EndpointUpperTail/Theorem.lean": {
       "category": "literature",
       "declarations": [
@@ -521,6 +514,18 @@
       "declarations": [
         "LiteratureProofTest.Mallein2018Stable.SelectedCycleFirstMoment.displacement_integrable",
         "LiteratureProofTest.Mallein2018Stable.SelectedCycleFirstMoment.event_integral_abs_displacement_le"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/PopulationDiameter/Solution.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.PopulationDiameter.diameterTail"
+      ]
+    },
+    "LiteratureProofTest/Mallein2018Stable/CommonSpeed/Solution.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2018Stable.CommonSpeed.commonSpeed"
       ]
     }
   }
