@@ -1,11 +1,11 @@
-# core_revision: b6e38bf8a62375322e7c314bae5353da727205ed
+# core_revision: d3466e004fa4e02055ee6380fc78eb5fbfd1e737
 version: v0.4
 project:
   name: "Expected harmonic line mass equals spine entrance probability"
   description: >-
     Source-specific comparison of J. D. Biggins and A. E. Kyprianou, Measure change in
     multitype branching (2004), Lemma 14.1, pp.577–578, DOI 10.1239/aap/1086957585. Fixed
-    public Core b6e38bf8a62375322e7c314bae5353da727205ed. No novelty or external registration
+    public Core d3466e004fa4e02055ee6380fc78eb5fbfd1e737. No novelty or external registration
     is claimed.
   authors: [WANG Yiyang]
   license: Apache-2.0

@@ -12,7 +12,7 @@
   "source_result": "Lemma 3.4, pp.10\u201311",
   "clock": "original increment clock; printed-law calibration not claimed",
   "registration_status": "local preparation only",
-  "core_revision": "b6e38bf8a62375322e7c314bae5353da727205ed",
+  "core_revision": "d3466e004fa4e02055ee6380fc78eb5fbfd1e737",
   "forbidden_challenge_imports": [
     "BranchProc.Probability.BranchingRandomWalk.Spine.Barrier.StableLower"
   ]

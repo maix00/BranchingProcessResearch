@@ -28,7 +28,7 @@ now verifies the complete two-sided Core result under only the leftmost positive
 first moment, for arbitrary countable original offspring slots. The original
 square-moment proof remains in the same bibliography subtree.
 
-Printed limiting-law clock calibration remains open. Exact assumptions, source-number correspondence and
+The literal all-positive exact-root normalizer (1.7) fails even for every centered Gaussian of positive variance: its root infima tend to zero. The independent normalization target verifies this obstruction, including ordinary self-attraction and the sign condition. The speed comparison instead derives a diverging unit original-increment-clock normalizer, its consistently rescaled stable reference law and the actual closed-corridor escape constant. This corrected statement is not asserted equivalent to the printed normalizer. Exact assumptions, source-number correspondence and
 remaining article obligations are in the [status index](FORMALIZATION_CHECKLIST.md)
 and [source audit](docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md).
 
@@ -40,7 +40,7 @@ is excluded from ordinary production and literature regression targets. Source
 reproduction, kernel verification and mathematical source review are distinct.
 
 The [literature comparison index](LiteratureProofTest/README.md) groups six
-references by their principal results. Nineteen independently stated targets
+references by their principal results. Twenty independently stated targets
 have checked Core specializations and explicit source scopes. Their Challenges
 have no placeholders. Original proof routes remain in the same bibliography
 subtrees, with printed-clock and production-migration gaps recorded separately.
