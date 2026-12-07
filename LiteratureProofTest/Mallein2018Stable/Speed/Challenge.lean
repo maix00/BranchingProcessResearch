@@ -88,10 +88,14 @@ def RawClockSpeed : Prop :=
           RootIndexed.selectedPopulationEndpointWithParameter N N n (initial,field)-speed N) 1
           (RootIndexed.stepFieldLaw (Root := Fin N) L.sortedPotentialImage)) atTop (𝓝 0)) ∧
       (∀ N, 0 < N → letI := horder N
-        speed N = sSup (Set.range fun n : ℕ =>
+        (speed N = sSup (Set.range fun n : ℕ =>
           (∫ field, RootIndexed.selectedPopulationEndpointWithParameter N N (n+1)
             ((fun _ => 0),field)
             ∂RootIndexed.stepFieldLaw (Root := Fin N) L.sortedPotentialImage)/(n+1 : ℕ))) ∧
+        (-speed N = sInf (Set.range fun n : ℕ =>
+          (∫ field, -RootIndexed.selectedPopulationEndpointWithParameter N N (n+1)
+            ((fun _ => 0),field)
+            ∂RootIndexed.stepFieldLaw (Root := Fin N) L.sortedPotentialImage)/(n+1 : ℕ)))) ∧
       Tendsto (fun N : ℕ => stableScaleTime α (tiltedPotentialLaw L.potential (-1) L.raw)
         (Real.log (N : ℝ))*speed N) atTop (𝓝 K) ∧
       Tendsto (fun N : ℕ => stableScaleTime α (tiltedPotentialLaw L.potential (-1) L.raw)

@@ -63,7 +63,11 @@ theorem rawClockSpeed : RawClockSpeed := by
   · simpa only [neg_mul] using hlong
   · intro N hN
     letI := horder N
-    exact BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.speed_eq_sSup_normalizedEndpointMean
+    have hv := BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.speed_eq_sSup_normalizedEndpointMean
       hN L hb hne hfirst ((hspeed.1 N hN (fun _ => 0)).2)
+    refine ⟨hv,?_⟩
+    simp_rw [integral_neg,neg_div]
+    rw [← Set.neg_range,Real.sInf_neg]
+    exact congrArg Neg.neg hv
 
 end LiteratureProofTest.Mallein2018Stable.Speed
