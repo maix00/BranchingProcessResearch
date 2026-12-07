@@ -50,7 +50,9 @@ private theorem ae_envelope (hN : 0 < N) (μ : Measure (Step ℕ ℝ))
     (H : ℕ) (c : ℝ) :
     ∀ᵐ rows ∂generationEnvironmentLaw μ N, |(SelectedCycleLaw.mark hN H c rows).2| ≤
       ∑ t ∈ Finset.range H, infiniteOffspringBatchSlotZeroNorm hN (rows t) := by
-  filter_upwards [generationEnvironmentLaw_ae_allGood μ hb hn N,
+  filter_upwards [generationEnvironmentLaw_ae_allGood μ (by
+      simpa [totalPotentialWeight_real_neg_one] using
+        hb.ae_totalPotentialWeight_ne_top realPotential μ) hn N,
     generationEnvironmentLaw_ae_allOrderedFirst μ ho hn N] with rows hg hf
   exact SelectedCycleLaw.abs_mark_snd_le hN H c rows hg
     (fun t i => (hf t i).1) (fun t i => (hf t i).2)

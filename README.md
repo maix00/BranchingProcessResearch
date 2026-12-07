@@ -38,7 +38,7 @@ is excluded from ordinary production and literature regression targets. Source
 reproduction, kernel verification and mathematical source review are distinct.
 
 The [literature comparison index](LiteratureProofTest/README.md) groups six
-references by their principal results. Thirteen independently stated targets
+references by their principal results. Seventeen independently stated targets
 have checked Core specializations and explicit source scopes. Their Challenges
 have no placeholders. Original proof routes remain in the same bibliography
 subtrees, with printed-clock and production-migration gaps recorded separately.

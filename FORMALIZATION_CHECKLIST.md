@@ -512,10 +512,22 @@ faithful next bridge, not a proved first-moment speed theorem.
 
 ### Independent literature comparisons
 
-See `LiteratureProofTest/README.md`: six bibliographic groups, thirteen explicit
+See `LiteratureProofTest/README.md`: six references, seven result groups and seventeen explicit
 source targets and one shared native comparison/axiom checker, pinned to the
 reviewed public Core SHA in the manifest. Recovered source proofs remain distinct
 from these Core specializations. Mallein's actual stable selected-cycle and
 raw-clock selected-speed chain is proved in the source modules but is still a
 production-ownership migration obligation; printed-clock calibration and the
 uniform first-moment rare-failure estimate are separate open mathematical items.
+
+### Actual stopped-selection restart: production ownership
+
+Core `Selection/NSelection/Restart/{Batch,StoppedBatch,FirstMoment,Speed}.lean`
+now owns the deterministic same-batch comparison, joint stopped marks and the
+finite-horizon first-moment event budget and actual mean-speed comparison. Initial reset positions need not be
+zero, and arbitrary dominated initial clouds are permitted. The almost-sure
+lawful environment and event budget use finite family weight, not mean-one
+normalization. `Mallein2018Stable/RestartCycles` independently states and checks
+the normalized source specializations. Historical source routes remain in their
+bibliography subtree. The stable-scale uniform first-moment error and the final
+raw-clock speed production migration remain open.

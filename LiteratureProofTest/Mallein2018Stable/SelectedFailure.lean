@@ -134,7 +134,9 @@ theorem measure_failure_eq_noCrossing (hN : 0 < N)
   have hl := selectedPopulationRankBatch_hasLaw_generationEnvironment N (fun _ => 0) μ
   have hmap : P.map rows = generationEnvironmentLaw μ N := hl.map_eq
   have hg : ∀ᵐ field ∂P, ∀ t, IsGoodInfiniteOffspringBatch (rows field t) :=
-    ae_of_ae_map hl.aemeasurable (hmap.symm ▸ generationEnvironmentLaw_ae_allGood μ hb hn N)
+    ae_of_ae_map hl.aemeasurable (hmap.symm ▸ generationEnvironmentLaw_ae_allGood μ (by
+      simpa [totalPotentialWeight_real_neg_one] using
+        hb.ae_totalPotentialWeight_ne_top realPotential μ) hn N)
   rw [← hmap,Measure.map_apply_of_aemeasurable hl.aemeasurable (measurableSet_failure hN H c)]
   apply measure_congr
   filter_upwards [hg] with field hf
