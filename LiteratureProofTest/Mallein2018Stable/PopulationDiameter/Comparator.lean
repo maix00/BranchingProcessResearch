@@ -1,0 +1,8 @@
+module
+import LiteratureProofTest.Mallein2018Stable.PopulationDiameter.Challenge
+import LiteratureProofTest.Mallein2018Stable.PopulationDiameter.Solution
+
+example : LiteratureProofTest.Mallein2018Stable.PopulationDiameter.DiameterTail :=
+  LiteratureProofTest.Mallein2018Stable.PopulationDiameter.diameterTail
+
+#print axioms LiteratureProofTest.Mallein2018Stable.PopulationDiameter.diameterTail

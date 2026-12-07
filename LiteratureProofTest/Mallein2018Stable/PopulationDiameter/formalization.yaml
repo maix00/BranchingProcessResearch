@@ -1,0 +1,45 @@
+# core_revision: e7d5ddf43cd57ee8159e25b0cc8aa3e8c2b28fcf
+version: v0.4
+project:
+  name: "Lemma 4.3: PopulationDiameter"
+  description: >-
+    Independent explicit statements of arXiv:1503.03762v2, pp.13–15,
+    checked against fixed public Core e7d5ddf43cd57ee8159e25b0cc8aa3e8c2b28fcf.
+  authors: [WANG Yiyang]
+  license: Apache-2.0
+  responsible_maintainers: [WANG Yiyang]
+classification:
+  arxiv: [math.PR]
+  msc2020: ['60J80', '60G50']
+sources:
+  - title: "N-branching random walk with α-stable spine"
+    authors: ["Bastien Mallein"]
+    id: "arXiv:1503.03762v2"
+    relationship: formalizes
+    note: "Lemma 4.3, pp.13–15"
+status:
+  scope: Independent explicit targets; compilation and named axiom checks, without external registration.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      tool_setup: Human-directed Codex, pinned Lean 4.36.0, Core and native Mathlib.
+  notes: AI-assisted formalization; the original mathematical results are Mallein's.
+fidelity:
+  divergences: >-
+    Positions are negated and ranks reversed. Source (1.3), (1.4), (1.10)
+    remain explicit. Uniform quantitative diameter tail for every deterministic full initial cloud.
+    Core retains growth plus displacement cost, with reciprocal count contraction replacing the auxiliary Galton–Watson estimate.
+    No extra moment or stable-clock premise is added.
+review:
+  status: self-assessed
+  notes: Source attribution and formalization authorship are distinct; no novelty, consent or registration is asserted.
+alignment:
+  namespace: LiteratureProofTest.Mallein2018Stable.PopulationDiameter
+  statements:
+    - source: "Lemma 4.3"
+      lean: LiteratureProofTest.Mallein2018Stable.PopulationDiameter.diameterTail
+      module: LiteratureProofTest.Mallein2018Stable.PopulationDiameter.Solution
+      status: proved
