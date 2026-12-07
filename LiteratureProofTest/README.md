@@ -11,13 +11,14 @@ checked against both the manifest and the actual dependency checkout.
 | Biggins–Kyprianou (2004) | [LineMass](BigginsKyprianou2004/LineMass/Challenge.lean) | Expected harmonic line mass/spine entrance and the frozen-mass martingale, with generation observability explicit. |
 | Feller (1971), II, XVII.5 | [GaussianTruncation](Feller1971/GaussianTruncation/Challenge.lean) | Gaussian-domain truncation consequence of Theorem 2; this does not certify the entire attraction criterion. Core needs only eventual scale positivity. |
 | Mallein, arXiv:1503.03762v2 | [SurvivalLower](Mallein2018Stable/SurvivalLower/Challenge.lean) | Lemma 3.4 at the original increment clock, reflected to minimum selection; finite positive moments are derived. |
-| Mallein, arXiv:1503.03762v2 §4.4 | [RestartCycles](Mallein2018Stable/RestartCycles/Challenge.lean) | Actual joint stopped-cycle IID law and the first-moment event-cost specialization, including an exponential one-sided remainder; no full weak-moment speed improvement is claimed. |
+| Mallein, arXiv:1503.03762v2 §4.4 | [RestartCycles](Mallein2018Stable/RestartCycles/Challenge.lean) | Actual joint stopped-cycle IID law and the first-moment event-cost specialization, including an exponential one-sided remainder; this group checks the finite-cycle estimates. |
+| Mallein, arXiv:1503.03762v2 Theorem 1.1 | [Speed](Mallein2018Stable/Speed/Challenge.lean) | Both original-increment-clock speed limits and fixed-N endpoint L¹ convergence under a one-sided first moment; printed-clock calibration is separate. |
 | Mogul'skii (1974) | [SmallDeviations](Mogulskii1974/SmallDeviations/Challenge.lean) | Theorem 3's finite-variance continuous corridor and Theorem 4's relative M-class inner/outer rates; terminal-left and index-one assumptions are explicit. |
 | Shi (2015), Chapter 4 | [SpinalDecomposition](Shi2015/SpinalDecomposition/Challenge.lean) | Selected-child support, conditional address formula (4.9), full state-path law (4.10), ordinary tree law and joint independent ordinary descendant trees. |
 | Wang (2026), unpublished dissertation | [TrajectoryAndSpeed](Wang2026AsymptoticSpeed/TrajectoryAndSpeed/Challenge.lean) | Theorems 1.1 and 1.2 in their original stronger moment range, obtained from production results with weaker assumptions. |
 
-Run `python3 scripts/check-literature-interfaces.py`. It builds all seven result groups,
-freshly checks the eighteen Solution declarations, and reuses Core's reviewed
+Run `python3 scripts/check-literature-interfaces.py`. It builds all eight result groups,
+freshly checks the nineteen Solution declarations, and reuses Core's reviewed
 axiom validator. This is local mathematical comparison, without external
 registration, official sandbox or renewed NanoDa certification.
 
@@ -37,10 +38,10 @@ rather than normalized mean weight. The recovered `SelectedCycles` and `Selected
 routes. `SelectedCycleFirstMoment` specializes Core rather than repeating its
 proof; these first-moment estimates strengthen the intermediate source argument
 and are not quoted as additional assertions of the article.
-The raw-clock speed combination `SelectedLimit.exists_speeds_with_rawClock_limit`
-still requires production migration. The source square-moment result is checked;
-a uniform vanishing first-moment failure cost and identification of the printed
-limiting-law clock remain separate unresolved claims.
+The `Mallein2018Stable/Speed` group independently checks the complete raw-clock
+first-moment Core speed theorem. The source square-moment route in `SelectedLimit`
+is preserved. The vanishing first-moment failure cost is proved; identification of the printed
+limiting-law clock remains unresolved.
 
 `Results/NBranchingRandomWalk` contains the independent research interface and
 its model adapters. Known literature results belong to the bibliography tree

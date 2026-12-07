@@ -8,7 +8,6 @@ public import LiteratureProofTest.Mallein2018Stable.SelectedUpper
 public import LiteratureProofTest.Mallein2018Stable.SelectedMean
 public import BranchProc.Probability.BranchingRandomWalk.Step.Ordering.Spine
 import LiteratureProofTest.Mallein2018Stable.Lemmas.Selection.Scales
-import LiteratureProofTest.Mallein2018Stable.Lemmas.Selection.Law
 
 /-!
 # One side of the stable selected-speed asymptotic
@@ -87,7 +86,7 @@ theorem exists_speeds_with_lower_rawClock_rate
         (if R < relativeSpinalWeight realPotential (ξ,i) then 1 else 0) ∂μ) =
       ∫⁻ ξ, ∑' i, realizedPotentialWeight L.potential (-1) ξ i *
         (if R < relativeSpinalWeight L.potential (ξ,i) then 1 else 0) ∂L.raw :=
-    Lemmas.Selection.relativeSpinalWeight_tail_integral_sortedPotentialImage L R
+    L.relativeSpinalWeight_tail_integral_sortedPotentialImage R
   have htailμ : Tendsto (fun R => stableScaleTime α (tiltedPotentialLaw realPotential (-1) μ) R *
       (∫⁻ ξ, ∑' i, realizedPotentialWeight realPotential (-1) ξ i *
         (if R < relativeSpinalWeight realPotential (ξ,i) then 1 else 0) ∂μ).toReal)

@@ -1,0 +1,21 @@
+{
+  "challenge_module": "LiteratureProofTest.Mallein2018Stable.Speed.Challenge",
+  "solution_module": "LiteratureProofTest.Mallein2018Stable.Speed.Solution",
+  "comparator_module": "LiteratureProofTest.Mallein2018Stable.Speed.Comparator",
+  "theorem_names": [
+    "LiteratureProofTest.Mallein2018Stable.Speed.rawClockSpeed"
+  ],
+  "definition_names": [
+    "LiteratureProofTest.Mallein2018Stable.Speed.RawClockSpeed"
+  ],
+  "source_version": "arXiv:1503.03762v2",
+  "source_result": "Theorem 1.1 and §4, pp.2–3,12–19; explicit first-moment extension at original increment clock",
+  "clock": "κ_X(log N); limiting-law clock calibration not claimed",
+  "registration_status": "local preparation only",
+  "core_revision": "b6e38bf8a62375322e7c314bae5353da727205ed",
+  "forbidden_challenge_imports": [
+    "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Stable.Speed",
+    "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Stable.LowerSpeed",
+    "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Stable.UpperSpeed"
+  ]
+}

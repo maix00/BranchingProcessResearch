@@ -3,7 +3,7 @@
 Literature proof reproductions, source audits and independent verification of
 results proved in [BranchingProcess](https://github.com/maix00/BranchingProcess).
 Production mathematics and both main N-BRW theorems live in Core. The status
-index identifies source-only stable-speed proofs still awaiting production migration. This repository requires Core at a complete immutable public
+index distinguishes preserved source arguments, Core extensions and remaining normalization issues. This repository requires Core at a complete immutable public
 Git SHA and maintains no copy of `BranchProc/`.
 
 ```sh
@@ -23,10 +23,12 @@ so κ_X(log N)v_N→-K. Mallein's ν_N is the positive comparison scale, not
 that actual velocity. Fixed N and every deterministic full-capacity initial
 population have a.s./L¹ convergence of the selected minimum divided by time.
 Both sides share the derived clock/escape certificate K=-b C 2^α.
-The upper-speed direction alone is proved under the leftmost first moment.
+The [independent speed comparison](LiteratureProofTest/Mallein2018Stable/Speed/Challenge.lean)
+now verifies the complete two-sided Core result under only the leftmost positive
+first moment, for arbitrary countable original offspring slots. The original
+square-moment proof remains in the same bibliography subtree.
 
-Printed limiting-law clock calibration and a first-moment version of the
-full limit remain open. Exact assumptions, source-number correspondence and
+Printed limiting-law clock calibration remains open. Exact assumptions, source-number correspondence and
 remaining article obligations are in the [status index](FORMALIZATION_CHECKLIST.md)
 and [source audit](docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md).
 
@@ -38,7 +40,7 @@ is excluded from ordinary production and literature regression targets. Source
 reproduction, kernel verification and mathematical source review are distinct.
 
 The [literature comparison index](LiteratureProofTest/README.md) groups six
-references by their principal results. Seventeen independently stated targets
+references by their principal results. Nineteen independently stated targets
 have checked Core specializations and explicit source scopes. Their Challenges
 have no placeholders. Original proof routes remain in the same bibliography
 subtrees, with printed-clock and production-migration gaps recorded separately.

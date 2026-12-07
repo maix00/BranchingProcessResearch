@@ -10,7 +10,7 @@
     "LiteratureProofTest.Wang2026AsymptoticSpeed.TrajectoryAndSpeed.Statement",
     "LiteratureProofTest.Wang2026AsymptoticSpeed.TrajectoryAndSpeed.SpeedLimit"
   ],
-  "core_revision": "3d6742a38cea2feb1327d494ae03110ca0f24058",
+  "core_revision": "b6e38bf8a62375322e7c314bae5353da727205ed",
   "source_version": "WANG Yiyang, Asymptotic Speed of the N-Branching Random Walk with Infinite Offspring, unpublished Fudan dissertation (2026), Theorem 1.1",
   "source_result": "Original centered L2 trajectory limit, all initial exponents and original stronger moments",
   "forbidden_challenge_imports": [

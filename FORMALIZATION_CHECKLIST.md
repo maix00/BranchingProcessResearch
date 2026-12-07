@@ -47,7 +47,7 @@ Owner paths in this table are relative to `BranchProc/Probability/BranchingRando
 
 | Source result | Hypotheses and conclusion | Status and production entry | Reference route / boundary |
 | --- | --- | --- | --- |
-| Mallein, arXiv:1503.03762v2, complete stable-spine article | **Open.** Full article assumptions (1.9)/(1.10), stable norming and all source constants remain distinguished from the finite-variance extensions | **Proved:** scalar-to-functional attraction for all 0<α≤2 without extra index-one centering or original variance; horizontal/uniform-start/continuous marked full-grid small deviations at the actual clock; the complete raw-clock quantitative Lemma 3.3 upper below; actual relative-mark count law, full-spine conditioning, complete tree/generation integral transfer, numerical actual-count second moment, derived finite-positive Cauchy–Schwarz denominator and complete raw-clock Lemma 3.4 lower below | **Remaining:** printed limiting-law clock/inverse calibration, §4 growth/restart opposite speed bound; exact version and source distinctions in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`. |
+| Mallein, arXiv:1503.03762v2, complete stable-spine article | **Open.** Full article assumptions (1.9)/(1.10), stable norming and all source constants remain distinguished from the finite-variance extensions | **Proved:** scalar-to-functional attraction for all 0<α≤2 without extra index-one centering or original variance; horizontal/uniform-start/continuous marked full-grid small deviations at the actual clock; the complete raw-clock quantitative Lemma 3.3 upper below; actual relative-mark count law, full-spine conditioning, complete tree/generation integral transfer, numerical actual-count second moment, derived finite-positive Cauchy–Schwarz denominator and complete raw-clock Lemma 3.4 lower below | **Remaining:** printed limiting-law clock/inverse calibration, full article source claims beyond the now-proved raw-clock selected-speed limit; exact version and source distinctions in `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md`. |
 | Mallein v2 Lemma 3.3, original-clock quantitative form | Original normalized offspring law, scalar spinal attraction, actual reference escape/clock, critical balance; positive w with θ=K w^(−α)−w/(α+1), K=−d C 2^α | **Proved:** `Spine/Barrier/StableUpper.lean` gives P(survival below θa_n j/n)≤exp(a_n(−w+ε)) eventually, every ε>0. No finite cross moment, finite original variance, finite family or nonextinction premise | Independent source route: `LiteratureProofTest/Mallein2018Stable/BarrierSurvival.lean`. Common finite mesh, thresholds and n prefactor are derived. Root equation avoids adding an inverse-function model; printed source-clock equivalence remains a separately stated audit obligation. |
 | Mallein v2 Theorem 3.1, original-clock quantitative bounds | Original normalized raw offspring, zero-centered two-sided stable attraction, original weighted tail with explicit kappa_X prefactor, a_n→∞ and a_n*kappa_X(a_n)/n→1; K=-d*C*2^alpha>0 | **Proved:** `LiteratureProofTest/Mallein2018Stable/BarrierBounds.lean` derives w>0 with theta=K*w^(-alpha)-w/(alpha+1), and the actual survival probability lies between exp(-((K/theta)^(1/alpha)+epsilon)*a_n) and exp((-w+epsilon)*a_n) ultimately | One identical clock/escape tuple for the two original-proof bounds; no supplied root, suffix rate or moment envelope. Printed limiting-law clock calibration and Remark 3.2 remain separate. |
 
@@ -438,7 +438,7 @@ already proved in SelectedSpeed. Combining both directions under one common
 certificate and calibrating the exact printed normalization remain distinct
 from this source lower direction. Fixed-N L1 existence was already proved
 by the existing selection entry and is not reproved by the restart argument.
-First-moment weakening of this lower direction is still unproved.
+The later Core first-moment extension below supersedes this source-moment restriction.
 
 ### Mallein v2 Theorem 1.1: one common raw-clock speed limit
 
@@ -465,7 +465,7 @@ inverse/small-root calibration. No printed form is exported without that proof.
 For a printed multiplier r_N, sufficient separate calibration would identify
 r_N/kappa_X(log N)->r>0 and the printed escape constant as r*K. These are
 source-normalization obligations, not added hypotheses of this public theorem.
-First-moment weakening of the source restart direction is still unproved.
+The Core first-moment extension below now supplies the same raw-clock limit under the one-sided first moment.
 
 ### Audit of Theorem 1.1 correspondence and first-moment investigation
 
@@ -502,7 +502,7 @@ proof. Core now proves an omitted-parent bounded-subfamily cost on this actual c
 E[D_+;A] <= H M P(A)+H N E[(Xi_0)_+] exp(-gamma N), eventually in N,
 uniformly over H, the crossing slope and A. Nonempty supercritical offspring
 provide the bounded subfamily, so it is not an extra model assumption. The
-full stable-clock first-moment speed assembly is still open.
+full stable-clock first-moment speed assembly is now proved in the Core entry below.
 
 - **Mallein first-moment investigation — conditional read law:** Core PR #24
   (`6323d811`) supplies observed-event sampling on arbitrary inspected coordinate
@@ -510,19 +510,19 @@ full stable-clock first-moment speed assembly is still open.
   existing production callers reuse that general theorem; Core's 206-test
   acceptance passed. Actual installed-parent address identification and joint cycle/batch transport
   have since been proved in Core's stopped restart modules; the omitted-parent
-  estimate below supplies a first-moment bad-cost bound. The public
-  full-speed theorem still retains (1.10); see the final section of
+  estimate below supplies a first-moment bad-cost bound. The preserved source
+  full-speed theorem retains (1.10); the Core entry below now removes it. See
   `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md` for the precise target.
 
 ### Independent literature comparisons
 
-See `LiteratureProofTest/README.md`: six references, seven result groups and eighteen explicit
+See `LiteratureProofTest/README.md`: six references, eight result groups and nineteen explicit
 source targets and one shared native comparison/axiom checker, pinned to the
 reviewed public Core SHA in the manifest. Recovered source proofs remain distinct
 from these Core specializations. Mallein's actual stable selected-cycle and
-raw-clock selected-speed chain is proved in the source modules but is still a
-production-ownership migration obligation; printed-clock calibration and the
-full stable-scale first-moment speed assembly are separate open mathematical items.
+raw-clock selected-speed chain is proved in the source modules and is now
+covered by the more general first-moment Core entry. Printed-clock calibration
+remains open; its equality is not an added premise of the Core theorem.
 
 ### Actual stopped-selection restart: production ownership
 
@@ -536,5 +536,13 @@ the normalized source specializations. Historical source routes remain in their
 bibliography subtree. `Restart/{BoundedOffspringCost,FailureCost}` now derive the exponential one-sided
 budget from the raw offspring mean and positive extreme first moment. The
 independent `RestartCycles.exponentialOneSidedCost` checks its normalized source
-specialization. The full stable-scale speed assembly and final raw-clock speed
-production migration remain open.
+specialization. The complete stable-scale first-moment assembly now lives in Core
+`Selection/NSelection/Stable/Speed.lean`; the independent `Mallein2018Stable/Speed`
+target checks it without importing the finished theorem into its Challenge.
+It supports arbitrary countable original slots and 0<α≤2, including α=1
+without additional centering. Fixed-N endpoint a.s./L¹ speeds and both
+κ_X(log N)-normalized velocity limits share one derived constant. No supplied
+failure probability, second-moment denominator or clock equality is added.
+The source square-moment route is retained; its mechanical tail-law transport
+now reuses Core’s general ordering identity. Printed-clock calibration remains
+separate. This is not a joint N/time L¹ endpoint theorem.

@@ -1,0 +1,41 @@
+# core_revision: b6e38bf8a62375322e7c314bae5353da727205ed
+version: v0.4
+project:
+  name: "Theorem 1.1 and §4: first-moment original-clock extension"
+  description: >-
+    Source-specific comparison of arXiv:1503.03762v2. Fixed public Core
+    b6e38bf8a62375322e7c314bae5353da727205ed. No novelty or external registration is claimed.
+  authors: [WANG Yiyang]
+  license: Apache-2.0
+  responsible_maintainers: [WANG Yiyang]
+classification:
+  arxiv: [math.PR]
+  msc2020: ['60J80', '60G50']
+sources:
+  - title: "N-branching random walk with α-stable spine"
+    authors: ["Bastien Mallein"]
+    id: "arXiv:1503.03762v2"
+    relationship: extends
+    note: "arXiv:1503.03762v2"
+status:
+  scope: Locally compiled explicit targets and Core specializations; no official sandbox or external registry verification asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      tool_setup: Human-directed Codex, pinned Lean 4.36.0, Mathlib, existing Core mathematics and native named axiom checks.
+  notes: AI-assisted proof generation and interface refactoring; full historical automation costs are not reconstructed.
+fidelity:
+  divergences: "The listed statements are independent explicit targets specialized from Core. Recovered source routes and version limits remain in the existing reference manifest. One-sided leftmost first moment replaces source extremal-child square moment; arbitrary countable original child slots, fixed-N endpoint a.s./L1 convergence and both original-clock speed limits. Printed limiting-law clock, arbitrary deadlines and joint population/time L1 limits are excluded."
+review:
+  status: self-assessed
+  notes: Source attribution and formalization authorship remain distinct. Compilation does not establish line-by-line human review, author consent or registry acceptance.
+alignment:
+  namespace: LiteratureProofTest.Mallein2018Stable.Speed
+  statements:
+    - source: "Theorem 1.1 and §4: first-moment original-clock extension"
+      lean: LiteratureProofTest.Mallein2018Stable.Speed.rawClockSpeed
+      module: LiteratureProofTest.Mallein2018Stable.Speed.Solution
+      status: proved
