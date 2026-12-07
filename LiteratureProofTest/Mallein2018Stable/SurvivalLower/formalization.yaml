@@ -1,10 +1,10 @@
-# core_revision: d3466e004fa4e02055ee6380fc78eb5fbfd1e737
+# core_revision: 764d56718021fba5184a8bc644324f93cd0715d0
 version: v0.4
 project:
   name: "Lemma 3.4, pp.10–11"
   description: >-
     Source-specific comparison of arXiv:1503.03762v2. Fixed public Core
-    d3466e004fa4e02055ee6380fc78eb5fbfd1e737. No novelty or external registration is claimed.
+    764d56718021fba5184a8bc644324f93cd0715d0. No novelty or external registration is claimed.
   authors: [WANG Yiyang]
   license: Apache-2.0
   responsible_maintainers: [WANG Yiyang]

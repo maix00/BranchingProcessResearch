@@ -2,6 +2,7 @@ module
 public import LiteratureProofTest.Mallein2018Stable.Speed.Challenge
 public import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Stable.Speed
 import BranchProc.Probability.Distributions.Stable.Attraction.Norming.Rescaling.UnitClock
+import BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.InitialPopulation.Speed.Variational
 import BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.PathLaw.Transfer
 import BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.LongTime
 
@@ -57,7 +58,12 @@ theorem rawClockSpeed : RawClockSpeed := by
     rw [one_div,Real.inv_rpow (by norm_num : (0 : ℝ) ≤ 2),div_inv_eq_mul,hKform]
     ring
   rw [hcoef] at hlong
-  refine ⟨K,hK,⟨A,hA,hunit,η,hstrict₀,hcdfη,hDOA₀,P₀,hEsc₀.1,?_⟩,speed,hspeed⟩
-  simpa only [neg_mul] using hlong
+  refine ⟨K,hK,⟨A,hA,hunit,η,hstrict₀,hcdfη,hDOA₀,P₀,hEsc₀.1,?_⟩,speed,
+    hspeed.1,?_,hspeed.2.1,hspeed.2.2⟩
+  · simpa only [neg_mul] using hlong
+  · intro N hN
+    letI := horder N
+    exact BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.speed_eq_sSup_normalizedEndpointMean
+      hN L hb hne hfirst ((hspeed.1 N hN (fun _ => 0)).2)
 
 end LiteratureProofTest.Mallein2018Stable.Speed

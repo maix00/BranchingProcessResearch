@@ -20,7 +20,7 @@
   "source_result": "\u00a74.4 stopped cycles and first-moment cost comparison, pp.18\u201319",
   "clock": "finite deadline H; no stable-scale first-moment limit asserted",
   "registration_status": "local preparation only",
-  "core_revision": "d3466e004fa4e02055ee6380fc78eb5fbfd1e737",
+  "core_revision": "764d56718021fba5184a8bc644324f93cd0715d0",
   "forbidden_challenge_imports": [
     "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.FirstMoment",
     "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Restart.Speed",

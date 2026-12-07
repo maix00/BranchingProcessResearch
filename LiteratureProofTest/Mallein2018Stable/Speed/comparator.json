@@ -9,15 +9,16 @@
     "LiteratureProofTest.Mallein2018Stable.Speed.RawClockSpeed"
   ],
   "source_version": "arXiv:1503.03762v2",
-  "source_result": "Theorem 1.1 and §4, pp.2–3,12–19; explicit first-moment extension at original increment clock",
+  "source_result": "Theorem 1.1 and §4; minimum-endpoint supremum in Lemma 4.4 (4.5); first-moment original-clock correction, not all-rank identification",
   "clock": "Original-increment unit clock, derived rescaled stable reference and actual closed-corridor physical-time escape constant; no literal all-positive-root equivalence",
   "registration_status": "local preparation only",
-  "core_revision": "d3466e004fa4e02055ee6380fc78eb5fbfd1e737",
+  "core_revision": "764d56718021fba5184a8bc644324f93cd0715d0",
   "forbidden_challenge_imports": [
     "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Stable.Speed",
     "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Stable.LowerSpeed",
     "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Stable.UpperSpeed",
     "BranchProc.Probability.Distributions.Stable.Attraction.Norming.Rescaling.UnitClock",
-    "BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.LongTime"
+    "BranchProc.Probability.Process.Stable.SmallDeviation.EscapeRate.LongTime",
+    "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Frontier.AsymptoticSpeed.InitialPopulation.Speed.Variational"
   ]
 }

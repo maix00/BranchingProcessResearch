@@ -10,7 +10,7 @@
     "LiteratureProofTest.Mogulskii1974.SmallDeviations.Statement",
     "LiteratureProofTest.Mogulskii1974.SmallDeviations.FiniteVarianceCorridor"
   ],
-  "core_revision": "d3466e004fa4e02055ee6380fc78eb5fbfd1e737",
+  "core_revision": "764d56718021fba5184a8bc644324f93cd0715d0",
   "source_version": "A. A. Mogulskii, Small deviations in the sample function space, Theorem 4, \u00a75, p.765 (1974); DOI 10.1137/1119081",
   "source_result": "Relative M-class inner and outer rates with source index-one and inverse-clock conditions",
   "forbidden_challenge_imports": [
