@@ -1,11 +1,11 @@
-# core_revision: b6e38bf8a62375322e7c314bae5353da727205ed
+# core_revision: d3466e004fa4e02055ee6380fc78eb5fbfd1e737
 version: v0.4
 project:
   name: "Gaussian-domain truncation consequence; not the full attraction criterion"
   description: >-
     Source-specific comparison of W. Feller, An Introduction to Probability Theory and Its
     Applications, II, 2nd ed. (1971), XVII.5 Theorem 2. Fixed public Core
-    b6e38bf8a62375322e7c314bae5353da727205ed. No novelty or external registration is claimed.
+    d3466e004fa4e02055ee6380fc78eb5fbfd1e737. No novelty or external registration is claimed.
   authors: [WANG Yiyang]
   license: Apache-2.0
   responsible_maintainers: [WANG Yiyang]
