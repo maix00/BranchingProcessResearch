@@ -498,27 +498,31 @@ without event independence or a square moment. This bound alone does not give
 the needed uniform asymptotic under arbitrary L1 tails. Wang's earlier-deadline
 single-path failure estimate applies to a different endpoint/event and cannot
 be substituted into Mallein's all-N reset without a new comparison/information
-proof. A leave-one-original-root conditioning estimate is a candidate source-
-faithful next bridge, not a proved first-moment speed theorem.
+proof. Core now proves an omitted-parent bounded-subfamily cost on this actual cycle:
+E[D_+;A] <= H M P(A)+H N E[(Xi_0)_+] exp(-gamma N), eventually in N,
+uniformly over H, the crossing slope and A. Nonempty supercritical offspring
+provide the bounded subfamily, so it is not an extra model assumption. The
+full stable-clock first-moment speed assembly is still open.
 
 - **Mallein first-moment investigation — conditional read law:** Core PR #24
   (`6323d811`) supplies observed-event sampling on arbitrary inspected coordinate
   sets, with freshness only on the event. The fixed-generation proof and its
   existing production callers reuse that general theorem; Core's 206-test
-  acceptance passed. Actual installed-parent address identification, joint
-  cycle/batch transport and rootwise bad-cost summation remain open. The public
+  acceptance passed. Actual installed-parent address identification and joint cycle/batch transport
+  have since been proved in Core's stopped restart modules; the omitted-parent
+  estimate below supplies a first-moment bad-cost bound. The public
   full-speed theorem still retains (1.10); see the final section of
   `docs/architecture/MALLEIN_STABLE_SPINE_AUDIT.md` for the precise target.
 
 ### Independent literature comparisons
 
-See `LiteratureProofTest/README.md`: six references, seven result groups and seventeen explicit
+See `LiteratureProofTest/README.md`: six references, seven result groups and eighteen explicit
 source targets and one shared native comparison/axiom checker, pinned to the
 reviewed public Core SHA in the manifest. Recovered source proofs remain distinct
 from these Core specializations. Mallein's actual stable selected-cycle and
 raw-clock selected-speed chain is proved in the source modules but is still a
 production-ownership migration obligation; printed-clock calibration and the
-uniform first-moment rare-failure estimate are separate open mathematical items.
+full stable-scale first-moment speed assembly are separate open mathematical items.
 
 ### Actual stopped-selection restart: production ownership
 
@@ -529,5 +533,8 @@ zero, and arbitrary dominated initial clouds are permitted. The almost-sure
 lawful environment and event budget use finite family weight, not mean-one
 normalization. `Mallein2018Stable/RestartCycles` independently states and checks
 the normalized source specializations. Historical source routes remain in their
-bibliography subtree. The stable-scale uniform first-moment error and the final
-raw-clock speed production migration remain open.
+bibliography subtree. `Restart/{BoundedOffspringCost,FailureCost}` now derive the exponential one-sided
+budget from the raw offspring mean and positive extreme first moment. The
+independent `RestartCycles.exponentialOneSidedCost` checks its normalized source
+specialization. The full stable-scale speed assembly and final raw-clock speed
+production migration remain open.
