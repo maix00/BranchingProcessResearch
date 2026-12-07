@@ -25,7 +25,8 @@ public import BranchProc.Probability.BranchingRandomWalk.Population.Processes.Se
   endpoint a.s./L¹ speeds satisfy κ_X(log N)v_N→K and the reflected limit −K.
   Only the one-sided leftmost first moment is required, for 0<α≤2 and
   arbitrary countable original child slots. Clock/escape certificates fix K. The minimum-endpoint speed is also the
-  supremum of positive-horizon zero-start normalized expectations.
+  supremum of positive-horizon zero-start normalized expectations; reflection
+  gives the source right-selection maximum infimum in (4.5).
 
 B. Mallein, *N-branching random walk with α-stable spine*, arXiv:1503.03762v2,
 Theorem 1.1, §4, pp.2–3,12–19. This is an explicit weaker-moment

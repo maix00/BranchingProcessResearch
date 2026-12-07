@@ -11,7 +11,7 @@
   "source_version": "arXiv:1503.03762v2; author-hosted 2015-09-15 revision",
   "source_result": "Preamble (1.6)–(1.7), p.2: literal normalizer equivalence refuted for every positive Gaussian variance",
   "registration_status": "local preparation only",
-  "core_revision": "764d56718021fba5184a8bc644324f93cd0715d0",
+  "core_revision": "12d1d85eca33b4b1a6897401fc4fdc9d2b337b4e",
   "forbidden_challenge_imports": [
     "BranchProc.Probability.Distributions.Stable.Gaussian.Norming",
     "BranchProc.Analysis.Asymptotics.Scale.Inverse.ExactRoots",

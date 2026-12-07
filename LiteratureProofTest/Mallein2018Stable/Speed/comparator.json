@@ -12,7 +12,7 @@
   "source_result": "Theorem 1.1 and §4; minimum-endpoint supremum in Lemma 4.4 (4.5); first-moment original-clock correction, not all-rank identification",
   "clock": "Original-increment unit clock, derived rescaled stable reference and actual closed-corridor physical-time escape constant; no literal all-positive-root equivalence",
   "registration_status": "local preparation only",
-  "core_revision": "764d56718021fba5184a8bc644324f93cd0715d0",
+  "core_revision": "12d1d85eca33b4b1a6897401fc4fdc9d2b337b4e",
   "forbidden_challenge_imports": [
     "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Stable.Speed",
     "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Stable.LowerSpeed",

@@ -1,10 +1,10 @@
-# core_revision: 764d56718021fba5184a8bc644324f93cd0715d0
+# core_revision: 12d1d85eca33b4b1a6897401fc4fdc9d2b337b4e
 version: v0.4
 project:
   name: "Theorem 1.1 and §4: first-moment original-clock extension"
   description: >-
     Source-specific comparison of arXiv:1503.03762v2. Fixed public Core
-    764d56718021fba5184a8bc644324f93cd0715d0. No novelty or external registration is claimed.
+    12d1d85eca33b4b1a6897401fc4fdc9d2b337b4e. No novelty or external registration is claimed.
   authors: [WANG Yiyang]
   license: Apache-2.0
   responsible_maintainers: [WANG Yiyang]
@@ -28,7 +28,7 @@ automation:
       tool_setup: Human-directed Codex, pinned Lean 4.36.0, Mathlib, existing Core mathematics and native named axiom checks.
   notes: AI-assisted proof generation and interface refactoring; full historical automation costs are not reconstructed.
 fidelity:
-  divergences: "The listed statements are independent explicit targets specialized from Core. Recovered source routes and version limits remain in the existing reference manifest. One-sided leftmost first moment replaces source extremal-child square moment; arbitrary countable original child slots, fixed-N endpoint a.s./L1 convergence and both original-clock speed limits. The certificate derives a diverging unit original-clock normalizer and its rescaled stable reference, and identifies the actual non-strict physical-time corridor constant. This is a correction, not equivalence with the printed all-positive-root infimum. The minimum-endpoint supremum half of (4.5) is included; same-population opposite-extreme/all-rank convergence and the other variational identity remain separate. Arbitrary deadlines and joint population/time L1 limits are excluded."
+  divergences: "The listed statements are independent explicit targets specialized from Core. Recovered source routes and version limits remain in the existing reference manifest. One-sided leftmost first moment replaces source extremal-child square moment; arbitrary countable original child slots, fixed-N endpoint a.s./L1 convergence and both original-clock speed limits. The certificate derives a diverging unit original-clock normalizer and its rescaled stable reference, and identifies the actual non-strict physical-time corridor constant. This is a correction, not equivalence with the printed all-positive-root infimum. The left-selection minimum supremum, equivalently the source right-selection maximum infimum in (4.5), is included; same-population opposite-extreme/all-rank convergence and the other variational identity remain separate. Arbitrary deadlines and joint population/time L1 limits are excluded."
 review:
   status: self-assessed
   notes: Source attribution and formalization authorship remain distinct. Compilation does not establish line-by-line human review, author consent or registry acceptance.
