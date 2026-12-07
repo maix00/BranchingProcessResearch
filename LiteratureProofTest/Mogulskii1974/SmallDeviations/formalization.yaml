@@ -1,11 +1,11 @@
-# core_revision: 3d6742a38cea2feb1327d494ae03110ca0f24058
+# core_revision: b6e38bf8a62375322e7c314bae5353da727205ed
 version: v0.4
 project:
   name: "Relative M-class inner and outer rates with source index-one and inverse-clock conditions"
   description: >-
     Source-specific comparison of A. A. Mogulskii, Small deviations in the sample function
     space, Theorem 4, §5, p.765 (1974); DOI 10.1137/1119081. Fixed public Core
-    3d6742a38cea2feb1327d494ae03110ca0f24058. No novelty or external registration is claimed.
+    b6e38bf8a62375322e7c314bae5353da727205ed. No novelty or external registration is claimed.
   authors: [WANG Yiyang]
   license: Apache-2.0
   responsible_maintainers: [WANG Yiyang]

@@ -7,7 +7,6 @@ module
 public import LiteratureProofTest.Mallein2018Stable.SelectedSpeed
 public import LiteratureProofTest.Mallein2018Stable.SelectedLowerSpeed
 public import BranchProc.Probability.Process.Stable.PathLaw.SelfSimilarity
-import LiteratureProofTest.Mallein2018Stable.Lemmas.Selection.Law
 
 /-!
 # Two-sided actual selected-speed limit at the original increment clock
@@ -137,7 +136,7 @@ theorem exists_speeds_with_rawClock_limit
       (∫⁻ ξ, ∑' i, realizedPotentialWeight realPotential (-1) ξ i *
         (if R < relativeSpinalWeight realPotential (ξ,i) then 1 else 0) ∂μ).toReal)
       atTop (𝓝 0) := by
-    simpa only [μ,hν,Lemmas.Selection.relativeSpinalWeight_tail_integral_sortedPotentialImage L] using htail
+    simpa only [μ,hν,L.relativeSpinalWeight_tail_integral_sortedPotentialImage] using htail
   obtain ⟨K,hK,hcert,speed,hspeed,hlo⟩ := SelectedSpeed.exists_speeds_with_lower_rawClock_rate
     L hb hne hfirst hDOA hStable hcdf htail horder
   obtain ⟨J,hJ,hcert',speed',hspeed',hhi⟩ := SelectedLowerSpeed.exists_speeds_with_upper_rawClock_rate
