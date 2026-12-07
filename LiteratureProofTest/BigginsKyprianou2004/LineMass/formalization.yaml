@@ -1,0 +1,47 @@
+# core_revision: 4ce3cecbc348396b14371e5410c3974524380cb2
+version: v0.4
+project:
+  name: "Expected harmonic line mass equals spine entrance probability"
+  description: >-
+    Source-specific comparison of J. D. Biggins and A. E. Kyprianou, Measure change in
+    multitype branching (2004), Lemma 14.1, pp.577–578, DOI 10.1239/aap/1086957585. Fixed
+    public Core 4ce3cecbc348396b14371e5410c3974524380cb2. No novelty or external registration
+    is claimed.
+  authors: [WANG Yiyang]
+  license: Apache-2.0
+  responsible_maintainers: [WANG Yiyang]
+classification:
+  arxiv: [math.PR]
+  msc2020: ["60J80", "60G44"]
+sources:
+  - title: "Measure change in multitype branching"
+    authors: ["J. D. Biggins", "A. E. Kyprianou"]
+    id: "doi:10.1239/aap/1086957585"
+    relationship: formalizes
+    note: "J. D. Biggins and A. E. Kyprianou, Measure change in multitype branching (2004), Lemma 14.1, pp.577–578, DOI 10.1239/aap/1086957585"
+status:
+  scope: Locally compiled explicit targets and Core specializations; no official sandbox or external registry verification asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      tool_setup: Human-directed Codex, pinned Lean 4.36.0, Mathlib, existing Core mathematics and native named axiom checks.
+  notes: AI-assisted proof generation and interface refactoring; full historical automation costs are not reconstructed.
+fidelity:
+  divergences: "The listed statements are independent explicit targets specialized from Core. Recovered source routes and version limits remain in the existing reference manifest. The generation-observability hypothesis remains explicit; arbitrary optional-line and other limit interfaces are not silently substituted."
+review:
+  status: self-assessed
+  notes: Source attribution and formalization authorship remain distinct. Compilation does not establish line-by-line human review, author consent or registry acceptance.
+alignment:
+  namespace: LiteratureProofTest.BigginsKyprianou2004.LineMass
+  statements:
+    - source: "Expected harmonic line mass equals spine entrance probability"
+      lean: LiteratureProofTest.BigginsKyprianou2004.LineMass.solution
+      module: LiteratureProofTest.BigginsKyprianou2004.LineMass.Solution
+      status: proved
+    - source: "Biggins-Kyprianou Lemma 14.3, harmonic frozen line-mass martingale with explicit generation observability"
+      lean: LiteratureProofTest.BigginsKyprianou2004.LineMass.FrozenMartingale_solution
+      module: LiteratureProofTest.BigginsKyprianou2004.LineMass.Solution
+      status: proved
