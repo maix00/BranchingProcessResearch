@@ -457,8 +457,19 @@ Clock-limit uniqueness gives the same b. Existing unit-interval stable path-law
 uniqueness gives the same law, hence escape-limit uniqueness gives the same C
 and K=-b*C*2^alpha. A.s. uniqueness on the same actual field gives the same
 v_N for both bounds. Neither constant matching nor speed matching is an input.
-The common source-(1.9) integral transport is extracted to the internal
-Lemmas/Selection/Law module and reused by the old and new entries.
+The common source-(1.9) integral transport uses Core's
+`StepLaw.relativeSpinalWeight_tail_integral_sortedPotentialImage`; the duplicate
+internal selection-law module has been removed.
+
+Upstream Core's `Stable/Domain/SelfAttraction` and
+`Stable/Attraction/Norming/Asymptotics/Comparison` now separate stable
+self-norming from original-law clock comparison: a common diverging norming
+with clock constants b and c gives clock ratio b/c. The tail norming is
+constructed by the existing discrete threshold inverse and is asymptotically
+unique. These are normalization tools, not a reproduction of the literal
+all-positive exact-root infimum or an implication from unrestricted attraction
+to attraction along the limiting law's own norming. The fixed Core pin below
+continues to certify the existing original-clock source comparisons.
 
 Still open is the literal printed limiting-Y L* convention, including (1.7)
 inverse/small-root calibration. No printed form is exported without that proof.
