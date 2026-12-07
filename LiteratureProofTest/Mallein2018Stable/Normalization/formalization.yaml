@@ -1,10 +1,10 @@
-# core_revision: d3466e004fa4e02055ee6380fc78eb5fbfd1e737
+# core_revision: 12d1d85eca33b4b1a6897401fc4fdc9d2b337b4e
 version: v0.4
 project:
   name: "Literal (1.6)–(1.7): Gaussian normalizer obstruction"
   description: >-
     Source-specific comparison of arXiv:1503.03762v2. Fixed public Core
-    d3466e004fa4e02055ee6380fc78eb5fbfd1e737. No novelty or external registration is claimed.
+    12d1d85eca33b4b1a6897401fc4fdc9d2b337b4e. No novelty or external registration is claimed.
   authors: [WANG Yiyang]
   license: Apache-2.0
   responsible_maintainers: [WANG Yiyang]
