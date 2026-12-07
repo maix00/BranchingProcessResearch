@@ -17,6 +17,9 @@ Those principles remain authoritative; this file is the short working entry.
 6. Pin a complete public Core SHA. Check actual builds, independent comparators, source routes
    and the existing axiom validator before reporting success. Do not create a second check framework.
 
+Follow the [provenance rules](README.md) for source authorship, human and AI
+contributions, actual review status and bidirectional metadata correspondence.
+
 Organize source comparisons under their bibliography subtree using the existing
 Challenge/Solution/Comparator pattern. Do not infer novelty, consent or registry acceptance.
 Do not add long process audits, modify the frozen thesis/PDFs or register externally.

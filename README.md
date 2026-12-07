@@ -54,6 +54,21 @@ and agreement to subsequent uses remain unresolved. See ACKNOWLEDGEMENTS.md
 and the result’s RESTART_PROVENANCE.md for AI proof-generation contributions,
 source chronology and the limits of available provenance evidence.
 
+For each independent result group, `formalization.yaml` identifies the original
+mathematical source and exact result when applicable, the nature of the
+contribution (reproduction, specialization, correction or extension), the human
+formalization contribution, AI tools and their evidenced roles, and actual
+human review status. Distinguish these from mathematical source authorship;
+unknown provenance stays explicit. The metadata and comparator identify the
+same fixed public Core SHA and owner declarations. Core's corresponding module
+cites the result group's relative metadata path as documentation, while
+remaining self-contained with its mathematical source reference. Literature
+proof routes remain in `LiteratureProofTest`; independent interfaces to new
+results or genuine extensions belong in `Results`, without duplicating Core
+proofs. A literature comparison may verify the original statement using a
+stronger Core theorem, but must not present the extension as the original
+statement.
+
 No novelty, priority, coauthorship, consent or endorsement is inferred.
 This Research result will not be registered with Palomar. Local comparator
 checks do not claim official registry acceptance. The canonical project website
