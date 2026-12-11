@@ -12,7 +12,7 @@
   "source_result": "Theorem 1.1, (1.5)–(1.6)",
   "clock": "Original integer generations; reflected spatial sign, canonical predictable ties",
   "registration_status": "local comparison only, no external registration",
-  "core_revision": "0e9d2796bc8d835e14d6d1b47e6d48e520c22416",
+  "core_revision": "7a2a03389c0a2ed911104507fcf2ec4842f09528",
   "forbidden_challenge_imports": [
     "BranchProc.Probability.BranchingRandomWalk.Selection.NSelection.Law.Causal.Restarted.CriticalRateEndpoint"
   ]

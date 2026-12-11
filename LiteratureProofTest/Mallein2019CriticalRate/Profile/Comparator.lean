@@ -1,8 +1,11 @@
 module
 public import LiteratureProofTest.Mallein2019CriticalRate.Profile.Challenge
 public import LiteratureProofTest.Mallein2019CriticalRate.Profile.Solution
+public import LiteratureProofTest.Mallein2019CriticalRate.Profile.TerminalCusp
 
 example : LiteratureProofTest.Mallein2019CriticalRate.Profile.RepairedProfileLimit :=
   LiteratureProofTest.Mallein2019CriticalRate.Profile.repairedProfileLimit
 
 #print axioms LiteratureProofTest.Mallein2019CriticalRate.Profile.repairedProfileLimit
+#print axioms LiteratureProofTest.Mallein2019CriticalRate.Profile.eventually_cusp_terminalCapacity_gt_boundedChildren
+#print axioms LiteratureProofTest.Mallein2019CriticalRate.Profile.eventually_cusp_terminal_all_children_selected

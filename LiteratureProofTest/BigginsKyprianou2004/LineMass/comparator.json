@@ -10,7 +10,7 @@
     "LiteratureProofTest.BigginsKyprianou2004.LineMass.Statement",
     "LiteratureProofTest.BigginsKyprianou2004.LineMass.FrozenMartingale"
   ],
-  "core_revision": "0e9d2796bc8d835e14d6d1b47e6d48e520c22416",
+  "core_revision": "7a2a03389c0a2ed911104507fcf2ec4842f09528",
   "source_version": "J. D. Biggins and A. E. Kyprianou, Measure change in multitype branching (2004), Lemma 14.1, pp.577\u2013578, DOI 10.1239/aap/1086957585",
   "source_result": "Expected harmonic line mass equals spine entrance probability",
   "forbidden_challenge_imports": [
