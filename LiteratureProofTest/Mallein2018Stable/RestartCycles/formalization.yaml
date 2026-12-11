@@ -1,10 +1,10 @@
-# core_revision: 0e9d2796bc8d835e14d6d1b47e6d48e520c22416
+# core_revision: 7a2a03389c0a2ed911104507fcf2ec4842f09528
 version: v0.4
 project:
   name: "§4.4 stopped cycles, pp.18–19"
   description: >-
     Source-specific comparison of arXiv:1503.03762v2. Fixed public Core
-    0e9d2796bc8d835e14d6d1b47e6d48e520c22416. No novelty or external registration is claimed.
+    7a2a03389c0a2ed911104507fcf2ec4842f09528. No novelty or external registration is claimed.
   authors: [WANG Yiyang]
   license: Apache-2.0
   responsible_maintainers: [WANG Yiyang]
