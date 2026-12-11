@@ -1,0 +1,43 @@
+# core_revision: 0e9d2796bc8d835e14d6d1b47e6d48e520c22416
+version: v0.4
+project:
+  name: "Theorem 1.1, (1.5)–(1.6)"
+  description: >-
+    Independent explicit normalized source-sign statement of arXiv:1502.07390v3,
+    checked against public Core 0e9d2796bc8d835e14d6d1b47e6d48e520c22416.
+  authors: [WANG Yiyang]
+  license: Apache-2.0
+  responsible_maintainers: [WANG Yiyang]
+classification:
+  arxiv: [math.PR]
+  msc2020: ['60J80', '60G50']
+sources:
+  - title: "Branching random walk with selection at critical rate"
+    authors: ["Bastien Mallein"]
+    id: "arXiv:1502.07390v3"
+    relationship: formalizes
+    note: "Theorem 1.1, (1.5)–(1.6)"
+status:
+  scope: Explicit independent source comparison; no external registration or original-author review asserted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+    - method: agent
+      tool_setup: Human-directed OpenAI Dot, pinned Lean 4.36.0, Mathlib and existing Core.
+  notes: OpenAI Dot developed the exact-capacity restart and proof integration under WANG Yiyang's direction; the source mathematical theorem is Mallein's. The terminal profile repair and weaker moment extension are distinct from the original claim.
+fidelity:
+  divergences: >-
+    Reflected positions, with the original negative limits expressed explicitly. The source (1.1)–(1.3) assumptions are retained, canonical predictable tie order; the Core theorem derives eventual capacity filling and also supports a weaker spinal tail.
+review:
+  status: self-assessed
+  notes: Independent machine verification is not a claim of human legal or mathematical review, consent, novelty, or registry acceptance.
+alignment:
+  namespace: LiteratureProofTest.Mallein2019CriticalRate.Endpoint
+  statements:
+    - source: "Theorem 1.1, (1.5)–(1.6)"
+      lean: LiteratureProofTest.Mallein2019CriticalRate.Endpoint.criticalRateLimit
+      module: LiteratureProofTest.Mallein2019CriticalRate.Endpoint.Solution
+      core_owner: BranchProc.ProbabilityTheory.BranchingRandomWalk.RootIndexed.ae_tendsto_selectedCriticalRate_extrema_of_weightedMarkMoment
+      status: proved

@@ -107,7 +107,8 @@ theorem measure_noCrossing_le (μ : Measure (Step ℕ ℝ)) [IsProbabilityMeasur
     intro field
     rw [hzero]
     simpa [RootIndexed.restartedRealPositionNSelectedBRWPopulation,
-      RootIndexed.restartedRealPositionNSelectedBRWField,RootIndexed.selectedPopulationTotalized] using
+      RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity,
+      RootIndexed.restartedRealPositionNSelectedBRWField, RootIndexed.selectedPopulationTotalizedWithCapacity] using
       (BranchProc.ProbabilityTheory.BranchingRandomWalk.Coupling.RootIndexed.initialPopulationSliceDominatingMap_of_subset
         id id (fun _ : Fin N => (0 : ℝ)) (Finset.univ : Finset (Fin N))
         (Finset.univ : Finset (Fin N)) (fun _ h => h)

@@ -47,7 +47,7 @@ Owner paths in this table are relative to `BranchProc/Probability/BranchingRando
 
 | Source result | Hypotheses and conclusion | Status and production entry | Reference route / boundary |
 | --- | --- | --- | --- |
-| Mallein v2, complete article | **Not a complete literal certificate.** The all-positive exact-root convention in (1.7) is refuted; the original-increment-clock repair and its derived stable reference are verified. Other differences below are not hidden hypotheses | Core `Selection/NSelection/Stable/Speed.lean`, independent `Normalization` and `Speed` comparisons; the rows below separate mathematical coverage from the printed assertions | The companion varying-capacity article is separate and is not certified by this table. |
+| Mallein v2, complete article | **Not a complete literal certificate.** The all-positive exact-root convention in (1.7) is refuted; the original-increment-clock repair and its derived stable reference are verified. Other differences below are not hidden hypotheses | Core `Selection/NSelection/Stable/Speed.lean`, independent `Normalization` and `Speed` comparisons; the rows below separate mathematical coverage from the printed assertions | The companion varying-capacity article is separate; see the critical-rate comparisons below. |
 | Proposition 2.1 and Lemma 2.2 | Finite-generation biased-tree density, conditional spine address and path many-to-one | Covered by the general local-bias/marked-path Core interfaces, independently checked in the Shi spinal group and used by the actual moment source routes | A separate Mallein-labelled replay is not a new mathematical gap; no duplicate construction is needed. |
 | Theorems 2.3–2.4, Corollary 2.5, Lemma 2.6 | Stable scalar-to-functional attraction and continuous moving corridors, uniform starts/end windows, global-n joint mark cutoff; all 0<α≤2 | Proved at the original increment clock; retained source routes `FunctionalAttraction`, `UniformStart`, `MovingRate` and their dependencies | No extra index-one centering or original finite variance. The corrected clock/reference must be used; literal (1.6)–(1.7) are not assumed equivalent. |
 | Lemma 3.3 | For θ=K w^(−α)−w/(α+1), the actual survival probability is at most exp((−w+ε)a_n) eventually, every ε>0 | Core `Spine/Barrier/StableUpper.lean`; `BarrierSurvival` retains the common-grid first-crossing proof | Critical scale a_n κ_X(a_n)/n→1 and K=−d C 2^α are explicit. No added cross moment, original variance or finite family. |
@@ -541,12 +541,21 @@ full stable-clock first-moment speed assembly is now proved in the Core entry be
 
 ### Independent literature comparisons
 
-See `LiteratureProofTest/README.md`: six references, nine result groups and twenty explicit
+See `LiteratureProofTest/README.md`: seven references, thirteen result groups and twenty-four explicit
 source targets and one shared native comparison/axiom checker, pinned to the
 reviewed public Core SHA in the manifest. Recovered source proofs remain distinct
 from these Core specializations. Mallein's actual stable selected-cycle and
 raw-clock selected-speed chain is proved in the source modules and is now
 covered by the more general first-moment Core entry. The literal root-infimum normalization is refuted by the independent Gaussian target. The corrected unit original-clock reference and physical-time escape constant are derived, not added as hypotheses.
+
+### Mallein, arXiv:1502.07390v3: critical-rate endpoint comparisons
+
+| Source result | Verified scope | Independent comparison |
+|---|---|---|
+| Theorem 1.1 | Both normalized endpoint limits almost surely, in the source spatial sign convention and under (1.1)–(1.3); eventual capacity filling is derived. | `Mallein2019CriticalRate/Endpoint` |
+| Theorem 4.2 | Both endpoint limits with positive continuous profile and an additional one-sided terminal cubic little-o condition. The unrestricted continuous-profile assertion is not certified. | `Mallein2019CriticalRate/Profile` |
+
+These are two independent source-facing comparisons, not a certificate of the entire article. An abrupt terminal capacity increase motivates the repaired condition; a complete probabilistic counterexample has not been machine certified here.
 
 ### Actual stopped-selection restart: production ownership
 

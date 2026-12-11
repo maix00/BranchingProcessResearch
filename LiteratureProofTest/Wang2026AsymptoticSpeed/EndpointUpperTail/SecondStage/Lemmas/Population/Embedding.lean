@@ -569,8 +569,10 @@ lemma positiveASelectedBRW_endpointHigh_implies_terminalEmpty_or_capacityFailure
           firstNSelectedPopulation m N ellN (nSelectedBRWField field) := by
         simp only [nSelectedBRWPopulation,
           ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.restartedRealPositionNSelectedBRWPopulation,
-          firstNSelectedPopulation]
+          ProbabilityTheory.BranchingRandomWalk.Selection.NSelection.RootIndexed.restartedRealPositionSelectedBRWPopulationWithCapacity,
+          firstNSelectedPopulation, RootIndexed.selectedPopulationTotalized]
         rw [← hdecEqLinearProduct]
+        rfl
       have hpCloud : p ∈
           (Combinatorics.Branching.Selection.Coupling.populationCloud id
             selectedBRW (selectedBRWPopulationSlice ellN field)).particles () := by
