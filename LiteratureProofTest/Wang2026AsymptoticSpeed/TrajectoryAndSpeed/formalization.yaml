@@ -1,11 +1,11 @@
-# core_revision: e7d5ddf43cd57ee8159e25b0cc8aa3e8c2b28fcf
+# core_revision: 0e9d2796bc8d835e14d6d1b47e6d48e520c22416
 version: v0.4
 project:
   name: "Original centered L2 trajectory limit, all initial exponents and original stronger moments"
   description: >-
     Source-specific comparison of WANG Yiyang, Asymptotic Speed of the N-Branching Random Walk
     with Infinite Offspring, unpublished Fudan dissertation (2026), Theorem 1.1. Fixed public
-    Core e7d5ddf43cd57ee8159e25b0cc8aa3e8c2b28fcf. No novelty or external registration is
+    Core 0e9d2796bc8d835e14d6d1b47e6d48e520c22416. No novelty or external registration is
     claimed.
   authors: [WANG Yiyang]
   license: Apache-2.0

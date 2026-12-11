@@ -1,0 +1,19 @@
+{
+  "challenge_module": "LiteratureProofTest.Mallein2019CriticalRate.Profile.Challenge",
+  "solution_module": "LiteratureProofTest.Mallein2019CriticalRate.Profile.Solution",
+  "comparator_module": "LiteratureProofTest.Mallein2019CriticalRate.Profile.Comparator",
+  "theorem_names": [
+    "LiteratureProofTest.Mallein2019CriticalRate.Profile.repairedProfileLimit"
+  ],
+  "definition_names": [
+    "LiteratureProofTest.Mallein2019CriticalRate.Profile.RepairedProfileLimit"
+  ],
+  "source_version": "arXiv:1502.07390v3",
+  "source_result": "Theorem 4.2, with terminal one-sided cubic little-o repair",
+  "clock": "Original integer generations; reflected spatial sign, canonical predictable ties",
+  "registration_status": "local comparison only, no external registration",
+  "core_revision": "0e9d2796bc8d835e14d6d1b47e6d48e520c22416",
+  "forbidden_challenge_imports": [
+    "BranchProc.Probability.BranchingRandomWalk.Coupling.TerminalEndpoint"
+  ]
+}

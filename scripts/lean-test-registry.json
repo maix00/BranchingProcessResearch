@@ -527,6 +527,18 @@
       "declarations": [
         "LiteratureProofTest.Mallein2018Stable.CommonSpeed.commonSpeed"
       ]
+    },
+    "LiteratureProofTest/Mallein2019CriticalRate/Endpoint/Solution.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2019CriticalRate.Endpoint.criticalRateLimit"
+      ]
+    },
+    "LiteratureProofTest/Mallein2019CriticalRate/Profile/Solution.lean": {
+      "category": "literature",
+      "declarations": [
+        "LiteratureProofTest.Mallein2019CriticalRate.Profile.repairedProfileLimit"
+      ]
     }
   }
 }

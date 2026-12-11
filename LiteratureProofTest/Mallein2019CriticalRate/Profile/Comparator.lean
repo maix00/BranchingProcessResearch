@@ -1,0 +1,8 @@
+module
+public import LiteratureProofTest.Mallein2019CriticalRate.Profile.Challenge
+public import LiteratureProofTest.Mallein2019CriticalRate.Profile.Solution
+
+example : LiteratureProofTest.Mallein2019CriticalRate.Profile.RepairedProfileLimit :=
+  LiteratureProofTest.Mallein2019CriticalRate.Profile.repairedProfileLimit
+
+#print axioms LiteratureProofTest.Mallein2019CriticalRate.Profile.repairedProfileLimit

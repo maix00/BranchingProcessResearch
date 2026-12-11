@@ -8,7 +8,7 @@
   "definition_names": [
     "LiteratureProofTest.Feller1971.GaussianTruncation.Statement"
   ],
-  "core_revision": "e7d5ddf43cd57ee8159e25b0cc8aa3e8c2b28fcf",
+  "core_revision": "0e9d2796bc8d835e14d6d1b47e6d48e520c22416",
   "source_version": "W. Feller, An Introduction to Probability Theory and Its Applications, II, 2nd ed. (1971), XVII.5 Theorem 2",
   "source_result": "Gaussian-domain truncation consequence; not the full attraction criterion",
   "forbidden_challenge_imports": [

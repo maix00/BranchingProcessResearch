@@ -1,0 +1,16 @@
+{
+  "schema_version": 1,
+  "reference": "Mallein, arXiv:1502.07390v3, Branching random walk with selection at critical rate",
+  "entries": [
+    {
+      "module": "LiteratureProofTest.Mallein2019CriticalRate.Endpoint.Solution",
+      "source_correspondence": "Theorem 1.1, (1.5)\u2013(1.6): source-spatial-sign almost-sure endpoint limits, original weighted logarithmic-square moment, exact capacity filling derived.",
+      "source_review_status": "proved"
+    },
+    {
+      "module": "LiteratureProofTest.Mallein2019CriticalRate.Profile.Solution",
+      "source_correspondence": "Theorem 4.2 with explicit one-sided terminal cubic little-o condition; both original-sign endpoint limits, not unrestricted continuity.",
+      "source_review_status": "proved"
+    }
+  ]
+}

@@ -141,7 +141,8 @@ theorem boundedTime_pos (H : ℕ) (c : ℝ) (hN : 0 < N) (hH : 0 < H)
   have hj0 : j=0 := by omega
   subst j
   have hp := hcross (⟨0,hN⟩,([] : TreeNode ℕ)) (by
-    simp [RootIndexed.selectedPopulationTotalized,RootIndexed.mem_initialPopulation_iff])
+    simp [RootIndexed.selectedPopulationTotalized,
+      RootIndexed.selectedPopulationTotalizedWithCapacity, RootIndexed.mem_initialPopulation_iff])
   simp [RootIndexed.position_root] at hp
 
 theorem crossing_at_boundedTime_of_le (H : ℕ) (c : ℝ)

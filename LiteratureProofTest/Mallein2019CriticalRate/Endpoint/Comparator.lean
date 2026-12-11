@@ -1,0 +1,8 @@
+module
+public import LiteratureProofTest.Mallein2019CriticalRate.Endpoint.Challenge
+public import LiteratureProofTest.Mallein2019CriticalRate.Endpoint.Solution
+
+example : LiteratureProofTest.Mallein2019CriticalRate.Endpoint.CriticalRateLimit :=
+  LiteratureProofTest.Mallein2019CriticalRate.Endpoint.criticalRateLimit
+
+#print axioms LiteratureProofTest.Mallein2019CriticalRate.Endpoint.criticalRateLimit
